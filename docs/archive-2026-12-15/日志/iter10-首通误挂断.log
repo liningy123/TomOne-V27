@@ -1,0 +1,155 @@
+16:12:31 192.168.60.113 I (8348) muse_chat_session: stream 1: POST /chat/subscribe
+16:12:31 192.168.60.113 I (8352) muse_chat_session: connected to VM b059eee1-881f-49b3-b892-d9005e6f168a in 2876 ms (tls 1814, upgrade 422, noise 617, subscribe 21)
+16:12:32 192.168.60.113 I (9487) link.heartbeat: hb t=9s setup=done wifi=up ws=up raw=down ble=off int=48K/26K min=43K dma=21K/19K psram=725K tun rx+0/0B tx+0/0B drop+0
+16:12:33 192.168.60.113 I (10141) tom.disp: weather: Jinan -1.3C Cloudy
+16:12:33 192.168.60.113 I (10205) tom.spi: dbg spk_pkts=0 spk_samples=0 spk_fail=0 mic_pkts=191 mic_samples=59522 mic_miss=0 mic_ovf=0 timeouts=0 factory=0x0000 ext=1 sonix_active=0 sonix_used=0 dac_vol=100 init_rc=100 codec_start=0 underruns=0
+16:12:33 192.168.60.113 [tom.status] ext_ready=1 link_down=0 spk_queued=0 spk_busy=0 mic_avail=320 battery=12 charging=0 dropped=0 missed=0
+16:12:37 192.168.60.113 I (14497) link.heartbeat: hb t=14s setup=done wifi=up ws=up raw=down ble=off int=56K/26K min=43K dma=29K/24K psram=760K tun rx+0/0B tx+0/0B drop+0
+16:12:38 192.168.60.113 I (15214) tom.spi: dbg spk_pkts=0 spk_samples=0 spk_fail=0 mic_pkts=461 mic_samples=139684 mic_miss=0 mic_ovf=0 timeouts=0 factory=0x0000 ext=1 sonix_active=0 sonix_used=0 dac_vol=100 init_rc=100 codec_start=0 underruns=0
+16:12:38 192.168.60.113 I (15225) link.main: boot: software; raw 0x0c/0x0c
+16:12:42 192.168.60.113 I (19510) link.heartbeat: hb t=19s setup=done wifi=up ws=up raw=down ble=off int=56K/26K min=43K dma=29K/24K psram=760K tun rx+0/0B tx+0/0B drop+0
+16:12:43 192.168.60.113 I (20214) tom.spi: dbg spk_pkts=0 spk_samples=0 spk_fail=0 mic_pkts=731 mic_samples=219488 mic_miss=0 mic_ovf=0 timeouts=0 factory=0x0000 ext=1 sonix_active=0 sonix_used=0 dac_vol=100 init_rc=100 codec_start=0 underruns=0
+16:12:43 192.168.60.113 [tom.status] ext_ready=1 link_down=0 spk_queued=0 spk_busy=0 mic_avail=642 battery=11 charging=0 dropped=0 missed=0
+16:12:44 192.168.60.113 I (21531) ww: 500 inferences: avg 7590 us, max 19108 us; feed (front end + inference) avg 10227 us per 30 ms
+16:12:44 192.168.60.113 I (21534) ww: heap: internal min-free 44504 B (free 57543 B), spiram min-free 584008 B
+16:12:47 192.168.60.113 I (24535) link.heartbeat: hb t=24s setup=done wifi=up ws=up raw=down ble=off int=56K/26K min=43K dma=29K/24K psram=760K tun rx+0/0B tx+0/0B drop+0
+16:12:48 192.168.60.113 I (25214) tom.spi: dbg spk_pkts=0 spk_samples=0 spk_fail=0 mic_pkts=1001 mic_samples=299648 mic_miss=0 mic_ovf=0 timeouts=0 factory=0x0000 ext=1 sonix_active=0 sonix_used=0 dac_vol=100 init_rc=100 codec_start=0 underruns=0
+16:12:52 192.168.60.113 I (29548) link.heartbeat: hb t=29s setup=done wifi=up ws=up raw=down ble=off int=56K/26K min=43K dma=29K/24K psram=760K tun rx+0/0B tx+0/0B drop+0
+16:12:53 192.168.60.113 I (30215) tom.spi: dbg spk_pkts=0 spk_samples=0 spk_fail=0 mic_pkts=1269 mic_samples=379682 mic_miss=0 mic_ovf=0 timeouts=0 factory=0x0000 ext=1 sonix_active=0 sonix_used=0 dac_vol=100 init_rc=100 codec_start=0 underruns=0
+16:12:53 192.168.60.113 [tom.status] ext_ready=1 link_down=0 spk_queued=0 spk_busy=0 mic_avail=2 battery=12 charging=0 dropped=0 missed=0
+16:12:57 192.168.60.113 I (34556) link.heartbeat: hb t=34s setup=done wifi=up ws=up raw=down ble=off int=56K/26K min=43K dma=29K/24K psram=760K tun rx+0/0B tx+0/0B drop+0
+16:12:58 192.168.60.113 I (35225) tom.spi: dbg spk_pkts=0 spk_samples=0 spk_fail=0 mic_pkts=1539 mic_samples=459848 mic_miss=0 mic_ovf=0 timeouts=0 factory=0x0000 ext=1 sonix_active=0 sonix_used=0 dac_vol=100 init_rc=100 codec_start=0 underruns=0
+16:12:59 192.168.60.113 I (36408) tom.wake: standby stats: chunks=1495 peak=19164 score_max=0.035 feed_avg_us=6657 feed_max_us=27810 wakes=0 runner_ok=1 mic_avail=288 internal_free=57543 psram_free=779260
+16:13:02 192.168.60.113 I (39565) link.heartbeat: hb t=39s setup=done wifi=up ws=up raw=down ble=off int=56K/26K min=43K dma=29K/24K psram=760K tun rx+0/0B tx+0/0B drop+0
+16:13:03 192.168.60.113 I (40234) tom.spi: dbg spk_pkts=0 spk_samples=0 spk_fail=0 mic_pkts=1805 mic_samples=540002 mic_miss=0 mic_ovf=0 timeouts=0 factory=0x0000 ext=1 sonix_active=0 sonix_used=0 dac_vol=100 init_rc=100 codec_start=0 underruns=0
+16:13:03 192.168.60.113 [tom.status] ext_ready=1 link_down=0 spk_queued=0 spk_busy=0 mic_avail=288 battery=12 charging=0 dropped=0 missed=0
+16:13:07 192.168.60.113 I (44576) link.heartbeat: hb t=44s setup=done wifi=up ws=up raw=down ble=off int=56K/26K min=43K dma=29K/24K psram=760K tun rx+0/0B tx+0/0B drop+0
+16:13:08 192.168.60.113 I (45245) tom.spi: dbg spk_pkts=0 spk_samples=0 spk_fail=0 mic_pkts=2073 mic_samples=620162 mic_miss=0 mic_ovf=0 timeouts=0 factory=0x0000 ext=1 sonix_active=0 sonix_used=0 dac_vol=100 init_rc=100 codec_start=0 underruns=0
+16:13:12 192.168.60.113 I (49585) link.heartbeat: hb t=49s setup=done wifi=up ws=up raw=down ble=off int=56K/26K min=43K dma=29K/24K psram=760K tun rx+0/0B tx+0/0B drop+0
+16:13:13 192.168.60.113 I (50246) tom.spi: dbg spk_pkts=0 spk_samples=0 spk_fail=0 mic_pkts=2339 mic_samples=700000 mic_miss=0 mic_ovf=0 timeouts=0 factory=0x0000 ext=1 sonix_active=0 sonix_used=0 dac_vol=100 init_rc=100 codec_start=0 underruns=0
+16:13:13 192.168.60.113 [tom.status] ext_ready=1 link_down=0 spk_queued=0 spk_busy=0 mic_avail=288 battery=12 charging=0 dropped=0 missed=0
+16:13:17 192.168.60.113 I (54597) link.heartbeat: hb t=54s setup=done wifi=up ws=up raw=down ble=off int=56K/26K min=43K dma=29K/24K psram=760K tun rx+0/0B tx+0/0B drop+0
+16:13:18 192.168.60.113 I (55249) tom.spi: dbg spk_pkts=0 spk_samples=0 spk_fail=0 mic_pkts=2607 mic_samples=780128 mic_miss=0 mic_ovf=0 timeouts=0 factory=0x0000 ext=1 sonix_active=0 sonix_used=0 dac_vol=100 init_rc=100 codec_start=0 underruns=0
+16:13:22 192.168.60.113 I (59615) link.heartbeat: hb t=59s setup=done wifi=up ws=up raw=down ble=off int=56K/26K min=43K dma=29K/24K psram=760K tun rx+0/0B tx+0/0B drop+0
+16:13:23 192.168.60.113 I (60252) tom.spi: dbg spk_pkts=0 spk_samples=0 spk_fail=0 mic_pkts=2877 mic_samples=860288 mic_miss=0 mic_ovf=0 timeouts=0 factory=0x0000 ext=1 sonix_active=0 sonix_used=0 dac_vol=100 init_rc=100 codec_start=0 underruns=0
+16:13:23 192.168.60.113 [tom.status] ext_ready=1 link_down=0 spk_queued=0 spk_busy=0 mic_avail=2 battery=12 charging=0 dropped=0 missed=0
+16:13:27 192.168.60.113 I (64641) link.heartbeat: hb t=64s setup=done wifi=up ws=up raw=down ble=off int=56K/26K min=43K dma=29K/24K psram=760K tun rx+0/0B tx+0/0B drop+0
+16:13:28 192.168.60.113 I (65255) tom.spi: dbg spk_pkts=0 spk_samples=0 spk_fail=0 mic_pkts=3147 mic_samples=940338 mic_miss=0 mic_ovf=0 timeouts=0 factory=0x0000 ext=1 sonix_active=0 sonix_used=0 dac_vol=100 init_rc=100 codec_start=0 underruns=0
+16:13:29 192.168.60.113 I (66416) tom.wake: standby stats: chunks=1500 peak=20261 score_max=0.012 feed_avg_us=6455 feed_max_us=16856 wakes=0 runner_ok=1 mic_avail=208 internal_free=57543 psram_free=777916
+16:13:29 192.168.60.113 I (66745) tom.disp: skin: SKIN:REAL_CAT_GREEN queued=1 (keepalive, spk_busy=0)
+16:13:29 192.168.60.113 I (66754) tom.spi: cmd reply len=128 [0E000E00AL_CAT_GREEN............................]
+16:13:32 192.168.60.113 I (69652) link.heartbeat: hb t=69s setup=done wifi=up ws=up raw=down ble=off int=56K/26K min=43K dma=29K/24K psram=760K tun rx+0/0B tx+0/0B drop+0
+16:13:33 192.168.60.113 I (70264) tom.spi: dbg spk_pkts=0 spk_samples=0 spk_fail=0 mic_pkts=3414 mic_samples=1020482 mic_miss=0 mic_ovf=0 timeouts=0 factory=0x0000 ext=1 sonix_active=0 sonix_used=0 dac_vol=100 init_rc=100 codec_start=0 underruns=0
+16:13:33 192.168.60.113 [tom.status] ext_ready=1 link_down=0 spk_queued=0 spk_busy=0 mic_avail=128 battery=12 charging=0 dropped=0 missed=0
+16:13:37 192.168.60.113 I (74662) link.heartbeat: hb t=74s setup=done wifi=up ws=up raw=down ble=off int=56K/26K min=43K dma=29K/24K psram=760K tun rx+0/0B tx+0/0B drop+0
+16:13:38 192.168.60.113 I (75275) tom.spi: dbg spk_pkts=0 spk_samples=0 spk_fail=0 mic_pkts=3681 mic_samples=1100642 mic_miss=0 mic_ovf=0 timeouts=0 factory=0x0000 ext=1 sonix_active=0 sonix_used=0 dac_vol=100 init_rc=100 codec_start=0 underruns=0
+16:13:42 192.168.60.113 I (79679) link.heartbeat: hb t=79s setup=done wifi=up ws=up raw=down ble=off int=56K/26K min=43K dma=29K/24K psram=760K tun rx+0/0B tx+0/0B drop+0
+16:13:43 192.168.60.113 I (80284) tom.spi: dbg spk_pkts=0 spk_samples=0 spk_fail=0 mic_pkts=3950 mic_samples=1180802 mic_miss=0 mic_ovf=0 timeouts=0 factory=0x0000 ext=1 sonix_active=0 sonix_used=0 dac_vol=100 init_rc=100 codec_start=0 underruns=0
+16:13:43 192.168.60.113 [tom.status] ext_ready=1 link_down=0 spk_queued=0 spk_busy=0 mic_avail=2 battery=12 charging=0 dropped=0 missed=0
+16:13:47 192.168.60.113 I (84686) link.heartbeat: hb t=84s setup=done wifi=up ws=up raw=down ble=off int=56K/26K min=43K dma=29K/24K psram=760K tun rx+0/0B tx+0/0B drop+0
+16:13:48 192.168.60.113 I (85295) tom.spi: dbg spk_pkts=0 spk_samples=0 spk_fail=0 mic_pkts=4220 mic_samples=1260962 mic_miss=0 mic_ovf=0 timeouts=0 factory=0x0000 ext=1 sonix_active=0 sonix_used=0 dac_vol=100 init_rc=100 codec_start=0 underruns=0
+16:13:52 192.168.60.113 I (89712) link.heartbeat: hb t=89s setup=done wifi=up ws=up raw=down ble=off int=56K/26K min=43K dma=29K/24K psram=760K tun rx+0/0B tx+0/0B drop+0
+16:13:53 192.168.60.113 I (90296) tom.spi: dbg spk_pkts=0 spk_samples=0 spk_fail=0 mic_pkts=4488 mic_samples=1340800 mic_miss=0 mic_ovf=0 timeouts=0 factory=0x0000 ext=1 sonix_active=0 sonix_used=0 dac_vol=100 init_rc=100 codec_start=0 underruns=0
+16:13:53 192.168.60.113 [tom.status] ext_ready=1 link_down=0 spk_queued=0 spk_busy=0 mic_avail=322 battery=12 charging=0 dropped=0 missed=0
+16:13:57 192.168.60.113 I (94720) link.heartbeat: hb t=94s setup=done wifi=up ws=up raw=down ble=off int=56K/26K min=43K dma=29K/24K psram=760K tun rx+0/0B tx+0/0B drop+0
+16:13:58 192.168.60.113 I (95296) tom.spi: dbg spk_pkts=0 spk_samples=0 spk_fail=0 mic_pkts=4756 mic_samples=1420928 mic_miss=0 mic_ovf=0 timeouts=0 factory=0x0000 ext=1 sonix_active=0 sonix_used=0 dac_vol=100 init_rc=100 codec_start=0 underruns=0
+16:13:59 192.168.60.113 I (96428) tom.wake: standby stats: chunks=1501 peak=21696 score_max=0.012 feed_avg_us=6424 feed_max_us=16210 wakes=0 runner_ok=1 mic_avail=322 internal_free=57543 psram_free=779260
+16:14:02 192.168.60.113 I (99730) link.heartbeat: hb t=99s setup=done wifi=up ws=up raw=down ble=off int=56K/26K min=43K dma=29K/24K psram=760K tun rx+0/0B tx+0/0B drop+0
+16:14:03 192.168.60.113 I (100297) tom.spi: dbg spk_pkts=0 spk_samples=0 spk_fail=0 mic_pkts=5025 mic_samples=1500962 mic_miss=0 mic_ovf=0 timeouts=0 factory=0x0000 ext=1 sonix_active=0 sonix_used=0 dac_vol=100 init_rc=100 codec_start=0 underruns=0
+16:14:03 192.168.60.113 [tom.status] ext_ready=1 link_down=0 spk_queued=0 spk_busy=0 mic_avail=288 battery=12 charging=0 dropped=0 missed=0
+16:14:07 192.168.60.113 I (104739) link.heartbeat: hb t=104s setup=done wifi=up ws=up raw=down ble=off int=56K/26K min=43K dma=29K/24K psram=760K tun rx+0/0B tx+0/0B drop+0
+16:14:08 192.168.60.113 I (105305) tom.spi: dbg spk_pkts=0 spk_samples=0 spk_fail=0 mic_pkts=5293 mic_samples=1581122 mic_miss=0 mic_ovf=0 timeouts=0 factory=0x0000 ext=1 sonix_active=0 sonix_used=0 dac_vol=100 init_rc=100 codec_start=0 underruns=0
+16:14:12 192.168.60.113 I (109748) link.heartbeat: hb t=109s setup=done wifi=up ws=up raw=down ble=off int=56K/26K min=43K dma=29K/24K psram=760K tun rx+0/0B tx+0/0B drop+0
+16:14:13 192.168.60.113 I (110315) tom.spi: dbg spk_pkts=0 spk_samples=0 spk_fail=0 mic_pkts=5561 mic_samples=1661282 mic_miss=0 mic_ovf=0 timeouts=0 factory=0x0000 ext=1 sonix_active=0 sonix_used=0 dac_vol=100 init_rc=100 codec_start=0 underruns=0
+16:14:13 192.168.60.113 [tom.status] ext_ready=1 link_down=0 spk_queued=0 spk_busy=0 mic_avail=482 battery=12 charging=0 dropped=0 missed=0
+16:14:17 192.168.60.113 I (114759) link.heartbeat: hb t=114s setup=done wifi=up ws=up raw=down ble=off int=56K/26K min=43K dma=29K/24K psram=760K tun rx+0/0B tx+0/0B drop+0
+16:14:18 192.168.60.113 I (115325) tom.spi: dbg spk_pkts=0 spk_samples=0 spk_fail=0 mic_pkts=5829 mic_samples=1741442 mic_miss=0 mic_ovf=0 timeouts=0 factory=0x0000 ext=1 sonix_active=0 sonix_used=0 dac_vol=100 init_rc=100 codec_start=0 underruns=0
+16:14:22 192.168.60.113 I (119769) link.heartbeat: hb t=119s setup=done wifi=up ws=up raw=down ble=off int=56K/26K min=43K dma=29K/24K psram=760K tun rx+0/0B tx+0/0B drop+0
+16:14:23 192.168.60.113 I (120326) tom.spi: dbg spk_pkts=0 spk_samples=0 spk_fail=0 mic_pkts=6098 mic_samples=1821328 mic_miss=0 mic_ovf=0 timeouts=0 factory=0x0000 ext=1 sonix_active=0 sonix_used=0 dac_vol=100 init_rc=100 codec_start=0 underruns=0
+16:14:23 192.168.60.113 [tom.status] ext_ready=1 link_down=0 spk_queued=0 spk_busy=0 mic_avail=128 battery=12 charging=0 dropped=0 missed=0
+16:14:27 192.168.60.113 I (124780) link.heartbeat: hb t=124s setup=done wifi=up ws=up raw=down ble=off int=56K/26K min=43K dma=29K/24K psram=761K tun rx+0/0B tx+0/0B drop+0
+16:14:28 192.168.60.113 I (125326) tom.spi: dbg spk_pkts=0 spk_samples=0 spk_fail=0 mic_pkts=6367 mic_samples=1901392 mic_miss=0 mic_ovf=0 timeouts=0 factory=0x0000 ext=1 sonix_active=0 sonix_used=0 dac_vol=100 init_rc=100 codec_start=0 underruns=0
+16:14:29 192.168.60.113 I (126436) tom.wake: standby stats: chunks=1501 peak=31041 score_max=0.008 feed_avg_us=6437 feed_max_us=19506 wakes=0 runner_ok=1 mic_avail=160 internal_free=57543 psram_free=779712
+16:14:29 192.168.60.113 I (126749) tom.disp: skin: SKIN:REAL_CAT_GREEN queued=1 (keepalive, spk_busy=0)
+16:14:29 192.168.60.113 I (126765) tom.spi: cmd reply len=128 [0E000E00AL_CAT_GREEN............................]
+16:14:32 192.168.60.113 I (129789) link.heartbeat: hb t=129s setup=done wifi=up ws=up raw=down ble=off int=56K/26K min=43K dma=29K/24K psram=761K tun rx+0/0B tx+0/0B drop+0
+16:14:33 192.168.60.113 I (130326) tom.spi: dbg spk_pkts=0 spk_samples=0 spk_fail=0 mic_pkts=6635 mic_samples=1981458 mic_miss=0 mic_ovf=0 timeouts=0 factory=0x0000 ext=1 sonix_active=0 sonix_used=0 dac_vol=100 init_rc=100 codec_start=0 underruns=0
+16:14:33 192.168.60.113 [tom.status] ext_ready=1 link_down=0 spk_queued=0 spk_busy=0 mic_avail=288 battery=12 charging=0 dropped=0 missed=0
+16:14:37 192.168.60.113 I (134799) link.heartbeat: hb t=134s setup=done wifi=up ws=up raw=down ble=off int=56K/26K min=43K dma=29K/24K psram=761K tun rx+0/0B tx+0/0B drop+0
+16:14:38 192.168.60.113 I (135334) tom.spi: dbg spk_pkts=0 spk_samples=0 spk_fail=0 mic_pkts=6904 mic_samples=2061602 mic_miss=0 mic_ovf=0 timeouts=0 factory=0x0000 ext=1 sonix_active=0 sonix_used=0 dac_vol=100 init_rc=100 codec_start=0 underruns=0
+16:14:42 192.168.60.113 I (139811) link.heartbeat: hb t=139s setup=done wifi=up ws=up raw=down ble=off int=56K/26K min=43K dma=29K/24K psram=761K tun rx+0/0B tx+0/0B drop+0
+16:14:43 192.168.60.113 I (140345) tom.spi: dbg spk_pkts=0 spk_samples=0 spk_fail=0 mic_pkts=7171 mic_samples=2141762 mic_miss=0 mic_ovf=0 timeouts=0 factory=0x0000 ext=1 sonix_active=0 sonix_used=0 dac_vol=100 init_rc=100 codec_start=0 underruns=0
+16:14:43 192.168.60.113 [tom.status] ext_ready=1 link_down=0 spk_queued=0 spk_busy=0 mic_avail=164 battery=12 charging=0 dropped=0 missed=0
+16:14:47 192.168.60.113 I (144822) link.heartbeat: hb t=144s setup=done wifi=up ws=up raw=down ble=off int=56K/26K min=43K dma=29K/24K psram=761K tun rx+0/0B tx+0/0B drop+0
+16:14:48 192.168.60.113 I (145345) tom.spi: dbg spk_pkts=0 spk_samples=0 spk_fail=0 mic_pkts=7440 mic_samples=2221600 mic_miss=0 mic_ovf=0 timeouts=0 factory=0x0000 ext=1 sonix_active=0 sonix_used=0 dac_vol=100 init_rc=100 codec_start=0 underruns=0
+16:14:52 192.168.60.113 I (149845) link.heartbeat: hb t=149s setup=done wifi=up ws=up raw=down ble=off int=56K/26K min=43K dma=29K/24K psram=761K tun rx+0/0B tx+0/0B drop+0
+16:14:53 192.168.60.113 I (150365) tom.spi: dbg spk_pkts=0 spk_samples=0 spk_fail=0 mic_pkts=7712 mic_samples=2302082 mic_miss=0 mic_ovf=0 timeouts=0 factory=0x0000 ext=1 sonix_active=0 sonix_used=0 dac_vol=100 init_rc=100 codec_start=0 underruns=0
+16:14:53 192.168.60.113 [tom.status] ext_ready=1 link_down=0 spk_queued=0 spk_busy=0 mic_avail=642 battery=12 charging=0 dropped=0 missed=0
+16:14:57 192.168.60.113 I (154853) link.heartbeat: hb t=154s setup=done wifi=up ws=up raw=down ble=off int=56K/26K min=43K dma=29K/24K psram=761K tun rx+0/0B tx+0/0B drop+0
+16:14:58 192.168.60.113 I (155374) tom.spi: dbg spk_pkts=0 spk_samples=0 spk_fail=0 mic_pkts=7982 mic_samples=2382242 mic_miss=0 mic_ovf=0 timeouts=0 factory=0x0000 ext=1 sonix_active=0 sonix_used=0 dac_vol=100 init_rc=100 codec_start=0 underruns=0
+16:14:59 192.168.60.113 I (156442) tom.wake: standby stats: chunks=1500 peak=32457 score_max=0.027 feed_avg_us=6482 feed_max_us=18135 wakes=0 runner_ok=1 mic_avail=160 internal_free=57543 psram_free=779924
+16:15:00 192.168.60.113 I (157299) tom.spi: Sonix event: button.press_setup (376B)
+16:15:00 192.168.60.113 I (157310) tom.dual_slot: button press 1/5 in switch window
+16:15:00 192.168.60.113 I (157315) tom.voice: main button press (x1) -> virtual tap
+16:15:00 192.168.60.113 I (157319) link.stack: btn stack high water mark: 2644 bytes free
+16:15:00 192.168.60.113 I (157353) tom.wake: standby: paused (voice busy)
+16:15:00 192.168.60.113 I (157363) tom.disp: skin: SKIN:STOP queued=1 (call starting, spk_busy=0)
+16:15:00 192.168.60.113 I (157366) tom.spi: cmd reply len=128 [0E01....rruptActivity(1)........................]
+16:15:00 192.168.60.113 I (157389) tom.disp: display: exit standby (voice busy), animate eyes resume
+16:15:00 192.168.60.113 I (157409) tom.eyes: animate(BLINK,1,0.0) -> queued
+16:15:00 192.168.60.113 I (157410) tom.eyes: SKIN:REAL_CAT_GREEN -> queued (after idle blink)
+16:15:00 192.168.60.113 I (157417) tom.spi: lcd direct-push exit
+16:15:00 192.168.60.113 I (157447) tom.voice: mic peak=658 rms=78 mean=-579 clip=0.00% n=2 first=[-658 -501 0 0] floor=140 gate=1.00 avail=0 ovf=0
+16:15:00 192.168.60.113 I (157457) tom.spi: cmd reply len=128 [0E000E00OP......................................]
+16:15:00 192.168.60.113 I (157503) tom.spi: cmd reply len=128 [0E01....(BLINK,1,0.0)...........................]
+16:15:00 192.168.60.113 I (157532) tom.spi: cmd reply len=128 [0E000E00AL_CAT_GREEN............................]
+16:15:00 192.168.60.113 I (157565) tom.spi: cmd reply len=128 [0E01....(BLINK,1,0.0)...........................]
+16:15:00 192.168.60.113 I (157670) muse_chat_session: stream 2: POST /chat/stream
+16:15:00 192.168.60.113 I (157790) muse_chat_session: turn cancelled
+16:15:00 192.168.60.113 I (157791) tom.spi: set_volume 100 (ext_ready=1)
+16:15:00 192.168.60.113 I (157799) link.voice: call: volume re-asserted 100
+16:15:00 192.168.60.113 I (157876) link.voice: call: started (half duplex)
+16:15:01 192.168.60.113 I (157887) link.voice: call task: prio=5 core=1
+16:15:01 192.168.60.113 I (157908) muse_chat_session: stream 3: POST /voice/realtime?call_id=87cb3b2e-a9ee-4355-8945-1df739169e90
+16:15:01 192.168.60.113 I (157914) muse_call: calling: 87cb3b2e-a9ee-4355-8945-1df739169e90
+16:15:01 192.168.60.113 I (157964) tom.spi: cmd reply len=128 [0E01....me(100).................................]
+16:15:01 192.168.60.113 I (158382) tom.voice: mic diag: avail_entry=99 wait_ms=840 wait_max=27 deadline_hits=28 got_min=0 underrun_reads=40 guard_reads=0 trim_cnt=0
+16:15:01 192.168.60.113 I (158449) tom.voice: mic peak=3891 rms=901 mean=0 clip=0.00% n=11848 first=[-406 -368 -1 237] floor=504 gate=1.00 avail=0 ovf=0
+16:15:01 192.168.60.113 I (158792) muse_call: realtime: HTTP 200 after 914 ms
+16:15:01 192.168.60.113 I (158797) muse_call: call pump: append=0 append_fail=0 drained=0 paced=0 held=0 state=2 media=1 ptt=0 talk=0 speaking=0 awaiting=0 s_in=0 mic_pend=0 polls=394 send_ms=0 send_max_ms=0 trim=0 sends=0 batch_max=0
+16:15:01 192.168.60.113 I (158812) link.voice: call uplink: chunks=0 frames=0 pcm_bytes=0 peak=0 ret_ok=0 ret_fail=0 withheld=68 live=0 drop_chunks=0 drop_bytes=0 backlog_max=0 backlog=0 spk_drop=0 iters=68 mic_ms=875 work_ms=5 mic_pkts=43 mic_samp=13826 mic_miss=1
+16:15:01 192.168.60.113 I (158830) link.voice: call diag: down_ms=2 ev_ms=0 up_ms=0 early_drop=0 mic_poll_gap_max=115 busy_skip=0
+16:15:02 192.168.60.113 I (159396) tom.voice: mic diag: avail_entry=57 wait_ms=841 wait_max=25 deadline_hits=18 got_min=0 underrun_reads=39 guard_reads=0 trim_cnt=0
+16:15:02 192.168.60.113 I (159456) tom.voice: mic peak=3390 rms=567 mean=0 clip=0.00% n=16160 first=[375 867 851 43] floor=667 gate=1.00 avail=160 ovf=0
+16:15:02 192.168.60.113 I (159799) muse_call: call pump: append=0 append_fail=0 drained=0 paced=0 held=0 state=2 media=1 ptt=0 talk=0 speaking=0 awaiting=0 s_in=0 mic_pend=0 polls=456 send_ms=0 send_max_ms=0 trim=0 sends=0 batch_max=0
+16:15:02 192.168.60.113 I (159816) link.voice: call uplink: chunks=0 frames=0 pcm_bytes=0 peak=0 ret_ok=0 ret_fail=0 withheld=72 live=0 drop_chunks=0 drop_bytes=0 backlog_max=0 backlog=0 spk_drop=0 iters=72 mic_ms=920 work_ms=39 mic_pkts=56 mic_samp=16194 mic_miss=0
+16:15:02 192.168.60.113 I (159847) link.voice: call diag: down_ms=0 ev_ms=0 up_ms=39 early_drop=0 mic_poll_gap_max=28 busy_skip=0
+16:15:03 192.168.60.113 I (160013) muse_call: call 87cb3b2e-a9ee-4355-8945-1df739169e90 live after 2135 ms
+16:15:03 192.168.60.113 I (160050) link.heartbeat: hb t=159s setup=done wifi=up ws=up raw=down ble=off int=56K/26K min=43K dma=29K/24K psram=761K tun rx+0/0B tx+0/0B drop+0
+16:15:03 192.168.60.113 I (160070) tom.voice: spk pcm peak=0 mean=0 n=320 first=[0 0 0 0] pushed=0 sil_drop=320
+16:15:03 192.168.60.113 I (160385) tom.spi: dbg spk_pkts=0 spk_samples=0 spk_fail=0 mic_pkts=8220 mic_samples=2456146 mic_miss=2 mic_ovf=0 timeouts=0 factory=0x0000 ext=1 sonix_active=0 sonix_used=0 dac_vol=100 init_rc=100 codec_start=0 underruns=0
+16:15:03 192.168.60.113 I (160411) tom.voice: mic diag: avail_entry=67 wait_ms=719 wait_max=22 deadline_hits=18 got_min=18 underrun_reads=37 guard_reads=0 trim_cnt=0
+16:15:03 192.168.60.113 I (160464) tom.voice: mic peak=3002 rms=370 mean=0 clip=0.00% n=16126 first=[-329 -153 -292 -380] floor=220 gate=0.18 avail=0 ovf=0
+16:15:03 192.168.60.113 [tom.status] ext_ready=1 link_down=0 spk_queued=0 spk_busy=0 mic_avail=0 battery=12 charging=0 dropped=0 missed=0
+16:15:03 192.168.60.113 I (160825) link.voice: call uplink: chunks=59 frames=12834 pcm_bytes=25668 peak=1933 ret_ok=59 ret_fail=0 withheld=13 live=1 drop_chunks=0 drop_bytes=0 backlog_max=8320 backlog=8388 spk_drop=0 iters=72 mic_ms=886 work_ms=60 mic_pkts=50 mic_samp=15840 mic_
+16:15:03 192.168.60.113 I (160847) link.voice: call diag: down_ms=1 ev_ms=1 up_ms=51 early_drop=22 mic_poll_gap_max=45 busy_skip=0
+16:15:04 192.168.60.113 I (160973) muse_call: call pump: append=13 append_fail=0 drained=0 paced=0 held=0 state=3 media=1 ptt=0 talk=0 speaking=0 awaiting=0 s_in=13440 mic_pend=0 polls=23 send_ms=321 send_max_ms=171 trim=0 sends=5 batch_max=4
+16:15:04 192.168.60.113 I (161419) tom.voice: mic diag: avail_entry=70 wait_ms=749 wait_max=25 deadline_hits=21 got_min=0 underrun_reads=41 guard_reads=0 trim_cnt=0
+16:15:04 192.168.60.113 I (161465) tom.voice: mic peak=20566 rms=914 mean=0 clip=0.00% n=16160 first=[-18 9 18 3] floor=827 gate=1.00 avail=34 ovf=0
+16:15:04 192.168.60.113 I (161471) tom.eyes: animate(BLINK,1,0.0) -> queued
+16:15:04 192.168.60.113 I (161483) tom.eyes: SKIN:REAL_CAT_GREEN -> queued (after idle blink)
+16:15:04 192.168.60.113 I (161506) tom.spi: cmd reply len=128 [0E01....(BLINK,1,0.0)...........................]
+16:15:04 192.168.60.113 I (161535) tom.spi: cmd reply len=128 [0E000E00AL_CAT_GREEN............................]
+16:15:04 192.168.60.113 I (161622) tom.spi: Sonix event: button.press_setup (376B)
+16:15:04 192.168.60.113 I (161645) tom.dual_slot: button press 2/5 in switch window
+16:15:04 192.168.60.113 I (161647) tom.voice: main button press (x1) -> virtual tap
+16:15:04 192.168.60.113 I (161656) link.voice: call: hanging up (press)
+16:15:04 192.168.60.113 I (161714) tom.spi: cmd reply len=128 [0E01....rruptActivity(1)........................]
+16:15:04 192.168.60.113 I (161831) link.voice: call uplink: chunks=58 frames=13440 pcm_bytes=26880 peak=20566 ret_ok=58 ret_fail=0 withheld=0 live=1 drop_chunks=0 drop_bytes=0 backlog_max=30148 backlog=30788 spk_drop=0 iters=68 mic_ms=919 work_ms=32 mic_pkts=39 mic_samp=12520 mi
+16:15:05 192.168.60.113 I (161848) link.voice: call diag: down_ms=0 ev_ms=1 up_ms=28 early_drop=14 mic_poll_gap_max=200 busy_skip=0
+16:15:05 192.168.60.113 I (162200) muse_chat_session: stream 4: POST /voice/end-call
+16:15:05 192.168.60.113 I (162202) muse_call: end-call 87cb3b2e-a9ee-4355-8945-1df739169e90 (CALL ENDED)
+16:15:05 192.168.60.113 I (162216) muse_call: call pump: append=4 append_fail=0 drained=0 paced=0 held=0 state=4 media=1 ptt=0 talk=0 speaking=0 awaiting=0 s_in=30788 mic_pend=0 polls=1 send_ms=967 send_max_ms=967 trim=0 sends=1 batch_max=4
+16:15:05 192.168.60.113 I (162429) tom.voice: mic diag: avail_entry=145 wait_ms=801 wait_max=26 deadline_hits=27 got_min=0 underrun_reads=39 guard_reads=0 trim_cnt=0
+16:15:05 192.168.60.113 I (162494) tom.voice: mic peak=10901 rms=1004 mean=0 clip=0.00% n=15392 first=[-356 -37 664 48] floor=249 gate=1.00 avail=18 ovf=0
+16:15:05 192.168.60.113 I (162847) link.voice: call uplink: chunks=0 frames=0 pcm_bytes=0 peak=0 ret_ok=0 ret_fail=0 withheld=0 live=1 drop_chunks=0 drop_bytes=0 backlog_max=0 backlog=30788 spk_drop=0 iters=81 mic_ms=936 work_ms=29 mic_pkts=48 mic_samp=19160 mic_miss=0

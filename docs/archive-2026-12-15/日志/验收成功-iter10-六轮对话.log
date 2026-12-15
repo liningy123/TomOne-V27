@@ -1,0 +1,1140 @@
+16:15:33 192.168.60.113 I (190198) link.heartbeat: hb t=190s setup=done wifi=up ws=up raw=down ble=off int=56K/26K min=43K dma=29K/24K psram=761K tun rx+0/0B tx+0/0B drop+0
+16:15:33 192.168.60.113 I (190437) muse_call: call pump: append=0 append_fail=0 drained=0 paced=0 held=0 state=0 media=0 ptt=0 talk=0 speaking=0 awaiting=0 s_in=30788 mic_pend=0 polls=48 send_ms=0 send_max_ms=0 trim=0 sends=0 batch_max=0
+16:15:33 192.168.60.113 I (190445) tom.spi: dbg spk_pkts=0 spk_samples=0 spk_fail=0 mic_pkts=9760 mic_samples=2934340 mic_miss=3 mic_ovf=0 timeouts=0 factory=0x0000 ext=1 sonix_active=0 sonix_used=0 dac_vol=100 init_rc=100 codec_start=0 underruns=0
+16:15:33 192.168.60.113 [tom.status] ext_ready=1 link_down=0 spk_queued=0 spk_busy=0 mic_avail=82 battery=12 charging=0 dropped=0 missed=0
+16:15:34 192.168.60.113 I (191088) tom.spi: Sonix event: button.press_setup (376B)
+16:15:34 192.168.60.113 I (191103) tom.dual_slot: button press 1/5 in switch window
+16:15:34 192.168.60.113 I (191105) tom.voice: main button press (x1) -> virtual tap
+16:15:34 192.168.60.113 I (191153) tom.spi: cmd reply len=128 [0E01....rruptActivity(1)........................]
+16:15:34 192.168.60.113 I (191164) tom.wake: standby: paused (voice busy)
+16:15:34 192.168.60.113 I (191173) tom.disp: skin: SKIN:STOP queued=1 (call starting, spk_busy=0)
+16:15:34 192.168.60.113 I (191188) tom.disp: display: exit standby (voice busy), animate eyes resume
+16:15:34 192.168.60.113 I (191189) tom.voice: mic diag: avail_entry=59 wait_ms=515 wait_max=26 deadline_hits=13 got_min=0 underrun_reads=28 guard_reads=0 trim_cnt=0
+16:15:34 192.168.60.113 I (191204) tom.spi: lcd direct-push exit
+16:15:34 192.168.60.113 I (191239) tom.voice: mic peak=10381 rms=2078 mean=0 clip=0.00% n=10242 first=[-1634 1261 7264 1694] floor=140 gate=1.00 avail=0 ovf=0
+16:15:34 192.168.60.113 I (191241) tom.eyes: animate(BLINK,1,0.0) -> queued
+16:15:34 192.168.60.113 I (191256) tom.eyes: SKIN:REAL_CAT_GREEN -> queued (after idle blink)
+16:15:34 192.168.60.113 I (191262) tom.spi: cmd reply len=128 [0E000E00OP......................................]
+16:15:34 192.168.60.113 I (191294) tom.spi: cmd reply len=128 [0E01....(BLINK,1,0.0)...........................]
+16:15:34 192.168.60.113 I (191323) tom.spi: cmd reply len=128 [0E01....(BLINK,1,0.0)...........................]
+16:15:34 192.168.60.113 I (191355) tom.spi: cmd reply len=128 [0E000E00AL_CAT_GREEN............................]
+16:15:34 192.168.60.113 I (191486) muse_chat_session: stream 5: POST /chat/stream
+16:15:34 192.168.60.113 I (191504) muse_call: call pump: append=0 append_fail=0 drained=0 paced=0 held=0 state=0 media=0 ptt=0 talk=0 speaking=0 awaiting=0 s_in=30788 mic_pend=0 polls=35 send_ms=0 send_max_ms=0 trim=0 sends=0 batch_max=0
+16:15:34 192.168.60.113 I (191579) tom.spi: set_volume 100 (ext_ready=1)
+16:15:34 192.168.60.113 I (191587) link.voice: call: volume re-asserted 100
+16:15:34 192.168.60.113 I (191645) link.voice: call: started (half duplex)
+16:15:34 192.168.60.113 I (191650) link.voice: call task: prio=5 core=1
+16:15:34 192.168.60.113 I (191680) muse_chat_session: turn cancelled
+16:15:34 192.168.60.113 I (191718) tom.spi: cmd reply len=128 [0E01....me(100).................................]
+16:15:34 192.168.60.113 I (191725) muse_chat_session: stream 6: POST /voice/realtime?call_id=8d5d345e-1c17-4777-9382-c36bc5aafaf6
+16:15:34 192.168.60.113 I (191730) muse_call: calling: 8d5d345e-1c17-4777-9382-c36bc5aafaf6
+16:15:35 192.168.60.113 I (192198) tom.voice: mic diag: avail_entry=97 wait_ms=812 wait_max=26 deadline_hits=24 got_min=0 underrun_reads=37 guard_reads=0 trim_cnt=0
+16:15:35 192.168.60.113 I (192216) muse_call: realtime: HTTP 200 after 512 ms
+16:15:35 192.168.60.113 I (192250) tom.voice: mic peak=3338 rms=637 mean=0 clip=0.00% n=13936 first=[-1534 -1777 -1608 -299] floor=117 gate=1.00 avail=2 ovf=0
+16:15:35 192.168.60.113 I (192506) muse_call: call pump: append=0 append_fail=0 drained=30788 paced=0 held=0 state=2 media=1 ptt=0 talk=0 speaking=0 awaiting=0 s_in=0 mic_pend=0 polls=338 send_ms=0 send_max_ms=0 trim=0 sends=0 batch_max=0
+16:15:35 192.168.60.113 I (192605) link.voice: call uplink: chunks=0 frames=0 pcm_bytes=0 peak=0 ret_ok=0 ret_fail=0 withheld=69 live=0 drop_chunks=0 drop_bytes=0 backlog_max=0 backlog=0 spk_drop=0 iters=69 mic_ms=908 work_ms=1 mic_pkts=46 mic_samp=14882 mic_miss=0
+16:15:35 192.168.60.113 I (192623) link.voice: call diag: down_ms=0 ev_ms=0 up_ms=1 early_drop=0 mic_poll_gap_max=99 busy_skip=0
+16:15:36 192.168.60.113 I (192902) muse_call: call 8d5d345e-1c17-4777-9382-c36bc5aafaf6 live after 1197 ms
+16:15:36 192.168.60.113 I (193103) tom.voice: spk pcm peak=0 mean=0 n=3200 first=[0 0 0 0] pushed=0 sil_drop=3200
+16:15:36 192.168.60.113 I (193209) tom.voice: mic diag: avail_entry=55 wait_ms=764 wait_max=25 deadline_hits=16 got_min=18 underrun_reads=37 guard_reads=0 trim_cnt=0
+16:15:36 192.168.60.113 I (193267) tom.voice: mic peak=25746 rms=4721 mean=0 clip=0.00% n=16192 first=[-657 -362 -529 -849] floor=950 gate=1.00 avail=34 ovf=0
+16:15:36 192.168.60.113 I (193610) link.voice: call uplink: chunks=48 frames=11168 pcm_bytes=22336 peak=16631 ret_ok=48 ret_fail=0 withheld=23 live=1 drop_chunks=0 drop_bytes=0 backlog_max=8640 backlog=5120 spk_drop=0 iters=71 mic_ms=891 work_ms=47 mic_pkts=52 mic_samp=15966 mic
+16:15:36 192.168.60.113 I (193632) link.voice: call diag: down_ms=1 ev_ms=1 up_ms=36 early_drop=20 mic_poll_gap_max=30 busy_skip=0
+16:15:36 192.168.60.113 I (193800) muse_call: call pump: append=13 append_fail=0 drained=0 paced=0 held=0 state=3 media=1 ptt=0 talk=0 speaking=0 awaiting=0 s_in=11520 mic_pend=0 polls=144 send_ms=174 send_max_ms=58 trim=0 sends=6 batch_max=4
+16:15:37 192.168.60.113 I (194806) muse_call: call pump: append=18 append_fail=0 drained=0 paced=0 held=0 state=3 media=1 ptt=0 talk=0 speaking=1 awaiting=0 s_in=0 mic_pend=0 polls=17 send_ms=199 send_max_ms=54 trim=0 sends=5 batch_max=4
+16:15:38 192.168.60.113 I (194915) tom.voice: mic peak=1898 rms=291 mean=0 clip=0.00% n=14240 first=[-863 -805 -932 -950] floor=386 gate=1.00 avail=11880 ovf=0
+16:15:38 192.168.60.113 I (194923) tom.voice: mic diag: avail_entry=252 wait_ms=556 wait_max=25 deadline_hits=14 got_min=0 underrun_reads=32 guard_reads=0 trim_cnt=0
+16:15:38 192.168.60.113 I (194943) link.voice: call uplink: chunks=37 frames=9120 pcm_bytes=18240 peak=1898 ret_ok=37 ret_fail=0 withheld=0 live=1 drop_chunks=0 drop_bytes=0 backlog_max=12160 backlog=640 spk_drop=0 iters=37 mic_ms=486 work_ms=815 mic_pkts=66 mic_samp=20680 mic_m
+16:15:38 192.168.60.113 I (194980) link.voice: call diag: down_ms=769 ev_ms=0 up_ms=40 early_drop=26 mic_poll_gap_max=80 busy_skip=0
+16:15:38 192.168.60.113 W (194993) tom.voice: mic backlog 13328 (>750ms): trimmed 10128, kept newest 200ms
+16:15:38 192.168.60.113 I (194995) tom.voice: spk pcm peak=0 mean=0 n=3200 first=[0 0 0 0] pushed=0 sil_drop=3200
+16:15:38 192.168.60.113 I (195316) tom.eyes: animate(BLINK,1,0.0) -> queued
+16:15:38 192.168.60.113 I (195316) tom.eyes: SKIN:REAL_CAT_GREEN -> queued (after idle blink)
+16:15:38 192.168.60.113 I (195338) tom.spi: cmd reply len=128 [0E01....(BLINK,1,0.0)...........................]
+16:15:38 192.168.60.113 I (195375) tom.spi: cmd reply len=128 [0E000E00AL_CAT_GREEN............................]
+16:15:38 192.168.60.113 I (195485) tom.spi: dbg spk_pkts=0 spk_samples=0 spk_fail=0 mic_pkts=9987 mic_samples=3009480 mic_miss=5 mic_ovf=0 timeouts=0 factory=0x0000 ext=1 sonix_active=0 sonix_used=0 dac_vol=100 init_rc=100 codec_start=0 underruns=0
+16:15:39 192.168.60.113 I (195919) tom.voice: mic peak=30233 rms=5709 mean=-1 clip=0.00% n=17168 first=[12 -88 -64 -395] floor=950 gate=1.00 avail=0 ovf=0
+16:15:39 192.168.60.113 I (195925) tom.voice: mic diag: avail_entry=532 wait_ms=567 wait_max=25 deadline_hits=12 got_min=0 underrun_reads=24 guard_reads=0 trim_cnt=1
+16:15:39 192.168.60.113 I (195943) muse_call: call pump: append=16 append_fail=0 drained=0 paced=0 held=0 state=3 media=1 ptt=0 talk=0 speaking=1 awaiting=0 s_in=17984 mic_pend=0 polls=9 send_ms=219 send_max_ms=68 trim=0 sends=4 batch_max=4
+16:15:39 192.168.60.113 I (195945) link.voice: call uplink: chunks=68 frames=19088 pcm_bytes=38176 peak=30233 ret_ok=68 ret_fail=0 withheld=0 live=1 drop_chunks=0 drop_bytes=0 backlog_max=17984 backlog=18336 spk_drop=0 iters=68 mic_ms=860 work_ms=78 mic_pkts=39 mic_samp=15754 mi
+16:15:39 192.168.60.113 I (195987) link.voice: call diag: down_ms=13 ev_ms=2 up_ms=49 early_drop=74 mic_poll_gap_max=92 busy_skip=0
+16:15:39 192.168.60.113 I (196321) link.heartbeat: hb t=196s setup=done wifi=up ws=up raw=down ble=off int=56K/26K min=43K dma=29K/24K psram=745K tun rx+0/0B tx+0/0B drop+0
+16:15:40 192.168.60.113 I (196932) tom.voice: mic peak=20963 rms=3403 mean=1 clip=0.00% n=15954 first=[598 94 416 1336] floor=513 gate=0.18 avail=270 ovf=0
+16:15:40 192.168.60.113 I (196969) tom.voice: mic diag: avail_entry=104 wait_ms=589 wait_max=21 deadline_hits=19 got_min=18 underrun_reads=36 guard_reads=0 trim_cnt=0
+16:15:40 192.168.60.113 I (196984) muse_call: call pump: append=24 append_fail=0 drained=0 paced=0 held=0 state=3 media=1 ptt=0 talk=0 speaking=1 awaiting=0 s_in=7072 mic_pend=0 polls=3 send_ms=305 send_max_ms=73 trim=11936 sends=6 batch_max=4
+16:15:40 192.168.60.113 I (196988) link.voice: call uplink: chunks=71 frames=15954 pcm_bytes=31908 peak=20963 ret_ok=71 ret_fail=0 withheld=0 live=1 drop_chunks=0 drop_bytes=0 backlog_max=9532 backlog=7712 spk_drop=0 iters=71 mic_ms=899 work_ms=74 mic_pkts=56 mic_samp=16720 mic_
+16:15:40 192.168.60.113 I (197034) link.voice: call diag: down_ms=1 ev_ms=0 up_ms=61 early_drop=42 mic_poll_gap_max=30 busy_skip=0
+16:15:41 192.168.60.113 I (197951) tom.voice: mic peak=17711 rms=3308 mean=-4 clip=0.00% n=16430 first=[27 3 29 45] floor=407 gate=1.00 avail=34 ovf=0
+16:15:41 192.168.60.113 I (197969) tom.voice: mic diag: avail_entry=143 wait_ms=614 wait_max=23 deadline_hits=16 got_min=18 underrun_reads=34 guard_reads=0 trim_cnt=0
+16:15:41 192.168.60.113 I (197996) link.voice: call uplink: chunks=73 frames=16944 pcm_bytes=33888 peak=17711 ret_ok=73 ret_fail=0 withheld=0 live=1 drop_chunks=0 drop_bytes=0 backlog_max=11008 backlog=5760 spk_drop=0 iters=73 mic_ms=873 work_ms=64 mic_pkts=53 mic_samp=15840 mic
+16:15:41 192.168.60.113 I (198025) link.voice: call diag: down_ms=0 ev_ms=0 up_ms=54 early_drop=50 mic_poll_gap_max=30 busy_skip=0
+16:15:41 192.168.60.113 I (198311) muse_call: call pump: append=32 append_fail=0 drained=0 paced=0 held=0 state=3 media=1 ptt=0 talk=0 speaking=1 awaiting=0 s_in=11292 mic_pend=0 polls=4 send_ms=386 send_max_ms=68 trim=0 sends=8 batch_max=4
+16:15:42 192.168.60.113 I (198955) tom.voice: mic peak=17799 rms=3040 mean=4 clip=0.00% n=16000 first=[431 2525 3468 5062] floor=691 gate=1.00 avail=0 ovf=0
+16:15:42 192.168.60.113 I (198978) tom.voice: mic diag: avail_entry=80 wait_ms=625 wait_max=24 deadline_hits=17 got_min=18 underrun_reads=35 guard_reads=0 trim_cnt=0
+16:15:42 192.168.60.113 I (199000) link.voice: call uplink: chunks=70 frames=16286 pcm_bytes=32572 peak=17799 ret_ok=70 ret_fail=0 withheld=0 live=1 drop_chunks=0 drop_bytes=0 backlog_max=11772 backlog=11452 spk_drop=0 iters=70 mic_ms=888 work_ms=46 mic_pkts=54 mic_samp=16320 mi
+16:15:42 192.168.60.113 I (199019) link.voice: call diag: down_ms=0 ev_ms=1 up_ms=34 early_drop=44 mic_poll_gap_max=32 busy_skip=0
+16:15:42 192.168.60.113 I (199316) muse_call: call pump: append=24 append_fail=0 drained=0 paced=0 held=0 state=3 media=1 ptt=0 talk=0 speaking=1 awaiting=0 s_in=12320 mic_pend=0 polls=3 send_ms=271 send_max_ms=56 trim=0 sends=6 batch_max=4
+16:15:42 192.168.60.113 I (199398) tom.eyes: animate(BLINK,1,0.0) -> queued
+16:15:42 192.168.60.113 I (199403) tom.eyes: SKIN:REAL_CAT_GREEN -> queued (after idle blink)
+16:15:42 192.168.60.113 I (199426) tom.spi: cmd reply len=128 [0E01....(BLINK,1,0.0)...........................]
+16:15:42 192.168.60.113 I (199455) tom.spi: cmd reply len=128 [0E000E00AL_CAT_GREEN............................]
+16:15:43 192.168.60.113 I (199996) tom.voice: mic peak=4142 rms=534 mean=0 clip=0.00% n=15280 first=[1471 1992 2237 2376] floor=606 gate=1.00 avail=624 ovf=0
+16:15:43 192.168.60.113 I (200008) tom.voice: mic diag: avail_entry=96 wait_ms=665 wait_max=25 deadline_hits=19 got_min=0 underrun_reads=36 guard_reads=0 trim_cnt=0
+16:15:43 192.168.60.113 I (200021) link.voice: call uplink: chunks=66 frames=16080 pcm_bytes=32160 peak=2882 ret_ok=66 ret_fail=0 withheld=0 live=1 drop_chunks=0 drop_bytes=0 backlog_max=13076 backlog=9052 spk_drop=0 iters=66 mic_ms=897 work_ms=61 mic_pkts=44 mic_samp=15454 mic_
+16:15:43 192.168.60.113 I (200047) link.voice: call diag: down_ms=2 ev_ms=2 up_ms=44 early_drop=44 mic_poll_gap_max=56 busy_skip=0
+16:15:43 192.168.60.113 I (200331) muse_call: call pump: append=24 append_fail=0 drained=0 paced=0 held=0 state=3 media=1 ptt=0 talk=0 speaking=1 awaiting=0 s_in=15452 mic_pend=0 polls=3 send_ms=312 send_max_ms=74 trim=0 sends=6 batch_max=4
+16:15:43 192.168.60.113 I (200495) tom.spi: dbg spk_pkts=0 spk_samples=0 spk_fail=0 mic_pkts=10236 mic_samples=3088668 mic_miss=5 mic_ovf=0 timeouts=0 factory=0x0000 ext=1 sonix_active=0 sonix_used=0 dac_vol=100 init_rc=100 codec_start=0 underruns=0
+16:15:43 192.168.60.113 [tom.status] ext_ready=1 link_down=0 spk_queued=0 spk_busy=0 mic_avail=0 battery=12 charging=0 dropped=0 missed=0
+16:15:44 192.168.60.113 I (200921) link.voice: call heard: 今天天气怎么样？
+16:15:44 192.168.60.113 I (200997) tom.voice: mic peak=3358 rms=451 mean=0 clip=0.00% n=16400 first=[-768 -745 -370 -247] floor=647 gate=0.36 avail=0 ovf=0
+16:15:44 192.168.60.113 I (201019) tom.voice: mic diag: avail_entry=119 wait_ms=608 wait_max=23 deadline_hits=15 got_min=18 underrun_reads=33 guard_reads=0 trim_cnt=0
+16:15:44 192.168.60.113 I (201029) link.voice: call uplink: chunks=69 frames=16400 pcm_bytes=32800 peak=3358 ret_ok=69 ret_fail=0 withheld=0 live=1 drop_chunks=0 drop_bytes=0 backlog_max=16956 backlog=252 spk_drop=0 iters=69 mic_ms=893 work_ms=43 mic_pkts=51 mic_samp=15792 mic_m
+16:15:44 192.168.60.113 I (201060) link.voice: call diag: down_ms=1 ev_ms=3 up_ms=30 early_drop=42 mic_poll_gap_max=40 busy_skip=0
+16:15:44 192.168.60.113 I (201434) tom.voice: spk pcm peak=3320 mean=48 n=6400 first=[0 0 0 0] pushed=320 sil_drop=6080
+16:15:44 192.168.60.113 I (201444) tom.voice: mic guard: zeroing (audible tail 130 ms left, guard_chunks=1)
+16:15:44 192.168.60.113 I (201450) muse_call: call pump: append=26 append_fail=0 drained=0 paced=0 held=0 state=3 media=1 ptt=0 talk=0 speaking=0 awaiting=0 s_in=5760 mic_pend=0 polls=4 send_ms=343 send_max_ms=65 trim=11196 sends=8 batch_max=4
+16:15:44 192.168.60.113 I (201488) tom.spi: spk active: re-applied DAC volume 100
+16:15:44 192.168.60.113 I (201512) tom.spi: spk active: periodic SET_VOL 100
+16:15:45 192.168.60.113 I (202025) tom.voice: mic diag: avail_entry=178 wait_ms=254 wait_max=19 deadline_hits=5 got_min=18 underrun_reads=13 guard_reads=26 trim_cnt=0
+16:15:45 192.168.60.113 I (202063) link.voice: call uplink: chunks=28 frames=7040 pcm_bytes=14080 peak=1477 ret_ok=28 ret_fail=0 withheld=30 live=1 drop_chunks=0 drop_bytes=0 backlog_max=6076 backlog=0 spk_drop=0 iters=58 mic_ms=919 work_ms=62 mic_pkts=42 mic_samp=16804 mic_miss
+16:15:45 192.168.60.113 I (202098) link.voice: call diag: down_ms=14 ev_ms=0 up_ms=43 early_drop=13 mic_poll_gap_max=67 busy_skip=8
+16:15:45 192.168.60.113 I (202459) tom.voice: mic guard: zeroing (audible tail 273 ms left, guard_chunks=42)
+16:15:45 192.168.60.113 I (202471) tom.voice: spk pcm peak=16764 mean=1414 n=17600 first=[3090 2902 2702 2520] pushed=17600 sil_drop=0
+16:15:45 192.168.60.113 I (202504) tom.spi: spk active: periodic SET_VOL 100
+16:15:45 192.168.60.113 I (202677) link.heartbeat: hb t=202s setup=done wifi=up ws=up raw=down ble=off int=56K/26K min=43K dma=29K/24K psram=740K tun rx+0/0B tx+0/0B drop+0
+16:15:45 192.168.60.113 I (202678) muse_call: call pump: append=5 append_fail=0 drained=0 paced=0 held=0 state=3 media=1 ptt=0 talk=0 speaking=0 awaiting=0 s_in=0 mic_pend=0 polls=5 send_ms=49 send_max_ms=38 trim=0 sends=2 batch_max=4
+16:15:46 192.168.60.113 I (203036) tom.voice: mic diag: avail_entry=0 wait_ms=0 wait_max=0 deadline_hits=0 got_min=-1 underrun_reads=0 guard_reads=43 trim_cnt=0
+16:15:46 192.168.60.113 I (203073) link.voice: call uplink: chunks=0 frames=0 pcm_bytes=0 peak=0 ret_ok=0 ret_fail=0 withheld=43 live=1 drop_chunks=0 drop_bytes=0 backlog_max=0 backlog=0 spk_drop=0 iters=43 mic_ms=889 work_ms=78 mic_pkts=30 mic_samp=15964 mic_miss=0
+16:15:46 192.168.60.113 I (203101) link.voice: call diag: down_ms=29 ev_ms=0 up_ms=44 early_drop=0 mic_poll_gap_max=56 busy_skip=16
+16:15:46 192.168.60.113 I (203467) tom.voice: mic guard: zeroing (audible tail 365 ms left, guard_chunks=43)
+16:15:46 192.168.60.113 I (203479) tom.voice: spk pcm peak=14946 mean=2321 n=16320 first=[2908 3456 3848 4064] pushed=16320 sil_drop=0
+16:15:46 192.168.60.113 I (203527) tom.spi: spk active: periodic SET_VOL 100
+16:15:46 192.168.60.113 I (203808) muse_call: call pump: append=0 append_fail=0 drained=0 paced=0 held=0 state=3 media=1 ptt=0 talk=0 speaking=0 awaiting=0 s_in=0 mic_pend=0 polls=5 send_ms=0 send_max_ms=0 trim=0 sends=0 batch_max=0
+16:15:47 192.168.60.113 I (204039) tom.voice: mic diag: avail_entry=0 wait_ms=0 wait_max=0 deadline_hits=0 got_min=-1 underrun_reads=0 guard_reads=43 trim_cnt=0
+16:15:47 192.168.60.113 I (204094) link.voice: call uplink: chunks=0 frames=0 pcm_bytes=0 peak=0 ret_ok=0 ret_fail=0 withheld=44 live=1 drop_chunks=0 drop_bytes=0 backlog_max=0 backlog=0 spk_drop=0 iters=44 mic_ms=898 work_ms=79 mic_pkts=31 mic_samp=16320 mic_miss=0
+16:15:47 192.168.60.113 I (204119) link.voice: call diag: down_ms=21 ev_ms=0 up_ms=44 early_drop=0 mic_poll_gap_max=61 busy_skip=16
+16:15:47 192.168.60.113 I (204471) tom.voice: mic guard: zeroing (audible tail 361 ms left, guard_chunks=44)
+16:15:47 192.168.60.113 I (204495) tom.voice: spk pcm peak=10592 mean=1458 n=16320 first=[1116 2094 3238 4084] pushed=16320 sil_drop=0
+16:15:47 192.168.60.113 I (204520) tom.spi: spk active: periodic SET_VOL 100
+16:15:48 192.168.60.113 I (204890) tom.voice: mic peak=7791 rms=617 mean=0 clip=0.00% n=8354 first=[8 -15 -45 -7] floor=355 gate=1.00 avail=268 ovf=0
+16:15:48 192.168.60.113 I (204989) muse_call: call pump: append=0 append_fail=0 drained=0 paced=0 held=0 state=3 media=1 ptt=0 talk=0 speaking=0 awaiting=0 s_in=0 mic_pend=0 polls=5 send_ms=0 send_max_ms=0 trim=0 sends=0 batch_max=0
+16:15:48 192.168.60.113 I (205049) tom.voice: mic diag: avail_entry=77 wait_ms=107 wait_max=25 deadline_hits=4 got_min=0 underrun_reads=6 guard_reads=35 trim_cnt=0
+16:15:48 192.168.60.113 I (205115) link.voice: call uplink: chunks=0 frames=0 pcm_bytes=0 peak=0 ret_ok=0 ret_fail=0 withheld=47 live=1 drop_chunks=0 drop_bytes=0 backlog_max=0 backlog=0 spk_drop=0 iters=47 mic_ms=911 work_ms=62 mic_pkts=31 mic_samp=16256 mic_miss=0
+16:15:48 192.168.60.113 I (205139) link.voice: call diag: down_ms=20 ev_ms=0 up_ms=30 early_drop=0 mic_poll_gap_max=60 busy_skip=17
+16:15:48 192.168.60.113 I (205474) tom.voice: mic guard: zeroing (audible tail 358 ms left, guard_chunks=35)
+16:15:48 192.168.60.113 I (205500) tom.voice: spk pcm peak=14904 mean=1256 n=16000 first=[41 -137 -52 13] pushed=15680 sil_drop=320
+16:15:48 192.168.60.113 I (205516) tom.spi: dbg spk_pkts=126 spk_samples=65920 spk_fail=0 mic_pkts=10409 mic_samples=3169002 mic_miss=5 mic_ovf=0 timeouts=0 factory=0x0000 ext=1 sonix_active=1 sonix_used=3696 dac_vol=100 init_rc=100 codec_start=0 underruns=0
+16:15:48 192.168.60.113 I (205566) tom.spi: spk active: periodic SET_VOL 100
+16:15:49 192.168.60.113 I (206001) muse_call: call pump: append=0 append_fail=0 drained=0 paced=0 held=0 state=3 media=1 ptt=0 talk=0 speaking=0 awaiting=0 s_in=0 mic_pend=0 polls=40 send_ms=0 send_max_ms=0 trim=0 sends=0 batch_max=0
+16:15:49 192.168.60.113 I (206051) tom.voice: mic diag: avail_entry=0 wait_ms=0 wait_max=0 deadline_hits=0 got_min=-1 underrun_reads=0 guard_reads=44 trim_cnt=0
+16:15:49 192.168.60.113 I (206127) link.voice: call uplink: chunks=0 frames=0 pcm_bytes=0 peak=0 ret_ok=0 ret_fail=0 withheld=44 live=1 drop_chunks=0 drop_bytes=0 backlog_max=0 backlog=0 spk_drop=0 iters=44 mic_ms=902 work_ms=66 mic_pkts=30 mic_samp=16214 mic_miss=0
+16:15:49 192.168.60.113 I (206150) link.voice: call diag: down_ms=25 ev_ms=0 up_ms=33 early_drop=0 mic_poll_gap_max=67 busy_skip=15
+16:15:49 192.168.60.113 I (206487) tom.voice: mic guard: zeroing (audible tail 344 ms left, guard_chunks=44)
+16:15:49 192.168.60.113 I (206512) tom.voice: spk pcm peak=20206 mean=2179 n=16320 first=[-834 -920 -1012 -1124] pushed=16320 sil_drop=0
+16:15:49 192.168.60.113 I (206590) tom.spi: spk active: periodic SET_VOL 100
+16:15:50 192.168.60.113 I (207003) muse_call: call pump: append=0 append_fail=0 drained=0 paced=0 held=0 state=3 media=1 ptt=0 talk=0 speaking=0 awaiting=0 s_in=0 mic_pend=0 polls=74 send_ms=0 send_max_ms=0 trim=0 sends=0 batch_max=0
+16:15:50 192.168.60.113 I (207069) tom.voice: mic diag: avail_entry=0 wait_ms=0 wait_max=0 deadline_hits=0 got_min=-1 underrun_reads=0 guard_reads=45 trim_cnt=0
+16:15:50 192.168.60.113 I (207140) link.voice: call uplink: chunks=0 frames=0 pcm_bytes=0 peak=0 ret_ok=0 ret_fail=0 withheld=45 live=1 drop_chunks=0 drop_bytes=0 backlog_max=0 backlog=0 spk_drop=0 iters=45 mic_ms=911 work_ms=60 mic_pkts=31 mic_samp=16458 mic_miss=0
+16:15:50 192.168.60.113 I (207166) link.voice: call diag: down_ms=21 ev_ms=0 up_ms=31 early_drop=0 mic_poll_gap_max=59 busy_skip=18
+16:15:50 192.168.60.113 I (207429) tom.voice: mic peak=8265 rms=1618 mean=0 clip=0.00% n=2448 first=[-2931 -383 1572 -988] floor=355 gate=1.00 avail=402 ovf=0
+16:15:50 192.168.60.113 I (207512) tom.voice: spk pcm peak=7654 mean=686 n=16000 first=[1100 -210 -1310 2152] pushed=16000 sil_drop=0
+16:15:50 192.168.60.113 I (207555) tom.voice: mic guard: zeroing (audible tail 336 ms left, guard_chunks=41)
+16:15:50 192.168.60.113 I (207604) tom.spi: spk active: periodic SET_VOL 100
+16:15:51 192.168.60.113 I (208005) muse_call: call pump: append=0 append_fail=0 drained=0 paced=0 held=0 state=3 media=1 ptt=0 talk=0 speaking=0 awaiting=0 s_in=0 mic_pend=0 polls=70 send_ms=0 send_max_ms=0 trim=0 sends=0 batch_max=0
+16:15:51 192.168.60.113 I (208089) tom.voice: mic diag: avail_entry=126 wait_ms=68 wait_max=26 deadline_hits=1 got_min=128 underrun_reads=3 guard_reads=38 trim_cnt=0
+16:15:51 192.168.60.113 I (208146) link.voice: call uplink: chunks=0 frames=0 pcm_bytes=0 peak=0 ret_ok=0 ret_fail=0 withheld=46 live=1 drop_chunks=0 drop_bytes=0 backlog_max=0 backlog=0 spk_drop=0 iters=46 mic_ms=882 work_ms=78 mic_pkts=29 mic_samp=15824 mic_miss=0
+16:15:51 192.168.60.113 I (208158) link.voice: call diag: down_ms=23 ev_ms=1 up_ms=45 early_drop=0 mic_poll_gap_max=57 busy_skip=18
+16:15:51 192.168.60.113 I (208195) link.heartbeat: hb t=208s setup=done wifi=up ws=up raw=down ble=off int=56K/26K min=43K dma=29K/24K psram=761K tun rx+0/0B tx+0/0B drop+0
+16:15:51 192.168.60.113 I (208514) tom.voice: spk pcm peak=22744 mean=3202 n=16000 first=[0 0 0 0] pushed=16000 sil_drop=0
+16:15:51 192.168.60.113 I (208567) tom.voice: mic guard: zeroing (audible tail 344 ms left, guard_chunks=44)
+16:15:51 192.168.60.113 I (208625) tom.spi: spk active: periodic SET_VOL 100
+16:15:52 192.168.60.113 I (209006) muse_call: call pump: append=0 append_fail=0 drained=0 paced=0 held=0 state=3 media=1 ptt=0 talk=0 speaking=0 awaiting=0 s_in=0 mic_pend=0 polls=62 send_ms=0 send_max_ms=0 trim=0 sends=0 batch_max=0
+16:15:52 192.168.60.113 I (209097) tom.voice: mic diag: avail_entry=0 wait_ms=0 wait_max=0 deadline_hits=0 got_min=-1 underrun_reads=0 guard_reads=44 trim_cnt=0
+16:15:52 192.168.60.113 I (209154) link.voice: call uplink: chunks=0 frames=0 pcm_bytes=0 peak=0 ret_ok=0 ret_fail=0 withheld=44 live=1 drop_chunks=0 drop_bytes=0 backlog_max=0 backlog=0 spk_drop=0 iters=44 mic_ms=904 work_ms=61 mic_pkts=31 mic_samp=16288 mic_miss=0
+16:15:52 192.168.60.113 I (209169) link.voice: call diag: down_ms=20 ev_ms=0 up_ms=33 early_drop=0 mic_poll_gap_max=73 busy_skip=16
+16:15:52 192.168.60.113 I (209518) tom.voice: spk pcm peak=11642 mean=1876 n=16000 first=[2954 3988 5344 6380] pushed=16000 sil_drop=0
+16:15:52 192.168.60.113 I (209568) tom.voice: mic guard: zeroing (audible tail 344 ms left, guard_chunks=44)
+16:15:52 192.168.60.113 I (209653) tom.spi: spk active: periodic SET_VOL 100
+16:15:53 192.168.60.113 I (210098) tom.voice: mic diag: avail_entry=0 wait_ms=0 wait_max=0 deadline_hits=0 got_min=-1 underrun_reads=0 guard_reads=44 trim_cnt=0
+16:15:53 192.168.60.113 I (210100) muse_call: call pump: append=0 append_fail=0 drained=0 paced=0 held=0 state=3 media=1 ptt=0 talk=0 speaking=0 awaiting=0 s_in=0 mic_pend=0 polls=81 send_ms=0 send_max_ms=0 trim=0 sends=0 batch_max=0
+16:15:53 192.168.60.113 I (210169) link.voice: call uplink: chunks=0 frames=0 pcm_bytes=0 peak=0 ret_ok=0 ret_fail=0 withheld=45 live=1 drop_chunks=0 drop_bytes=0 backlog_max=0 backlog=0 spk_drop=0 iters=45 mic_ms=919 work_ms=49 mic_pkts=30 mic_samp=16244 mic_miss=0
+16:15:53 192.168.60.113 I (210193) link.voice: call diag: down_ms=12 ev_ms=0 up_ms=28 early_drop=0 mic_poll_gap_max=54 busy_skip=17
+16:15:53 192.168.60.113 I (210544) tom.voice: spk pcm peak=16230 mean=1842 n=16320 first=[1188 -202 -866 1326] pushed=16320 sil_drop=0
+16:15:53 192.168.60.113 I (210553) tom.spi: dbg spk_pkts=294 spk_samples=146560 spk_fail=0 mic_pkts=10557 mic_samples=3249594 mic_miss=5 mic_ovf=0 timeouts=0 factory=0x0000 ext=1 sonix_active=1 sonix_used=3774 dac_vol=100 init_rc=100 codec_start=0 underruns=0
+16:15:53 192.168.60.113 I (210589) tom.voice: mic guard: zeroing (audible tail 343 ms left, guard_chunks=44)
+16:15:53 192.168.60.113 I (210662) tom.spi: spk active: periodic SET_VOL 100
+16:15:53 192.168.60.113 [tom.status] ext_ready=1 link_down=0 spk_queued=320 spk_busy=1 mic_avail=0 battery=11 charging=0 dropped=0 missed=0
+16:15:54 192.168.60.113 I (211107) tom.voice: mic diag: avail_entry=0 wait_ms=0 wait_max=0 deadline_hits=0 got_min=-1 underrun_reads=0 guard_reads=44 trim_cnt=0
+16:15:54 192.168.60.113 I (211130) muse_call: call pump: append=0 append_fail=0 drained=0 paced=0 held=0 state=3 media=1 ptt=0 talk=0 speaking=0 awaiting=0 s_in=0 mic_pend=0 polls=71 send_ms=0 send_max_ms=0 trim=0 sends=0 batch_max=0
+16:15:54 192.168.60.113 I (211180) link.voice: call uplink: chunks=0 frames=0 pcm_bytes=0 peak=0 ret_ok=0 ret_fail=0 withheld=44 live=1 drop_chunks=0 drop_bytes=0 backlog_max=0 backlog=0 spk_drop=0 iters=44 mic_ms=893 work_ms=76 mic_pkts=27 mic_samp=15948 mic_miss=0
+16:15:54 192.168.60.113 I (211196) link.voice: call diag: down_ms=17 ev_ms=0 up_ms=48 early_drop=0 mic_poll_gap_max=59 busy_skip=17
+16:15:54 192.168.60.113 I (211555) tom.voice: spk pcm peak=10062 mean=2056 n=16320 first=[51 -46 -132 -159] pushed=16320 sil_drop=0
+16:15:54 192.168.60.113 I (211607) tom.voice: mic guard: zeroing (audible tail 344 ms left, guard_chunks=45)
+16:15:54 192.168.60.113 I (211683) tom.spi: spk active: periodic SET_VOL 100
+16:15:55 192.168.60.113 I (212118) tom.voice: mic diag: avail_entry=0 wait_ms=0 wait_max=0 deadline_hits=0 got_min=-1 underrun_reads=0 guard_reads=44 trim_cnt=0
+16:15:55 192.168.60.113 I (212131) muse_call: call pump: append=0 append_fail=0 drained=0 paced=0 held=0 state=3 media=1 ptt=0 talk=0 speaking=0 awaiting=0 s_in=0 mic_pend=0 polls=56 send_ms=0 send_max_ms=0 trim=0 sends=0 batch_max=0
+16:15:55 192.168.60.113 I (212190) link.voice: call uplink: chunks=0 frames=0 pcm_bytes=0 peak=0 ret_ok=0 ret_fail=0 withheld=44 live=1 drop_chunks=0 drop_bytes=0 backlog_max=0 backlog=0 spk_drop=0 iters=44 mic_ms=906 work_ms=62 mic_pkts=33 mic_samp=16198 mic_miss=0
+16:15:55 192.168.60.113 I (212218) link.voice: call diag: down_ms=14 ev_ms=0 up_ms=41 early_drop=0 mic_poll_gap_max=60 busy_skip=17
+16:15:55 192.168.60.113 I (212507) tom.voice: mic peak=4306 rms=938 mean=0 clip=0.00% n=2574 first=[-366 634 -781 -1153] floor=320 gate=1.00 avail=688 ovf=0
+16:15:55 192.168.60.113 I (212560) tom.voice: spk pcm peak=11022 mean=1084 n=16000 first=[-4740 -4006 -3420 -2842] pushed=16000 sil_drop=0
+16:15:55 192.168.60.113 I (212666) tom.voice: mic guard: zeroing (audible tail 306 ms left, guard_chunks=38)
+16:15:55 192.168.60.113 I (212703) tom.spi: spk active: periodic SET_VOL 100
+16:15:56 192.168.60.113 I (213123) tom.voice: mic diag: avail_entry=177 wait_ms=102 wait_max=25 deadline_hits=3 got_min=0 underrun_reads=6 guard_reads=36 trim_cnt=0
+16:15:56 192.168.60.113 I (213198) muse_call: response done: completed
+16:15:56 192.168.60.113 I (213204) link.voice: call uplink: chunks=0 frames=0 pcm_bytes=0 peak=0 ret_ok=0 ret_fail=0 withheld=50 live=1 drop_chunks=0 drop_bytes=0 backlog_max=0 backlog=0 spk_drop=0 iters=50 mic_ms=897 work_ms=66 mic_pkts=32 mic_samp=16538 mic_miss=0
+16:15:56 192.168.60.113 I (213228) link.voice: call diag: down_ms=19 ev_ms=0 up_ms=39 early_drop=0 mic_poll_gap_max=47 busy_skip=17
+16:15:56 192.168.60.113 I (213275) muse_call: call pump: append=0 append_fail=0 drained=0 paced=0 held=0 state=3 media=1 ptt=0 talk=0 speaking=0 awaiting=0 s_in=0 mic_pend=0 polls=64 send_ms=0 send_max_ms=0 trim=0 sends=0 batch_max=0
+16:15:56 192.168.60.113 I (213285) link.heartbeat: hb t=213s setup=done wifi=up ws=up raw=down ble=off int=56K/26K min=43K dma=29K/24K psram=750K tun rx+0/0B tx+0/0B drop+0
+16:15:56 192.168.60.113 I (213582) tom.voice: spk pcm peak=17268 mean=2252 n=16320 first=[-6 -5 0 7] pushed=15680 sil_drop=640
+16:15:56 192.168.60.113 I (213666) tom.voice: mic guard: zeroing (audible tail 305 ms left, guard_chunks=44)
+16:15:56 192.168.60.113 I (213728) tom.spi: spk active: periodic SET_VOL 100
+16:15:57 192.168.60.113 I (214136) tom.voice: mic diag: avail_entry=0 wait_ms=0 wait_max=0 deadline_hits=0 got_min=-1 underrun_reads=0 guard_reads=44 trim_cnt=0
+16:15:57 192.168.60.113 I (214184) tom.voice: mic peak=17593 rms=3339 mean=-1 clip=0.00% n=3392 first=[-390 810 -2741 2057] floor=320 gate=1.00 avail=592 ovf=0
+16:15:57 192.168.60.113 I (214221) link.voice: call uplink: chunks=8 frames=2512 pcm_bytes=5024 peak=12468 ret_ok=8 ret_fail=0 withheld=38 live=1 drop_chunks=0 drop_bytes=0 backlog_max=2464 backlog=3104 spk_drop=0 iters=46 mic_ms=907 work_ms=63 mic_pkts=32 mic_samp=16212 mic_mis
+16:15:57 192.168.60.113 I (214249) link.voice: call diag: down_ms=24 ev_ms=0 up_ms=31 early_drop=0 mic_poll_gap_max=48 busy_skip=18
+16:15:57 192.168.60.113 I (214373) muse_call: call pump: append=1 append_fail=0 drained=0 paced=0 held=0 state=3 media=1 ptt=0 talk=0 speaking=0 awaiting=0 s_in=8736 mic_pend=0 polls=57 send_ms=21 send_max_ms=21 trim=0 sends=1 batch_max=1
+16:15:57 192.168.60.113 I (214592) tom.voice: spk pcm peak=8528 mean=353 n=16320 first=[-5564 -5270 -4598 -4226] pushed=10880 sil_drop=5440
+16:15:57 192.168.60.113 I (214729) tom.spi: spk active: periodic SET_VOL 100
+16:15:58 192.168.60.113 I (215152) tom.voice: mic diag: avail_entry=117 wait_ms=607 wait_max=25 deadline_hits=16 got_min=0 underrun_reads=31 guard_reads=0 trim_cnt=0
+16:15:58 192.168.60.113 I (215202) tom.voice: mic peak=12468 rms=1513 mean=1 clip=0.00% n=16768 first=[7057 -7822 -3024 12468] floor=710 gate=1.00 avail=112 ovf=0
+16:15:58 192.168.60.113 I (215211) tom.eyes: animate(BLINK,1,0.0) -> queued
+16:15:58 192.168.60.113 I (215212) tom.eyes: SKIN:REAL_CAT_GREEN -> queued (after idle blink)
+16:15:58 192.168.60.113 I (215225) link.voice: call uplink: chunks=66 frames=16288 pcm_bytes=32576 peak=8584 ret_ok=66 ret_fail=0 withheld=0 live=1 drop_chunks=0 drop_bytes=0 backlog_max=13184 backlog=10720 spk_drop=0 iters=66 mic_ms=883 work_ms=56 mic_pkts=46 mic_samp=15820 mic
+16:15:58 192.168.60.113 I (215228) tom.spi: cmd reply len=128 [0E01....(BLINK,1,0.0)...........................]
+16:15:58 192.168.60.113 I (215260) link.voice: call diag: down_ms=5 ev_ms=3 up_ms=35 early_drop=44 mic_poll_gap_max=47 busy_skip=1
+16:15:58 192.168.60.113 I (215265) tom.spi: cmd reply len=128 [0E000E00AL_CAT_GREEN............................]
+16:15:58 192.168.60.113 I (215526) muse_call: call pump: append=24 append_fail=0 drained=0 paced=0 held=0 state=3 media=1 ptt=0 talk=0 speaking=0 awaiting=0 s_in=16068 mic_pend=0 polls=3 send_ms=392 send_max_ms=75 trim=0 sends=6 batch_max=4
+16:15:58 192.168.60.113 I (215571) tom.spi: dbg spk_pkts=422 spk_samples=205760 spk_fail=0 mic_pkts=10727 mic_samples=3328924 mic_miss=5 mic_ovf=0 timeouts=0 factory=0x0000 ext=1 sonix_active=0 sonix_used=0 dac_vol=100 init_rc=100 codec_start=0 underruns=0
+16:15:59 192.168.60.113 I (216162) tom.voice: mic diag: avail_entry=117 wait_ms=628 wait_max=26 deadline_hits=17 got_min=0 underrun_reads=33 guard_reads=0 trim_cnt=0
+16:15:59 192.168.60.113 I (216204) tom.voice: mic peak=10713 rms=2029 mean=-1 clip=0.00% n=14898 first=[-567 -2272 -2769 -2953] floor=950 gate=1.00 avail=0 ovf=0
+16:15:59 192.168.60.113 I (216237) link.voice: call uplink: chunks=69 frames=17312 pcm_bytes=34624 peak=10713 ret_ok=69 ret_fail=0 withheld=0 live=1 drop_chunks=0 drop_bytes=0 backlog_max=16068 backlog=6780 spk_drop=0 iters=69 mic_ms=874 work_ms=70 mic_pkts=41 mic_samp=15392 mic
+16:15:59 192.168.60.113 I (216265) link.voice: call diag: down_ms=2 ev_ms=1 up_ms=55 early_drop=48 mic_poll_gap_max=76 busy_skip=0
+16:15:59 192.168.60.113 I (216530) muse_call: call pump: append=22 append_fail=0 drained=0 paced=0 held=0 state=3 media=1 ptt=0 talk=0 speaking=0 awaiting=0 s_in=10972 mic_pend=0 polls=3 send_ms=266 send_max_ms=62 trim=10308 sends=6 batch_max=4
+16:16:00 192.168.60.113 I (217163) tom.voice: mic diag: avail_entry=66 wait_ms=649 wait_max=24 deadline_hits=18 got_min=18 underrun_reads=38 guard_reads=0 trim_cnt=0
+16:16:00 192.168.60.113 I (217210) tom.voice: mic peak=4518 rms=756 mean=0 clip=0.00% n=16206 first=[-138 253 -274 -649] floor=177 gate=1.00 avail=114 ovf=0
+16:16:00 192.168.60.113 I (217250) link.voice: call uplink: chunks=71 frames=16194 pcm_bytes=32388 peak=4518 ret_ok=71 ret_fail=0 withheld=0 live=1 drop_chunks=0 drop_bytes=0 backlog_max=11328 backlog=8448 spk_drop=0 iters=71 mic_ms=901 work_ms=45 mic_pkts=52 mic_samp=16194 mic_
+16:16:00 192.168.60.113 I (217279) link.voice: call diag: down_ms=0 ev_ms=0 up_ms=36 early_drop=48 mic_poll_gap_max=51 busy_skip=0
+16:16:00 192.168.60.113 I (217542) muse_call: call pump: append=24 append_fail=0 drained=0 paced=0 held=0 state=3 media=1 ptt=0 talk=0 speaking=0 awaiting=0 s_in=12892 mic_pend=0 polls=3 send_ms=285 send_max_ms=67 trim=0 sends=6 batch_max=4
+16:16:01 192.168.60.113 I (218171) tom.voice: mic diag: avail_entry=66 wait_ms=711 wait_max=25 deadline_hits=16 got_min=0 underrun_reads=38 guard_reads=0 trim_cnt=0
+16:16:01 192.168.60.113 I (218225) tom.voice: mic peak=9701 rms=2133 mean=0 clip=0.00% n=16400 first=[346 -166 674 -130] floor=950 gate=1.00 avail=34 ovf=0
+16:16:01 192.168.60.113 I (218256) link.voice: call uplink: chunks=71 frames=16480 pcm_bytes=32960 peak=9701 ret_ok=71 ret_fail=0 withheld=0 live=1 drop_chunks=0 drop_bytes=0 backlog_max=20288 backlog=20928 spk_drop=0 iters=71 mic_ms=900 work_ms=43 mic_pkts=54 mic_samp=16320 mic
+16:16:01 192.168.60.113 I (218276) link.voice: call diag: down_ms=2 ev_ms=0 up_ms=36 early_drop=32 mic_poll_gap_max=30 busy_skip=0
+16:16:01 192.168.60.113 I (218653) link.heartbeat: hb t=218s setup=done wifi=up ws=up raw=down ble=off int=56K/26K min=43K dma=29K/24K psram=720K tun rx+0/0B tx+0/0B drop+0
+16:16:02 192.168.60.113 I (219176) tom.voice: mic diag: avail_entry=51 wait_ms=839 wait_max=25 deadline_hits=19 got_min=0 underrun_reads=38 guard_reads=0 trim_cnt=0
+16:16:02 192.168.60.113 I (219232) tom.eyes: animate(BLINK,1,0.0) -> queued
+16:16:02 192.168.60.113 I (219233) tom.voice: mic peak=5146 rms=884 mean=0 clip=0.00% n=15874 first=[1118 777 -33 -892] floor=454 gate=1.00 avail=0 ovf=0
+16:16:02 192.168.60.113 I (219253) tom.eyes: SKIN:REAL_CAT_GREEN -> queued (after idle blink)
+16:16:02 192.168.60.113 I (219278) link.voice: call uplink: chunks=72 frames=16640 pcm_bytes=33280 peak=5146 ret_ok=72 ret_fail=0 withheld=0 live=1 drop_chunks=0 drop_bytes=0 backlog_max=48448 backlog=49088 spk_drop=0 iters=72 mic_ms=933 work_ms=37 mic_pkts=53 mic_samp=15840 mic
+16:16:02 192.168.60.113 I (219278) tom.spi: cmd reply len=128 [0E01....(BLINK,1,0.0)...........................]
+16:16:02 192.168.60.113 I (219313) link.voice: call diag: down_ms=0 ev_ms=0 up_ms=32 early_drop=8 mic_poll_gap_max=83 busy_skip=0
+16:16:02 192.168.60.113 I (219318) tom.spi: cmd reply len=128 [0E000E00AL_CAT_GREEN............................]
+16:16:02 192.168.60.113 I (219375) muse_call: call pump: append=16 append_fail=0 drained=0 paced=0 held=0 state=3 media=1 ptt=0 talk=0 speaking=0 awaiting=0 s_in=52128 mic_pend=0 polls=2 send_ms=1273 send_max_ms=1107 trim=0 sends=4 batch_max=4
+16:16:03 192.168.60.113 I (220182) tom.voice: mic diag: avail_entry=130 wait_ms=658 wait_max=26 deadline_hits=18 got_min=0 underrun_reads=32 guard_reads=0 trim_cnt=0
+16:16:03 192.168.60.113 I (220243) tom.voice: mic peak=6725 rms=1158 mean=0 clip=0.00% n=15342 first=[-799 -710 -601 -847] floor=615 gate=1.00 avail=18 ovf=0
+16:16:03 192.168.60.113 I (220291) link.voice: call uplink: chunks=68 frames=17406 pcm_bytes=34812 peak=6725 ret_ok=68 ret_fail=0 withheld=0 live=1 drop_chunks=0 drop_bytes=0 backlog_max=52128 backlog=9372 spk_drop=0 iters=68 mic_ms=887 work_ms=55 mic_pkts=42 mic_samp=15486 mic_
+16:16:03 192.168.60.113 I (220317) link.voice: call diag: down_ms=4 ev_ms=0 up_ms=44 early_drop=48 mic_poll_gap_max=75 busy_skip=0
+16:16:03 192.168.60.113 I (220392) muse_call: call pump: append=22 append_fail=0 drained=0 paced=0 held=0 state=3 media=1 ptt=0 talk=0 speaking=0 awaiting=0 s_in=12956 mic_pend=0 polls=3 send_ms=265 send_max_ms=50 trim=46368 sends=6 batch_max=4
+16:16:03 192.168.60.113 I (220573) tom.spi: dbg spk_pkts=422 spk_samples=205760 spk_fail=0 mic_pkts=10975 mic_samples=3407964 mic_miss=5 mic_ovf=0 timeouts=0 factory=0x0000 ext=1 sonix_active=0 sonix_used=0 dac_vol=100 init_rc=100 codec_start=0 underruns=0
+16:16:03 192.168.60.113 [tom.status] ext_ready=1 link_down=0 spk_queued=0 spk_busy=0 mic_avail=18 battery=11 charging=0 dropped=0 missed=0
+16:16:04 192.168.60.113 I (221195) tom.voice: mic diag: avail_entry=68 wait_ms=636 wait_max=21 deadline_hits=18 got_min=18 underrun_reads=38 guard_reads=0 trim_cnt=0
+16:16:04 192.168.60.113 I (221260) tom.voice: mic peak=6656 rms=796 mean=0 clip=0.00% n=16304 first=[-125 -529 -449 -893] floor=950 gate=1.00 avail=34 ovf=0
+16:16:04 192.168.60.113 I (221295) link.voice: call uplink: chunks=71 frames=16194 pcm_bytes=32388 peak=6656 ret_ok=71 ret_fail=0 withheld=0 live=1 drop_chunks=0 drop_bytes=0 backlog_max=13372 backlog=11040 spk_drop=0 iters=71 mic_ms=893 work_ms=42 mic_pkts=53 mic_samp=16320 mic
+16:16:04 192.168.60.113 I (221319) link.voice: call diag: down_ms=0 ev_ms=0 up_ms=32 early_drop=46 mic_poll_gap_max=38 busy_skip=0
+16:16:04 192.168.60.113 I (221430) muse_call: call pump: append=24 append_fail=0 drained=0 paced=0 held=0 state=3 media=1 ptt=0 talk=0 speaking=0 awaiting=0 s_in=15132 mic_pend=0 polls=3 send_ms=269 send_max_ms=64 trim=0 sends=6 batch_max=4
+16:16:05 192.168.60.113 I (222196) tom.voice: mic diag: avail_entry=63 wait_ms=648 wait_max=21 deadline_hits=15 got_min=18 underrun_reads=36 guard_reads=0 trim_cnt=0
+16:16:05 192.168.60.113 I (222280) tom.voice: mic peak=3225 rms=423 mean=0 clip=0.00% n=16320 first=[416 -342 -1076 -1162] floor=757 gate=1.00 avail=34 ovf=0
+16:16:05 192.168.60.113 I (222301) link.voice: call uplink: chunks=68 frames=15806 pcm_bytes=31612 peak=3225 ret_ok=68 ret_fail=0 withheld=0 live=1 drop_chunks=0 drop_bytes=0 backlog_max=16164 backlog=4416 spk_drop=0 iters=68 mic_ms=896 work_ms=43 mic_pkts=54 mic_samp=15840 mic_
+16:16:05 192.168.60.113 I (222330) link.voice: call diag: down_ms=1 ev_ms=0 up_ms=34 early_drop=44 mic_poll_gap_max=27 busy_skip=0
+16:16:05 192.168.60.113 I (222442) muse_call: call pump: append=21 append_fail=0 drained=0 paced=0 held=0 state=3 media=1 ptt=0 talk=0 speaking=0 awaiting=0 s_in=9216 mic_pend=0 polls=3 send_ms=263 send_max_ms=60 trim=10404 sends=6 batch_max=4
+16:16:06 192.168.60.113 I (223197) tom.voice: mic diag: avail_entry=88 wait_ms=638 wait_max=21 deadline_hits=16 got_min=18 underrun_reads=33 guard_reads=0 trim_cnt=0
+16:16:06 192.168.60.113 I (223249) tom.eyes: animate(BLINK,1,0.0) -> queued
+16:16:06 192.168.60.113 I (223253) tom.eyes: SKIN:REAL_CAT_GREEN -> queued (after idle blink)
+16:16:06 192.168.60.113 I (223268) tom.spi: cmd reply len=128 [0E01....(BLINK,1,0.0)...........................]
+16:16:06 192.168.60.113 I (223305) tom.voice: mic peak=3721 rms=601 mean=0 clip=0.00% n=15840 first=[172 76 -251 -121] floor=534 gate=1.00 avail=560 ovf=0
+16:16:06 192.168.60.113 I (223308) tom.spi: cmd reply len=128 [0E000E00AL_CAT_GREEN............................]
+16:16:06 192.168.60.113 I (223317) link.voice: call uplink: chunks=69 frames=16160 pcm_bytes=32320 peak=3721 ret_ok=69 ret_fail=0 withheld=0 live=1 drop_chunks=0 drop_bytes=0 backlog_max=10884 backlog=6656 spk_drop=0 iters=69 mic_ms=894 work_ms=58 mic_pkts=50 mic_samp=16240 mic_
+16:16:06 192.168.60.113 I (223352) link.voice: call diag: down_ms=2 ev_ms=1 up_ms=42 early_drop=46 mic_poll_gap_max=54 busy_skip=0
+16:16:06 192.168.60.113 I (223491) muse_call: call pump: append=24 append_fail=0 drained=0 paced=0 held=0 state=3 media=1 ptt=0 talk=0 speaking=0 awaiting=0 s_in=11908 mic_pend=0 polls=3 send_ms=285 send_max_ms=72 trim=0 sends=6 batch_max=4
+16:16:07 192.168.60.113 I (224204) tom.voice: mic diag: avail_entry=122 wait_ms=645 wait_max=26 deadline_hits=18 got_min=0 underrun_reads=32 guard_reads=0 trim_cnt=0
+16:16:07 192.168.60.113 I (224324) tom.voice: mic peak=4199 rms=634 mean=0 clip=0.00% n=15840 first=[-744 -183 143 629] floor=641 gate=1.00 avail=34 ovf=0
+16:16:07 192.168.60.113 I (224333) link.voice: call uplink: chunks=66 frames=16480 pcm_bytes=32960 peak=4199 ret_ok=66 ret_fail=0 withheld=0 live=1 drop_chunks=0 drop_bytes=0 backlog_max=13056 backlog=8896 spk_drop=0 iters=66 mic_ms=902 work_ms=56 mic_pkts=43 mic_samp=15314 mic_
+16:16:07 192.168.60.113 I (224359) link.voice: call diag: down_ms=2 ev_ms=0 up_ms=42 early_drop=48 mic_poll_gap_max=70 busy_skip=0
+16:16:07 192.168.60.113 I (224524) muse_call: call pump: append=24 append_fail=0 drained=0 paced=0 held=0 state=3 media=1 ptt=0 talk=0 speaking=0 awaiting=0 s_in=14976 mic_pend=0 polls=3 send_ms=278 send_max_ms=69 trim=0 sends=6 batch_max=4
+16:16:07 192.168.60.113 I (224538) link.heartbeat: hb t=224s setup=done wifi=up ws=up raw=down ble=off int=56K/26K min=43K dma=29K/24K psram=740K tun rx+0/0B tx+0/0B drop+0
+16:16:08 192.168.60.113 I (225215) tom.voice: mic diag: avail_entry=79 wait_ms=628 wait_max=20 deadline_hits=16 got_min=18 underrun_reads=32 guard_reads=0 trim_cnt=0
+16:16:08 192.168.60.113 I (225325) tom.voice: mic peak=10652 rms=1115 mean=0 clip=0.00% n=16000 first=[512 582 433 -31] floor=229 gate=1.00 avail=0 ovf=0
+16:16:08 192.168.60.113 I (225341) link.voice: call uplink: chunks=69 frames=16000 pcm_bytes=32000 peak=10652 ret_ok=69 ret_fail=0 withheld=0 live=1 drop_chunks=0 drop_bytes=0 backlog_max=15616 backlog=10176 spk_drop=0 iters=69 mic_ms=894 work_ms=45 mic_pkts=51 mic_samp=16336 mi
+16:16:08 192.168.60.113 I (225373) link.voice: call diag: down_ms=0 ev_ms=0 up_ms=38 early_drop=46 mic_poll_gap_max=39 busy_skip=0
+16:16:08 192.168.60.113 I (225575) tom.spi: dbg spk_pkts=422 spk_samples=205760 spk_fail=0 mic_pkts=11222 mic_samples=3487068 mic_miss=5 mic_ovf=0 timeouts=0 factory=0x0000 ext=1 sonix_active=0 sonix_used=0 dac_vol=100 init_rc=100 codec_start=0 underruns=0
+16:16:08 192.168.60.113 I (225823) muse_call: call pump: append=32 append_fail=0 drained=0 paced=0 held=0 state=3 media=1 ptt=0 talk=0 speaking=0 awaiting=0 s_in=15936 mic_pend=0 polls=4 send_ms=385 send_max_ms=80 trim=0 sends=8 batch_max=4
+16:16:09 192.168.60.113 I (226218) tom.voice: mic diag: avail_entry=91 wait_ms=595 wait_max=22 deadline_hits=17 got_min=2 underrun_reads=36 guard_reads=0 trim_cnt=0
+16:16:09 192.168.60.113 I (226330) tom.voice: mic peak=3966 rms=861 mean=0 clip=0.00% n=16080 first=[62 -352 -397 -1293] floor=765 gate=1.00 avail=114 ovf=0
+16:16:09 192.168.60.113 I (226362) link.voice: call uplink: chunks=71 frames=16640 pcm_bytes=33280 peak=3966 ret_ok=71 ret_fail=0 withheld=0 live=1 drop_chunks=0 drop_bytes=0 backlog_max=15936 backlog=5692 spk_drop=0 iters=71 mic_ms=891 work_ms=55 mic_pkts=51 mic_samp=16304 mic_
+16:16:09 192.168.60.113 I (226384) link.voice: call diag: down_ms=1 ev_ms=0 up_ms=43 early_drop=48 mic_poll_gap_max=52 busy_skip=0
+16:16:09 192.168.60.113 I (226845) muse_call: call pump: append=22 append_fail=0 drained=0 paced=0 held=0 state=3 media=1 ptt=0 talk=0 speaking=0 awaiting=0 s_in=11132 mic_pend=0 polls=3 send_ms=295 send_max_ms=66 trim=9696 sends=6 batch_max=4
+16:16:10 192.168.60.113 I (227227) tom.voice: mic diag: avail_entry=62 wait_ms=658 wait_max=21 deadline_hits=14 got_min=18 underrun_reads=34 guard_reads=0 trim_cnt=0
+16:16:10 192.168.60.113 I (227249) tom.eyes: animate(BLINK,1,0.0) -> queued
+16:16:10 192.168.60.113 I (227266) tom.spi: cmd reply len=128 [0E01....(BLINK,1,0.0)...........................]
+16:16:10 192.168.60.113 I (227281) tom.eyes: SKIN:REAL_CAT_GREEN -> queued (after idle blink)
+16:16:10 192.168.60.113 I (227295) tom.spi: cmd reply len=128 [0E000E00AL_CAT_GREEN............................]
+16:16:10 192.168.60.113 I (227381) link.voice: call uplink: chunks=68 frames=15874 pcm_bytes=31748 peak=4103 ret_ok=68 ret_fail=0 withheld=0 live=1 drop_chunks=0 drop_bytes=0 backlog_max=11872 backlog=6720 spk_drop=0 iters=68 mic_ms=907 work_ms=44 mic_pkts=47 mic_samp=14880 mic_
+16:16:10 192.168.60.113 I (227410) link.voice: call diag: down_ms=2 ev_ms=0 up_ms=33 early_drop=44 mic_poll_gap_max=64 busy_skip=0
+16:16:10 192.168.60.113 I (227422) tom.voice: mic peak=4103 rms=574 mean=0 clip=0.00% n=15794 first=[752 859 735 365] floor=232 gate=1.00 avail=1680 ovf=0
+16:16:11 192.168.60.113 I (227902) muse_call: call pump: append=24 append_fail=0 drained=0 paced=0 held=0 state=3 media=1 ptt=0 talk=0 speaking=0 awaiting=0 s_in=18524 mic_pend=0 polls=3 send_ms=316 send_max_ms=79 trim=0 sends=6 batch_max=4
+16:16:11 192.168.60.113 I (228232) tom.voice: mic diag: avail_entry=209 wait_ms=652 wait_max=25 deadline_hits=21 got_min=0 underrun_reads=32 guard_reads=0 trim_cnt=0
+16:16:11 192.168.60.113 I (228403) link.voice: call uplink: chunks=74 frames=19022 pcm_bytes=38044 peak=12139 ret_ok=74 ret_fail=0 withheld=0 live=1 drop_chunks=0 drop_bytes=0 backlog_max=18524 backlog=3872 spk_drop=0 iters=74 mic_ms=902 work_ms=54 mic_pkts=45 mic_samp=17760 mic
+16:16:11 192.168.60.113 I (228417) link.voice: call diag: down_ms=5 ev_ms=3 up_ms=36 early_drop=48 mic_poll_gap_max=54 busy_skip=0
+16:16:11 192.168.60.113 I (228437) tom.voice: mic peak=12139 rms=1266 mean=0 clip=0.00% n=17742 first=[-888 -542 -556 -188] floor=950 gate=1.00 avail=304 ovf=0
+16:16:12 192.168.60.113 I (228931) muse_call: call pump: append=22 append_fail=0 drained=0 paced=0 held=0 state=3 media=1 ptt=0 talk=0 speaking=0 awaiting=0 s_in=10036 mic_pend=0 polls=3 send_ms=272 send_max_ms=61 trim=12764 sends=6 batch_max=4
+16:16:12 192.168.60.113 I (229239) tom.voice: mic diag: avail_entry=86 wait_ms=618 wait_max=23 deadline_hits=14 got_min=18 underrun_reads=34 guard_reads=0 trim_cnt=0
+16:16:12 192.168.60.113 I (229419) link.voice: call uplink: chunks=70 frames=16194 pcm_bytes=32388 peak=10200 ret_ok=70 ret_fail=0 withheld=0 live=1 drop_chunks=0 drop_bytes=0 backlog_max=11520 backlog=5540 spk_drop=0 iters=70 mic_ms=897 work_ms=45 mic_pkts=53 mic_samp=16320 mic
+16:16:12 192.168.60.113 I (229439) link.voice: call diag: down_ms=2 ev_ms=0 up_ms=33 early_drop=48 mic_poll_gap_max=30 busy_skip=0
+16:16:12 192.168.60.113 I (229466) tom.voice: mic peak=10200 rms=1869 mean=0 clip=0.00% n=16194 first=[326 -146 -1197 463] floor=950 gate=1.00 avail=304 ovf=0
+16:16:13 192.168.60.113 I (229988) muse_call: call pump: append=24 append_fail=0 drained=0 paced=0 held=0 state=3 media=1 ptt=0 talk=0 speaking=0 awaiting=0 s_in=13508 mic_pend=0 polls=3 send_ms=303 send_max_ms=57 trim=0 sends=6 batch_max=4
+16:16:13 192.168.60.113 I (230241) tom.voice: mic diag: avail_entry=74 wait_ms=663 wait_max=22 deadline_hits=18 got_min=18 underrun_reads=37 guard_reads=0 trim_cnt=0
+16:16:13 192.168.60.113 I (230423) link.voice: call uplink: chunks=72 frames=15984 pcm_bytes=31968 peak=9042 ret_ok=72 ret_fail=0 withheld=0 live=1 drop_chunks=0 drop_bytes=0 backlog_max=14080 backlog=6788 spk_drop=0 iters=72 mic_ms=885 work_ms=48 mic_pkts=52 mic_samp=15840 mic_
+16:16:13 192.168.60.113 I (230451) link.voice: call diag: down_ms=0 ev_ms=0 up_ms=40 early_drop=48 mic_poll_gap_max=30 busy_skip=0
+16:16:13 192.168.60.113 I (230472) tom.voice: mic peak=9042 rms=1633 mean=0 clip=0.00% n=15984 first=[1541 1905 2762 3401] floor=950 gate=1.00 avail=640 ovf=0
+16:16:13 192.168.60.113 I (230585) tom.spi: dbg spk_pkts=422 spk_samples=205760 spk_fail=0 mic_pkts=11467 mic_samples=3567228 mic_miss=5 mic_ovf=0 timeouts=0 factory=0x0000 ext=1 sonix_active=0 sonix_used=0 dac_vol=100 init_rc=100 codec_start=0 underruns=0
+16:16:13 192.168.60.113 [tom.status] ext_ready=1 link_down=0 spk_queued=0 spk_busy=0 mic_avail=18 battery=10 charging=0 dropped=0 missed=0
+16:16:14 192.168.60.113 I (230698) link.heartbeat: hb t=230s setup=done wifi=up ws=up raw=down ble=off int=56K/26K min=43K dma=29K/24K psram=740K tun rx+0/0B tx+0/0B drop+0
+16:16:14 192.168.60.113 I (231039) muse_call: call pump: append=24 append_fail=0 drained=0 paced=0 held=0 state=3 media=1 ptt=0 talk=0 speaking=0 awaiting=0 s_in=16704 mic_pend=0 polls=3 send_ms=287 send_max_ms=76 trim=0 sends=6 batch_max=4
+16:16:14 192.168.60.113 I (231248) tom.voice: mic diag: avail_entry=87 wait_ms=595 wait_max=19 deadline_hits=20 got_min=18 underrun_reads=35 guard_reads=0 trim_cnt=0
+16:16:14 192.168.60.113 I (231329) tom.eyes: animate(BLINK,1,0.0) -> queued
+16:16:14 192.168.60.113 I (231333) tom.eyes: SKIN:REAL_CAT_GREEN -> queued (after idle blink)
+16:16:14 192.168.60.113 I (231362) tom.spi: cmd reply len=128 [0E01....(BLINK,1,0.0)...........................]
+16:16:14 192.168.60.113 I (231401) tom.spi: cmd reply len=128 [0E000E00AL_CAT_GREEN............................]
+16:16:14 192.168.60.113 I (231446) link.voice: call uplink: chunks=70 frames=16398 pcm_bytes=32796 peak=5523 ret_ok=70 ret_fail=0 withheld=0 live=1 drop_chunks=0 drop_bytes=0 backlog_max=16740 backlog=5596 spk_drop=0 iters=70 mic_ms=893 work_ms=58 mic_pkts=50 mic_samp=16078 mic_
+16:16:14 192.168.60.113 I (231475) link.voice: call diag: down_ms=1 ev_ms=0 up_ms=45 early_drop=48 mic_poll_gap_max=42 busy_skip=0
+16:16:14 192.168.60.113 I (231493) tom.voice: mic peak=5523 rms=936 mean=0 clip=0.00% n=16078 first=[-56 -452 -1566 -656] floor=888 gate=1.00 avail=34 ovf=0
+16:16:15 192.168.60.113 I (232085) muse_call: call pump: append=22 append_fail=0 drained=0 paced=0 held=0 state=3 media=1 ptt=0 talk=0 speaking=0 awaiting=0 s_in=11836 mic_pend=0 polls=3 send_ms=267 send_max_ms=56 trim=10980 sends=6 batch_max=4
+16:16:15 192.168.60.113 I (232248) tom.voice: mic diag: avail_entry=89 wait_ms=672 wait_max=26 deadline_hits=20 got_min=0 underrun_reads=36 guard_reads=0 trim_cnt=0
+16:16:15 192.168.60.113 I (232446) link.voice: call uplink: chunks=70 frames=16738 pcm_bytes=33476 peak=2642 ret_ok=70 ret_fail=0 withheld=0 live=1 drop_chunks=0 drop_bytes=0 backlog_max=12832 backlog=13472 spk_drop=0 iters=70 mic_ms=882 work_ms=53 mic_pkts=44 mic_samp=15602 mic
+16:16:15 192.168.60.113 I (232474) link.voice: call diag: down_ms=1 ev_ms=1 up_ms=42 early_drop=46 mic_poll_gap_max=93 busy_skip=0
+16:16:15 192.168.60.113 I (232500) tom.voice: mic peak=2642 rms=510 mean=0 clip=0.00% n=15888 first=[-25 -251 105 865] floor=416 gate=1.00 avail=0 ovf=0
+16:16:16 192.168.60.113 I (233149) muse_call: call pump: append=24 append_fail=0 drained=0 paced=0 held=0 state=3 media=1 ptt=0 talk=0 speaking=0 awaiting=0 s_in=15292 mic_pend=0 polls=3 send_ms=316 send_max_ms=66 trim=0 sends=6 batch_max=4
+16:16:16 192.168.60.113 I (233256) tom.voice: mic diag: avail_entry=76 wait_ms=654 wait_max=21 deadline_hits=15 got_min=18 underrun_reads=34 guard_reads=0 trim_cnt=0
+16:16:16 192.168.60.113 I (233449) link.voice: call uplink: chunks=68 frames=16110 pcm_bytes=32220 peak=5309 ret_ok=68 ret_fail=0 withheld=0 live=1 drop_chunks=0 drop_bytes=0 backlog_max=15376 backlog=7040 spk_drop=0 iters=68 mic_ms=896 work_ms=48 mic_pkts=55 mic_samp=15966 mic_
+16:16:16 192.168.60.113 I (233478) link.voice: call diag: down_ms=6 ev_ms=0 up_ms=31 early_drop=46 mic_poll_gap_max=37 busy_skip=0
+16:16:16 192.168.60.113 I (233501) tom.voice: mic peak=6446 rms=1327 mean=0 clip=0.00% n=16194 first=[304 41 -522 -860] floor=950 gate=1.00 avail=0 ovf=0
+16:16:17 192.168.60.113 I (234153) muse_call: call pump: append=22 append_fail=0 drained=0 paced=0 held=0 state=3 media=1 ptt=0 talk=0 speaking=0 awaiting=0 s_in=9028 mic_pend=0 polls=3 send_ms=250 send_max_ms=57 trim=9616 sends=6 batch_max=4
+16:16:17 192.168.60.113 I (234255) tom.voice: mic diag: avail_entry=61 wait_ms=630 wait_max=23 deadline_hits=14 got_min=18 underrun_reads=35 guard_reads=0 trim_cnt=0
+16:16:17 192.168.60.113 I (234456) link.voice: call uplink: chunks=70 frames=16034 pcm_bytes=32068 peak=8988 ret_ok=70 ret_fail=0 withheld=0 live=1 drop_chunks=0 drop_bytes=0 backlog_max=9988 backlog=9028 spk_drop=0 iters=70 mic_ms=893 work_ms=45 mic_pkts=54 mic_samp=16194 mic_m
+16:16:17 192.168.60.113 I (234481) link.voice: call diag: down_ms=0 ev_ms=0 up_ms=33 early_drop=46 mic_poll_gap_max=29 busy_skip=0
+16:16:17 192.168.60.113 I (234505) tom.voice: mic peak=8988 rms=1668 mean=0 clip=0.00% n=15840 first=[3212 2231 947 -872] floor=950 gate=1.00 avail=126 ovf=0
+16:16:18 192.168.60.113 I (235182) muse_call: call pump: append=24 append_fail=0 drained=0 paced=0 held=0 state=3 media=1 ptt=0 talk=0 speaking=0 awaiting=0 s_in=11200 mic_pend=0 polls=3 send_ms=328 send_max_ms=78 trim=0 sends=6 batch_max=4
+16:16:18 192.168.60.113 I (235271) tom.voice: mic diag: avail_entry=72 wait_ms=635 wait_max=26 deadline_hits=18 got_min=18 underrun_reads=36 guard_reads=0 trim_cnt=0
+16:16:18 192.168.60.113 I (235339) tom.eyes: animate(BLINK,1,0.0) -> queued
+16:16:18 192.168.60.113 I (235348) tom.eyes: SKIN:REAL_CAT_GREEN -> queued (after idle blink)
+16:16:18 192.168.60.113 I (235358) tom.spi: cmd reply len=128 [0E01....(BLINK,1,0.0)...........................]
+16:16:18 192.168.60.113 I (235395) tom.spi: cmd reply len=128 [0E000E00AL_CAT_GREEN............................]
+16:16:18 192.168.60.113 I (235459) link.voice: call uplink: chunks=70 frames=16494 pcm_bytes=32988 peak=5960 ret_ok=70 ret_fail=0 withheld=0 live=1 drop_chunks=0 drop_bytes=0 backlog_max=11840 backlog=11296 spk_drop=0 iters=70 mic_ms=894 work_ms=42 mic_pkts=52 mic_samp=16014 mic
+16:16:18 192.168.60.113 I (235473) link.voice: call diag: down_ms=1 ev_ms=0 up_ms=31 early_drop=42 mic_poll_gap_max=37 busy_skip=0
+16:16:18 192.168.60.113 I (235543) tom.voice: mic peak=5960 rms=980 mean=0 clip=0.00% n=15854 first=[1567 1820 1725 2019] floor=950 gate=0.27 avail=44 ovf=0
+16:16:18 192.168.60.113 I (235604) tom.spi: dbg spk_pkts=422 spk_samples=205760 spk_fail=0 mic_pkts=11716 mic_samples=3645612 mic_miss=5 mic_ovf=0 timeouts=0 factory=0x0000 ext=1 sonix_active=0 sonix_used=0 dac_vol=100 init_rc=100 codec_start=0 underruns=0
+16:16:19 192.168.60.113 I (236210) muse_call: call pump: append=24 append_fail=0 drained=0 paced=0 held=0 state=3 media=1 ptt=0 talk=0 speaking=0 awaiting=0 s_in=15748 mic_pend=0 polls=3 send_ms=304 send_max_ms=65 trim=0 sends=6 batch_max=4
+16:16:19 192.168.60.113 I (236219) link.heartbeat: hb t=236s setup=done wifi=up ws=up raw=down ble=off int=56K/26K min=43K dma=29K/24K psram=740K tun rx+0/0B tx+0/0B drop+0
+16:16:19 192.168.60.113 I (236292) tom.voice: mic diag: avail_entry=114 wait_ms=666 wait_max=25 deadline_hits=19 got_min=0 underrun_reads=36 guard_reads=0 trim_cnt=0
+16:16:19 192.168.60.113 I (236470) link.voice: call uplink: chunks=68 frames=16752 pcm_bytes=33504 peak=240 ret_ok=68 ret_fail=0 withheld=0 live=1 drop_chunks=0 drop_bytes=0 backlog_max=16000 backlog=6652 spk_drop=0 iters=68 mic_ms=892 work_ms=57 mic_pkts=42 mic_samp=15232 mic_m
+16:16:19 192.168.60.113 I (236523) link.voice: call diag: down_ms=1 ev_ms=2 up_ms=39 early_drop=46 mic_poll_gap_max=71 busy_skip=0
+16:16:19 192.168.60.113 I (236554) tom.voice: mic peak=240 rms=25 mean=0 clip=0.00% n=15826 first=[-31 -36 -15 10] floor=117 gate=0.18 avail=480 ovf=0
+16:16:20 192.168.60.113 I (237234) muse_call: call pump: append=22 append_fail=0 drained=0 paced=0 held=0 state=3 media=1 ptt=0 talk=0 speaking=0 awaiting=0 s_in=10172 mic_pend=0 polls=3 send_ms=266 send_max_ms=56 trim=10240 sends=6 batch_max=4
+16:16:20 192.168.60.113 I (237313) tom.voice: mic diag: avail_entry=96 wait_ms=632 wait_max=23 deadline_hits=16 got_min=18 underrun_reads=37 guard_reads=0 trim_cnt=0
+16:16:20 192.168.60.113 I (237474) link.voice: call uplink: chunks=70 frames=15890 pcm_bytes=31780 peak=2743 ret_ok=70 ret_fail=0 withheld=0 live=1 drop_chunks=0 drop_bytes=0 backlog_max=10880 backlog=7712 spk_drop=0 iters=70 mic_ms=857 work_ms=69 mic_pkts=51 mic_samp=15810 mic_
+16:16:20 192.168.60.113 I (237497) link.voice: call diag: down_ms=1 ev_ms=0 up_ms=60 early_drop=46 mic_poll_gap_max=30 busy_skip=0
+16:16:20 192.168.60.113 I (237556) tom.voice: mic peak=2743 rms=598 mean=0 clip=0.00% n=16286 first=[-34 -18 -8 -9] floor=294 gate=1.00 avail=36 ovf=0
+16:16:21 192.168.60.113 I (238270) muse_call: call pump: append=24 append_fail=0 drained=0 paced=0 held=0 state=3 media=1 ptt=0 talk=0 speaking=0 awaiting=0 s_in=13052 mic_pend=0 polls=3 send_ms=300 send_max_ms=68 trim=0 sends=6 batch_max=4
+16:16:21 192.168.60.113 I (238318) tom.voice: mic diag: avail_entry=95 wait_ms=617 wait_max=20 deadline_hits=19 got_min=18 underrun_reads=36 guard_reads=0 trim_cnt=0
+16:16:21 192.168.60.113 I (238477) link.voice: call uplink: chunks=70 frames=16270 pcm_bytes=32540 peak=3238 ret_ok=70 ret_fail=0 withheld=0 live=1 drop_chunks=0 drop_bytes=0 backlog_max=13052 backlog=9532 spk_drop=0 iters=70 mic_ms=874 work_ms=62 mic_pkts=53 mic_samp=16306 mic_
+16:16:21 192.168.60.113 I (238500) link.voice: call diag: down_ms=2 ev_ms=1 up_ms=43 early_drop=46 mic_poll_gap_max=30 busy_skip=0
+16:16:21 192.168.60.113 I (238568) tom.voice: mic peak=3238 rms=590 mean=0 clip=0.00% n=16320 first=[-19 205 332 409] floor=708 gate=1.00 avail=34 ovf=0
+16:16:22 192.168.60.113 I (239278) muse_call: call pump: append=24 append_fail=0 drained=0 paced=0 held=0 state=3 media=1 ptt=0 talk=0 speaking=0 awaiting=0 s_in=14364 mic_pend=0 polls=3 send_ms=273 send_max_ms=55 trim=0 sends=6 batch_max=4
+16:16:22 192.168.60.113 I (239319) tom.voice: mic diag: avail_entry=78 wait_ms=646 wait_max=23 deadline_hits=16 got_min=18 underrun_reads=37 guard_reads=0 trim_cnt=0
+16:16:22 192.168.60.113 I (239387) tom.eyes: animate(BLINK,1,0.0) -> queued
+16:16:22 192.168.60.113 I (239391) tom.eyes: SKIN:REAL_CAT_GREEN -> queued (after idle blink)
+16:16:22 192.168.60.113 I (239408) tom.spi: cmd reply len=128 [0E01....(BLINK,1,0.0)...........................]
+16:16:22 192.168.60.113 I (239448) tom.spi: cmd reply len=128 [0E000E00AL_CAT_GREEN............................]
+16:16:22 192.168.60.113 I (239483) link.voice: call uplink: chunks=72 frames=16274 pcm_bytes=32548 peak=5897 ret_ok=72 ret_fail=0 withheld=0 live=1 drop_chunks=0 drop_bytes=0 backlog_max=14400 backlog=11360 spk_drop=0 iters=72 mic_ms=892 work_ms=41 mic_pkts=51 mic_samp=16044 mic
+16:16:22 192.168.60.113 I (239513) link.voice: call diag: down_ms=2 ev_ms=0 up_ms=31 early_drop=48 mic_poll_gap_max=56 busy_skip=0
+16:16:22 192.168.60.113 I (239576) tom.voice: mic peak=5897 rms=1195 mean=0 clip=0.00% n=15004 first=[1240 357 -382 1052] floor=950 gate=1.00 avail=0 ovf=0
+16:16:23 192.168.60.113 I (240288) muse_call: call pump: append=22 append_fail=0 drained=0 paced=0 held=0 state=3 media=1 ptt=0 talk=0 speaking=0 awaiting=0 s_in=7360 mic_pend=0 polls=3 send_ms=285 send_max_ms=65 trim=11400 sends=6 batch_max=4
+16:16:23 192.168.60.113 I (240322) tom.voice: mic diag: avail_entry=106 wait_ms=672 wait_max=25 deadline_hits=20 got_min=0 underrun_reads=36 guard_reads=0 trim_cnt=0
+16:16:23 192.168.60.113 I (240489) link.voice: call uplink: chunks=67 frames=16080 pcm_bytes=32160 peak=8928 ret_ok=67 ret_fail=0 withheld=0 live=1 drop_chunks=0 drop_bytes=0 backlog_max=17472 backlog=4228 spk_drop=0 iters=67 mic_ms=887 work_ms=53 mic_pkts=42 mic_samp=15154 mic_
+16:16:23 192.168.60.113 I (240521) link.voice: call diag: down_ms=0 ev_ms=1 up_ms=44 early_drop=48 mic_poll_gap_max=73 busy_skip=0
+16:16:23 192.168.60.113 I (240584) tom.voice: mic peak=8928 rms=1082 mean=0 clip=0.00% n=16196 first=[-107 688 1296 1743] floor=227 gate=0.18 avail=192 ovf=0
+16:16:23 192.168.60.113 I (240604) tom.spi: dbg spk_pkts=422 spk_samples=205760 spk_fail=0 mic_pkts=11959 mic_samples=3724634 mic_miss=5 mic_ovf=0 timeouts=0 factory=0x0000 ext=1 sonix_active=0 sonix_used=0 dac_vol=100 init_rc=100 codec_start=0 underruns=0
+16:16:23 192.168.60.113 [tom.status] ext_ready=1 link_down=0 spk_queued=0 spk_busy=0 mic_avail=0 battery=12 charging=0 dropped=0 missed=0
+16:16:24 192.168.60.113 I (241325) tom.voice: mic diag: avail_entry=82 wait_ms=652 wait_max=25 deadline_hits=17 got_min=0 underrun_reads=34 guard_reads=0 trim_cnt=0
+16:16:24 192.168.60.113 I (241326) muse_call: call pump: append=24 append_fail=0 drained=0 paced=0 held=0 state=3 media=1 ptt=0 talk=0 speaking=0 awaiting=0 s_in=10628 mic_pend=0 polls=3 send_ms=272 send_max_ms=54 trim=0 sends=6 batch_max=4
+16:16:24 192.168.60.113 I (241509) link.voice: call uplink: chunks=71 frames=16766 pcm_bytes=33532 peak=2488 ret_ok=71 ret_fail=0 withheld=0 live=1 drop_chunks=0 drop_bytes=0 backlog_max=11904 backlog=7040 spk_drop=0 iters=71 mic_ms=892 work_ms=57 mic_pkts=52 mic_samp=16336 mic_
+16:16:24 192.168.60.113 I (241535) link.voice: call diag: down_ms=0 ev_ms=0 up_ms=45 early_drop=46 mic_poll_gap_max=36 busy_skip=0
+16:16:24 192.168.60.113 I (241589) tom.voice: mic peak=2488 rms=351 mean=0 clip=0.00% n=16032 first=[10 -12 -13 8] floor=316 gate=0.42 avail=0 ovf=0
+16:16:25 192.168.60.113 I (242331) tom.voice: mic diag: avail_entry=60 wait_ms=655 wait_max=25 deadline_hits=18 got_min=18 underrun_reads=39 guard_reads=0 trim_cnt=0
+16:16:25 192.168.60.113 I (242382) muse_call: call pump: append=24 append_fail=0 drained=0 paced=0 held=0 state=3 media=1 ptt=0 talk=0 speaking=0 awaiting=0 s_in=14400 mic_pend=0 polls=3 send_ms=273 send_max_ms=51 trim=0 sends=6 batch_max=4
+16:16:25 192.168.60.113 I (242395) link.heartbeat: hb t=242s setup=done wifi=up ws=up raw=down ble=off int=56K/26K min=43K dma=29K/24K psram=741K tun rx+0/0B tx+0/0B drop+0
+16:16:25 192.168.60.113 I (242528) link.voice: call uplink: chunks=73 frames=16320 pcm_bytes=32640 peak=3053 ret_ok=73 ret_fail=0 withheld=0 live=1 drop_chunks=0 drop_bytes=0 backlog_max=14400 backlog=8960 spk_drop=0 iters=73 mic_ms=886 work_ms=62 mic_pkts=55 mic_samp=16304 mic_
+16:16:25 192.168.60.113 I (242551) link.voice: call diag: down_ms=3 ev_ms=1 up_ms=46 early_drop=48 mic_poll_gap_max=27 busy_skip=0
+16:16:25 192.168.60.113 I (242591) tom.voice: mic peak=3053 rms=558 mean=0 clip=0.00% n=16128 first=[70 65 41 4] floor=533 gate=1.00 avail=160 ovf=0
+16:16:26 192.168.60.113 I (243336) tom.voice: mic diag: avail_entry=67 wait_ms=647 wait_max=24 deadline_hits=12 got_min=18 underrun_reads=32 guard_reads=0 trim_cnt=0
+16:16:26 192.168.60.113 I (243434) muse_call: call pump: append=24 append_fail=0 drained=0 paced=0 held=0 state=3 media=1 ptt=0 talk=0 speaking=0 awaiting=0 s_in=17280 mic_pend=0 polls=3 send_ms=265 send_max_ms=52 trim=0 sends=6 batch_max=4
+16:16:26 192.168.60.113 I (243481) tom.eyes: animate(BLINK,1,0.0) -> queued
+16:16:26 192.168.60.113 I (243481) tom.eyes: SKIN:REAL_CAT_GREEN -> queued (after idle blink)
+16:16:26 192.168.60.113 I (243496) tom.spi: cmd reply len=128 [0E01....(BLINK,1,0.0)...........................]
+16:16:26 192.168.60.113 I (243525) tom.spi: cmd reply len=128 [0E000E00AL_CAT_GREEN............................]
+16:16:26 192.168.60.113 I (243535) link.voice: call uplink: chunks=67 frames=15874 pcm_bytes=31748 peak=5985 ret_ok=67 ret_fail=0 withheld=0 live=1 drop_chunks=0 drop_bytes=0 backlog_max=17280 backlog=1600 spk_drop=0 iters=67 mic_ms=896 work_ms=48 mic_pkts=53 mic_samp=15840 mic_
+16:16:26 192.168.60.113 I (243566) link.voice: call diag: down_ms=2 ev_ms=0 up_ms=34 early_drop=48 mic_poll_gap_max=33 busy_skip=0
+16:16:26 192.168.60.113 I (243640) tom.voice: mic peak=5985 rms=1079 mean=0 clip=0.00% n=15872 first=[22 109 135 26] floor=763 gate=0.48 avail=50 ovf=0
+16:16:27 192.168.60.113 I (244361) tom.voice: mic diag: avail_entry=111 wait_ms=631 wait_max=25 deadline_hits=17 got_min=0 underrun_reads=33 guard_reads=0 trim_cnt=0
+16:16:27 192.168.60.113 I (244440) muse_call: call pump: append=22 append_fail=0 drained=0 paced=0 held=0 state=3 media=1 ptt=0 talk=0 speaking=0 awaiting=0 s_in=10400 mic_pend=0 polls=3 send_ms=248 send_max_ms=52 trim=10948 sends=6 batch_max=4
+16:16:27 192.168.60.113 I (244535) link.voice: call uplink: chunks=67 frames=16606 pcm_bytes=33212 peak=31663 ret_ok=67 ret_fail=0 withheld=0 live=1 drop_chunks=0 drop_bytes=0 backlog_max=10400 backlog=3648 spk_drop=0 iters=67 mic_ms=895 work_ms=45 mic_pkts=44 mic_samp=15362 mic
+16:16:27 192.168.60.113 I (244569) link.voice: call diag: down_ms=2 ev_ms=0 up_ms=35 early_drop=48 mic_poll_gap_max=97 busy_skip=0
+16:16:27 192.168.60.113 I (244656) tom.voice: mic peak=31663 rms=6658 mean=2 clip=0.00% n=16288 first=[-162 -209 -68 -70] floor=950 gate=1.00 avail=34 ovf=0
+16:16:28 192.168.60.113 I (245366) tom.voice: mic diag: avail_entry=83 wait_ms=611 wait_max=21 deadline_hits=15 got_min=18 underrun_reads=35 guard_reads=0 trim_cnt=0
+16:16:28 192.168.60.113 I (245463) muse_call: call pump: append=24 append_fail=0 drained=0 paced=0 held=0 state=3 media=1 ptt=0 talk=0 speaking=0 awaiting=0 s_in=12288 mic_pend=0 polls=3 send_ms=270 send_max_ms=52 trim=0 sends=6 batch_max=4
+16:16:28 192.168.60.113 I (245539) link.voice: call uplink: chunks=68 frames=16000 pcm_bytes=32000 peak=24745 ret_ok=68 ret_fail=0 withheld=0 live=1 drop_chunks=0 drop_bytes=0 backlog_max=12928 backlog=8768 spk_drop=0 iters=68 mic_ms=872 work_ms=64 mic_pkts=54 mic_samp=15964 mic
+16:16:28 192.168.60.113 I (245572) link.voice: call diag: down_ms=1 ev_ms=1 up_ms=48 early_drop=48 mic_poll_gap_max=28 busy_skip=0
+16:16:28 192.168.60.113 I (245615) tom.spi: dbg spk_pkts=422 spk_samples=205760 spk_fail=0 mic_pkts=12214 mic_samples=3803868 mic_miss=5 mic_ovf=0 timeouts=0 factory=0x0000 ext=1 sonix_active=0 sonix_used=0 dac_vol=100 init_rc=100 codec_start=0 underruns=0
+16:16:28 192.168.60.113 I (245678) tom.voice: mic peak=15805 rms=2293 mean=0 clip=0.00% n=16194 first=[149 5699 3718 -8145] floor=950 gate=1.00 avail=160 ovf=0
+16:16:29 192.168.60.113 I (246373) tom.voice: mic diag: avail_entry=65 wait_ms=643 wait_max=30 deadline_hits=15 got_min=18 underrun_reads=36 guard_reads=0 trim_cnt=0
+16:16:29 192.168.60.113 I (246498) muse_call: call pump: append=24 append_fail=0 drained=0 paced=0 held=0 state=3 media=1 ptt=0 talk=0 speaking=0 awaiting=0 s_in=14848 mic_pend=0 polls=3 send_ms=290 send_max_ms=57 trim=0 sends=6 batch_max=4
+16:16:29 192.168.60.113 I (246548) link.voice: call uplink: chunks=71 frames=16160 pcm_bytes=32320 peak=24012 ret_ok=71 ret_fail=0 withheld=0 live=1 drop_chunks=0 drop_bytes=0 backlog_max=15556 backlog=11648 spk_drop=0 iters=71 mic_ms=886 work_ms=53 mic_pkts=51 mic_samp=16194 mi
+16:16:29 192.168.60.113 I (246582) link.voice: call diag: down_ms=4 ev_ms=0 up_ms=41 early_drop=48 mic_poll_gap_max=34 busy_skip=0
+16:16:29 192.168.60.113 I (246684) tom.voice: mic peak=24012 rms=5344 mean=0 clip=0.00% n=16126 first=[-739 -751 -512 -157] floor=950 gate=1.00 avail=0 ovf=0
+16:16:30 192.168.60.113 I (247387) tom.voice: mic diag: avail_entry=65 wait_ms=644 wait_max=24 deadline_hits=16 got_min=18 underrun_reads=39 guard_reads=0 trim_cnt=0
+16:16:30 192.168.60.113 I (247511) muse_call: call pump: append=21 append_fail=0 drained=0 paced=0 held=0 state=3 media=1 ptt=0 talk=0 speaking=0 awaiting=0 s_in=9216 mic_pend=0 polls=3 send_ms=280 send_max_ms=55 trim=10240 sends=6 batch_max=4
+16:16:30 192.168.60.113 I (247519) tom.eyes: animate(BLINK,1,0.0) -> queued
+16:16:30 192.168.60.113 I (247531) tom.eyes: SKIN:REAL_CAT_GREEN -> queued (after idle blink)
+16:16:30 192.168.60.113 I (247544) tom.spi: cmd reply len=128 [0E01....(BLINK,1,0.0)...........................]
+16:16:30 192.168.60.113 I (247555) link.voice: call uplink: chunks=70 frames=15970 pcm_bytes=31940 peak=18406 ret_ok=70 ret_fail=0 withheld=0 live=1 drop_chunks=0 drop_bytes=0 backlog_max=16196 backlog=6340 spk_drop=0 iters=70 mic_ms=880 work_ms=50 mic_pkts=52 mic_samp=15616 mic
+16:16:30 192.168.60.113 I (247578) tom.spi: cmd reply len=128 [0E000E00AL_CAT_GREEN............................]
+16:16:30 192.168.60.113 I (247580) link.voice: call diag: down_ms=0 ev_ms=0 up_ms=44 early_drop=48 mic_poll_gap_max=63 busy_skip=0
+16:16:30 192.168.60.113 I (247695) tom.voice: mic peak=17527 rms=2447 mean=0 clip=0.00% n=15280 first=[-6830 -1555 2816 7400] floor=870 gate=1.00 avail=42 ovf=0
+16:16:31 192.168.60.113 I (248395) tom.voice: mic diag: avail_entry=142 wait_ms=648 wait_max=30 deadline_hits=18 got_min=0 underrun_reads=32 guard_reads=0 trim_cnt=0
+16:16:31 192.168.60.113 I (248556) link.voice: call uplink: chunks=66 frames=16830 pcm_bytes=33660 peak=4095 ret_ok=66 ret_fail=0 withheld=0 live=1 drop_chunks=0 drop_bytes=0 backlog_max=13760 backlog=14400 spk_drop=0 iters=66 mic_ms=876 work_ms=65 mic_pkts=42 mic_samp=15584 mic
+16:16:31 192.168.60.113 I (248560) muse_call: call pump: append=24 append_fail=0 drained=0 paced=0 held=0 state=3 media=1 ptt=0 talk=0 speaking=0 awaiting=0 s_in=14400 mic_pend=0 polls=3 send_ms=298 send_max_ms=62 trim=0 sends=6 batch_max=4
+16:16:31 192.168.60.113 I (248567) link.heartbeat: hb t=248s setup=done wifi=up ws=up raw=down ble=off int=56K/26K min=43K dma=29K/24K psram=740K tun rx+0/0B tx+0/0B drop+0
+16:16:31 192.168.60.113 I (248580) link.voice: call diag: down_ms=1 ev_ms=0 up_ms=50 early_drop=46 mic_poll_gap_max=73 busy_skip=0
+16:16:31 192.168.60.113 I (248705) tom.voice: mic peak=4095 rms=872 mean=0 clip=0.00% n=16240 first=[226 279 120 185] floor=936 gate=1.00 avail=34 ovf=0
+16:16:32 192.168.60.113 I (249592) muse_call: call pump: append=18 append_fail=0 drained=0 paced=0 held=0 state=3 media=1 ptt=0 talk=0 speaking=1 awaiting=0 s_in=0 mic_pend=0 polls=4 send_ms=231 send_max_ms=66 trim=10144 sends=5 batch_max=4
+16:16:33 192.168.60.113 I (249917) tom.voice: mic peak=3973 rms=702 mean=0 clip=0.00% n=7040 first=[-118 204 -48 -148] floor=950 gate=0.25 avail=11234 ovf=0
+16:16:33 192.168.60.113 I (249924) tom.voice: mic diag: avail_entry=329 wait_ms=427 wait_max=20 deadline_hits=8 got_min=18 underrun_reads=23 guard_reads=0 trim_cnt=0
+16:16:33 192.168.60.113 I (249945) link.voice: call uplink: chunks=39 frames=9440 pcm_bytes=18880 peak=3973 ret_ok=39 ret_fail=0 withheld=0 live=1 drop_chunks=0 drop_bytes=0 backlog_max=15904 backlog=640 spk_drop=0 iters=39 mic_ms=514 work_ms=841 mic_pkts=70 mic_samp=20640 mic_m
+16:16:33 192.168.60.113 I (249974) link.voice: call diag: down_ms=769 ev_ms=2 up_ms=60 early_drop=22 mic_poll_gap_max=105 busy_skip=0
+16:16:33 192.168.60.113 W (249985) tom.voice: mic backlog 13360 (>750ms): trimmed 10160, kept newest 200ms
+16:16:33 192.168.60.113 I (249995) tom.voice: spk pcm peak=0 mean=0 n=6080 first=[0 0 0 0] pushed=0 sil_drop=6080
+16:16:33 192.168.60.113 I (250311) link.voice: call heard: 嗨，Muse。
+16:16:33 192.168.60.113 I (250616) tom.spi: dbg spk_pkts=422 spk_samples=205760 spk_fail=0 mic_pkts=12461 mic_samples=3882746 mic_miss=5 mic_ovf=0 timeouts=0 factory=0x0000 ext=1 sonix_active=0 sonix_used=0 dac_vol=100 init_rc=100 codec_start=0 underruns=0
+16:16:33 192.168.60.113 I (250632) muse_call: call pump: append=16 append_fail=0 drained=0 paced=0 held=0 state=3 media=1 ptt=0 talk=0 speaking=0 awaiting=0 s_in=6624 mic_pend=0 polls=4 send_ms=244 send_max_ms=80 trim=0 sends=4 batch_max=4
+16:16:33 192.168.60.113 [tom.status] ext_ready=1 link_down=0 spk_queued=0 spk_busy=0 mic_avail=50 battery=12 charging=0 dropped=0 missed=0
+16:16:34 192.168.60.113 I (250868) tom.voice: mic guard: zeroing (audible tail 152 ms left, guard_chunks=22)
+16:16:34 192.168.60.113 I (250900) tom.spi: spk active: re-applied DAC volume 100
+16:16:34 192.168.60.113 I (250907) tom.spi: spk active: periodic SET_VOL 100
+16:16:34 192.168.60.113 I (250942) tom.voice: mic diag: avail_entry=427 wait_ms=482 wait_max=23 deadline_hits=12 got_min=18 underrun_reads=28 guard_reads=4 trim_cnt=1
+16:16:34 192.168.60.113 I (250972) link.voice: call uplink: chunks=67 frames=16880 pcm_bytes=33760 peak=8747 ret_ok=67 ret_fail=0 withheld=6 live=1 drop_chunks=0 drop_bytes=0 backlog_max=10400 backlog=3680 spk_drop=0 iters=73 mic_ms=885 work_ms=69 mic_pkts=52 mic_samp=17950 mic_
+16:16:34 192.168.60.113 I (250997) link.voice: call diag: down_ms=17 ev_ms=3 up_ms=38 early_drop=48 mic_poll_gap_max=48 busy_skip=2
+16:16:34 192.168.60.113 I (251023) tom.voice: spk pcm peak=14336 mean=313 n=11520 first=[0 0 0 0] pushed=2240 sil_drop=9280
+16:16:34 192.168.60.113 I (251292) muse_call: response done: cancelled
+16:16:34 192.168.60.113 I (251690) muse_call: call pump: append=10 append_fail=0 drained=0 paced=0 held=0 state=3 media=1 ptt=0 talk=0 speaking=1 awaiting=0 s_in=0 mic_pend=0 polls=5 send_ms=138 send_max_ms=66 trim=0 sends=3 batch_max=4
+16:16:35 192.168.60.113 I (251923) tom.spi: spk active: periodic SET_VOL 100
+16:16:35 192.168.60.113 I (252093) tom.voice: mic peak=8747 rms=1257 mean=0 clip=0.00% n=17680 first=[471 494 352 184] floor=564 gate=1.00 avail=11524 ovf=0
+16:16:35 192.168.60.113 I (252097) tom.spi: spk active: re-applied DAC volume 100
+16:16:35 192.168.60.113 I (252108) tom.voice: mic diag: avail_entry=11844 wait_ms=0 wait_max=0 deadline_hits=0 got_min=320 underrun_reads=0 guard_reads=14 trim_cnt=0
+16:16:35 192.168.60.113 I (252127) link.voice: call uplink: chunks=1 frames=320 pcm_bytes=640 peak=3258 ret_ok=1 ret_fail=0 withheld=14 live=1 drop_chunks=0 drop_bytes=0 backlog_max=0 backlog=640 spk_drop=0 iters=15 mic_ms=318 work_ms=822 mic_pkts=44 mic_samp=17092 mic_miss=0
+16:16:35 192.168.60.113 I (252163) link.voice: call diag: down_ms=776 ev_ms=2 up_ms=42 early_drop=0 mic_poll_gap_max=109 busy_skip=5
+16:16:35 192.168.60.113 I (252172) link.voice: call heard: 你感觉谁？
+16:16:35 192.168.60.113 W (252179) tom.voice: mic backlog 13648 (>750ms): trimmed 10448, kept newest 200ms
+16:16:35 192.168.60.113 I (252186) tom.voice: spk pcm peak=5394 mean=1503 n=6400 first=[1146 728 578 714] pushed=6080 sil_drop=320
+16:16:35 192.168.60.113 I (252248) tom.eyes: animate(BLINK,1,0.0) -> queued
+16:16:35 192.168.60.113 I (252256) tom.spi: cmd reply len=128 [0E01....(BLINK,1,0.0)...........................]
+16:16:35 192.168.60.113 I (252276) tom.eyes: SKIN:REAL_CAT_GREEN -> queued (after idle blink)
+16:16:35 192.168.60.113 I (252308) tom.spi: cmd reply len=128 [0E000E00AL_CAT_GREEN............................]
+16:16:36 192.168.60.113 I (252882) muse_call: call pump: append=14 append_fail=0 drained=0 paced=0 held=0 state=3 media=1 ptt=0 talk=0 speaking=0 awaiting=0 s_in=0 mic_pend=0 polls=5 send_ms=231 send_max_ms=87 trim=0 sends=4 batch_max=4
+16:16:36 192.168.60.113 I (253002) tom.voice: mic guard: zeroing (audible tail 125 ms left, guard_chunks=18)
+16:16:36 192.168.60.113 I (253035) tom.spi: spk active: re-applied DAC volume 100
+16:16:36 192.168.60.113 I (253042) tom.spi: spk active: periodic SET_VOL 100
+16:16:36 192.168.60.113 I (253122) tom.voice: mic diag: avail_entry=527 wait_ms=514 wait_max=25 deadline_hits=15 got_min=0 underrun_reads=25 guard_reads=6 trim_cnt=1
+16:16:36 192.168.60.113 I (253160) link.voice: call uplink: chunks=27 frames=8272 pcm_bytes=16544 peak=6160 ret_ok=27 ret_fail=0 withheld=41 live=1 drop_chunks=0 drop_bytes=0 backlog_max=6944 backlog=0 spk_drop=0 iters=68 mic_ms=875 work_ms=95 mic_pkts=40 mic_samp=16956 mic_miss
+16:16:36 192.168.60.113 I (253199) link.voice: call diag: down_ms=33 ev_ms=4 up_ms=46 early_drop=10 mic_poll_gap_max=104 busy_skip=3
+16:16:36 192.168.60.113 I (253200) tom.voice: spk pcm peak=19924 mean=487 n=19200 first=[0 0 0 0] pushed=3520 sil_drop=15680
+16:16:36 192.168.60.113 I (253773) tom.voice: mic peak=8728 rms=1031 mean=0 clip=0.00% n=15536 first=[256 92 -266 -542] floor=644 gate=1.00 avail=128 ovf=0
+16:16:37 192.168.60.113 I (254022) tom.voice: mic guard: zeroing (audible tail 107 ms left, guard_chunks=38)
+16:16:37 192.168.60.113 I (254025) muse_call: call pump: append=0 append_fail=0 drained=0 paced=0 held=0 state=3 media=1 ptt=0 talk=0 speaking=0 awaiting=0 s_in=0 mic_pend=0 polls=5 send_ms=0 send_max_ms=0 trim=0 sends=0 batch_max=0
+16:16:37 192.168.60.113 I (254058) tom.spi: spk active: periodic SET_VOL 100
+16:16:37 192.168.60.113 I (254139) tom.voice: mic diag: avail_entry=200 wait_ms=56 wait_max=12 deadline_hits=2 got_min=130 underrun_reads=4 guard_reads=38 trim_cnt=0
+16:16:37 192.168.60.113 I (254178) link.voice: call uplink: chunks=0 frames=0 pcm_bytes=0 peak=0 ret_ok=0 ret_fail=0 withheld=47 live=1 drop_chunks=0 drop_bytes=0 backlog_max=0 backlog=0 spk_drop=0 iters=47 mic_ms=895 work_ms=76 mic_pkts=33 mic_samp=16260 mic_miss=0
+16:16:37 192.168.60.113 I (254198) link.voice: call diag: down_ms=21 ev_ms=0 up_ms=44 early_drop=0 mic_poll_gap_max=48 busy_skip=18
+16:16:37 192.168.60.113 I (254220) tom.voice: spk pcm peak=15770 mean=1194 n=16320 first=[1732 394 -1698 -3290] pushed=16320 sil_drop=0
+16:16:38 192.168.60.113 I (255025) tom.voice: mic guard: zeroing (audible tail 153 ms left, guard_chunks=43)
+16:16:38 192.168.60.113 I (255037) muse_call: call pump: append=0 append_fail=0 drained=0 paced=0 held=0 state=3 media=1 ptt=0 talk=0 speaking=0 awaiting=0 s_in=0 mic_pend=0 polls=9 send_ms=0 send_max_ms=0 trim=0 sends=0 batch_max=0
+16:16:38 192.168.60.113 I (255065) tom.spi: spk active: periodic SET_VOL 100
+16:16:38 192.168.60.113 I (255148) tom.voice: mic diag: avail_entry=0 wait_ms=0 wait_max=0 deadline_hits=0 got_min=-1 underrun_reads=0 guard_reads=43 trim_cnt=0
+16:16:38 192.168.60.113 I (255184) link.voice: call uplink: chunks=0 frames=0 pcm_bytes=0 peak=0 ret_ok=0 ret_fail=0 withheld=43 live=1 drop_chunks=0 drop_bytes=0 backlog_max=0 backlog=0 spk_drop=0 iters=43 mic_ms=887 work_ms=77 mic_pkts=32 mic_samp=15484 mic_miss=0
+16:16:38 192.168.60.113 I (255212) link.voice: call diag: down_ms=23 ev_ms=0 up_ms=40 early_drop=0 mic_poll_gap_max=37 busy_skip=16
+16:16:38 192.168.60.113 I (255228) tom.voice: mic peak=11607 rms=2856 mean=0 clip=0.00% n=2368 first=[-2192 -3050 -609 -1664] floor=644 gate=1.00 avail=1040 ovf=0
+16:16:38 192.168.60.113 I (255238) tom.voice: spk pcm peak=18874 mean=2286 n=16320 first=[1416 -106 -988 2600] pushed=16320 sil_drop=0
+16:16:38 192.168.60.113 I (255619) tom.spi: dbg spk_pkts=520 spk_samples=253440 spk_fail=0 mic_pkts=12643 mic_samples=3962010 mic_miss=5 mic_ovf=0 timeouts=0 factory=0x0000 ext=1 sonix_active=1 sonix_used=641 dac_vol=100 init_rc=100 codec_start=0 underruns=0
+16:16:39 192.168.60.113 I (256033) tom.voice: mic guard: zeroing (audible tail 146 ms left, guard_chunks=29)
+16:16:39 192.168.60.113 I (256088) tom.spi: spk active: periodic SET_VOL 100
+16:16:39 192.168.60.113 I (256149) muse_call: call pump: append=0 append_fail=0 drained=0 paced=0 held=0 state=3 media=1 ptt=0 talk=0 speaking=0 awaiting=0 s_in=0 mic_pend=0 polls=5 send_ms=0 send_max_ms=0 trim=0 sends=0 batch_max=0
+16:16:39 192.168.60.113 I (256151) tom.voice: mic diag: avail_entry=287 wait_ms=179 wait_max=25 deadline_hits=5 got_min=0 underrun_reads=9 guard_reads=29 trim_cnt=0
+16:16:39 192.168.60.113 I (256158) link.heartbeat: hb t=255s setup=done wifi=up ws=up raw=down ble=off int=56K/26K min=43K dma=29K/24K psram=745K tun rx+0/0B tx+0/0B drop+0
+16:16:39 192.168.60.113 I (256211) link.voice: call uplink: chunks=0 frames=0 pcm_bytes=0 peak=0 ret_ok=0 ret_fail=0 withheld=50 live=1 drop_chunks=0 drop_bytes=0 backlog_max=0 backlog=0 spk_drop=0 iters=50 mic_ms=893 work_ms=85 mic_pkts=34 mic_samp=16690 mic_miss=0
+16:16:39 192.168.60.113 I (256226) link.voice: call diag: down_ms=44 ev_ms=0 up_ms=33 early_drop=0 mic_poll_gap_max=53 busy_skip=15
+16:16:39 192.168.60.113 I (256247) tom.voice: spk pcm peak=20088 mean=2710 n=16320 first=[18 4 -21 -21] pushed=13760 sil_drop=2560
+16:16:40 192.168.60.113 I (257053) tom.voice: mic guard: zeroing (audible tail 150 ms left, guard_chunks=43)
+16:16:40 192.168.60.113 I (257107) tom.spi: spk active: periodic SET_VOL 100
+16:16:40 192.168.60.113 I (257155) tom.voice: mic diag: avail_entry=0 wait_ms=0 wait_max=0 deadline_hits=0 got_min=-1 underrun_reads=0 guard_reads=42 trim_cnt=0
+16:16:40 192.168.60.113 I (257231) link.voice: call uplink: chunks=0 frames=0 pcm_bytes=0 peak=0 ret_ok=0 ret_fail=0 withheld=44 live=1 drop_chunks=0 drop_bytes=0 backlog_max=0 backlog=0 spk_drop=0 iters=44 mic_ms=904 work_ms=71 mic_pkts=32 mic_samp=16446 mic_miss=0
+16:16:40 192.168.60.113 I (257260) link.voice: call diag: down_ms=29 ev_ms=0 up_ms=30 early_drop=0 mic_poll_gap_max=53 busy_skip=18
+16:16:40 192.168.60.113 I (257291) tom.voice: spk pcm peak=16938 mean=2721 n=16320 first=[2394 72 -1698 -2914] pushed=16320 sil_drop=0
+16:16:40 192.168.60.113 I (257325) muse_call: call pump: append=0 append_fail=0 drained=0 paced=0 held=0 state=3 media=1 ptt=0 talk=0 speaking=0 awaiting=0 s_in=0 mic_pend=0 polls=5 send_ms=0 send_max_ms=0 trim=0 sends=0 batch_max=0
+16:16:40 192.168.60.113 I (257814) tom.voice: mic peak=11157 rms=1398 mean=-1 clip=0.00% n=5264 first=[-4592 -7165 1261 2225] floor=557 gate=1.00 avail=238 ovf=0
+16:16:41 192.168.60.113 I (258077) tom.voice: mic guard: zeroing (audible tail 138 ms left, guard_chunks=32)
+16:16:41 192.168.60.113 I (258126) tom.spi: spk active: periodic SET_VOL 100
+16:16:41 192.168.60.113 I (258167) tom.voice: mic diag: avail_entry=141 wait_ms=153 wait_max=24 deadline_hits=5 got_min=4 underrun_reads=8 guard_reads=32 trim_cnt=0
+16:16:41 192.168.60.113 I (258246) link.voice: call uplink: chunks=0 frames=0 pcm_bytes=0 peak=0 ret_ok=0 ret_fail=0 withheld=51 live=1 drop_chunks=0 drop_bytes=0 backlog_max=0 backlog=0 spk_drop=0 iters=51 mic_ms=894 work_ms=68 mic_pkts=32 mic_samp=16160 mic_miss=0
+16:16:41 192.168.60.113 I (258279) link.voice: call diag: down_ms=23 ev_ms=0 up_ms=33 early_drop=0 mic_poll_gap_max=54 busy_skip=16
+16:16:41 192.168.60.113 I (258297) tom.voice: spk pcm peak=21172 mean=941 n=16320 first=[40 46 54 55] pushed=14400 sil_drop=1920
+16:16:41 192.168.60.113 I (258495) muse_call: call pump: append=0 append_fail=0 drained=0 paced=0 held=0 state=3 media=1 ptt=0 talk=0 speaking=0 awaiting=0 s_in=0 mic_pend=0 polls=5 send_ms=0 send_max_ms=0 trim=0 sends=0 batch_max=0
+16:16:42 192.168.60.113 I (259089) tom.voice: mic guard: zeroing (audible tail 153 ms left, guard_chunks=44)
+16:16:42 192.168.60.113 I (259143) tom.spi: spk active: periodic SET_VOL 100
+16:16:42 192.168.60.113 I (259182) tom.voice: mic diag: avail_entry=0 wait_ms=0 wait_max=0 deadline_hits=0 got_min=-1 underrun_reads=0 guard_reads=44 trim_cnt=0
+16:16:42 192.168.60.113 I (259257) link.voice: call uplink: chunks=0 frames=0 pcm_bytes=0 peak=0 ret_ok=0 ret_fail=0 withheld=44 live=1 drop_chunks=0 drop_bytes=0 backlog_max=0 backlog=0 spk_drop=0 iters=44 mic_ms=893 work_ms=75 mic_pkts=31 mic_samp=16384 mic_miss=0
+16:16:42 192.168.60.113 I (259286) link.voice: call diag: down_ms=28 ev_ms=2 up_ms=39 early_drop=0 mic_poll_gap_max=58 busy_skip=16
+16:16:42 192.168.60.113 I (259307) tom.voice: spk pcm peak=16778 mean=1979 n=16320 first=[-6402 -9008 -10332 -10302] pushed=16320 sil_drop=0
+16:16:42 192.168.60.113 I (259613) tom.voice: mic peak=3936 rms=698 mean=0 clip=0.00% n=4718 first=[-848 -386 967 1856] floor=557 gate=1.00 avail=148 ovf=0
+16:16:42 192.168.60.113 I (259649) muse_call: call pump: append=0 append_fail=0 drained=0 paced=0 held=0 state=3 media=1 ptt=0 talk=0 speaking=0 awaiting=0 s_in=0 mic_pend=0 polls=5 send_ms=0 send_max_ms=0 trim=0 sends=0 batch_max=0
+16:16:43 192.168.60.113 I (260104) tom.voice: mic guard: zeroing (audible tail 138 ms left, guard_chunks=27)
+16:16:43 192.168.60.113 I (260166) tom.spi: spk active: periodic SET_VOL 100
+16:16:43 192.168.60.113 I (260196) tom.voice: mic diag: avail_entry=115 wait_ms=243 wait_max=25 deadline_hits=8 got_min=0 underrun_reads=13 guard_reads=27 trim_cnt=0
+16:16:43 192.168.60.113 I (260274) link.voice: call uplink: chunks=0 frames=0 pcm_bytes=0 peak=0 ret_ok=0 ret_fail=0 withheld=54 live=1 drop_chunks=0 drop_bytes=0 backlog_max=0 backlog=0 spk_drop=0 iters=54 mic_ms=892 work_ms=73 mic_pkts=35 mic_samp=16244 mic_miss=0
+16:16:43 192.168.60.113 I (260299) link.voice: call diag: down_ms=21 ev_ms=1 up_ms=40 early_drop=0 mic_poll_gap_max=63 busy_skip=14
+16:16:43 192.168.60.113 I (260307) tom.voice: spk pcm peak=11694 mean=1152 n=15680 first=[1150 1086 1218 1394] pushed=11520 sil_drop=4160
+16:16:43 192.168.60.113 I (260624) tom.spi: dbg spk_pkts=678 spk_samples=327360 spk_fail=0 mic_pkts=12802 mic_samples=4042106 mic_miss=5 mic_ovf=0 timeouts=0 factory=0x0000 ext=1 sonix_active=1 sonix_used=816 dac_vol=100 init_rc=100 codec_start=0 underruns=0
+16:16:43 192.168.60.113 [tom.status] ext_ready=1 link_down=0 spk_queued=0 spk_busy=1 mic_avail=0 battery=11 charging=0 dropped=0 missed=0
+16:16:43 192.168.60.113 I (260815) muse_call: call pump: append=0 append_fail=0 drained=0 paced=0 held=0 state=3 media=1 ptt=0 talk=0 speaking=0 awaiting=0 s_in=0 mic_pend=0 polls=5 send_ms=0 send_max_ms=0 trim=0 sends=0 batch_max=0
+16:16:44 192.168.60.113 I (261115) tom.voice: mic guard: zeroing (audible tail 161 ms left, guard_chunks=44)
+16:16:44 192.168.60.113 I (261192) tom.spi: spk active: periodic SET_VOL 100
+16:16:44 192.168.60.113 I (261221) tom.voice: mic diag: avail_entry=0 wait_ms=0 wait_max=0 deadline_hits=0 got_min=-1 underrun_reads=0 guard_reads=44 trim_cnt=0
+16:16:44 192.168.60.113 I (261294) link.voice: call uplink: chunks=0 frames=0 pcm_bytes=0 peak=0 ret_ok=0 ret_fail=0 withheld=44 live=1 drop_chunks=0 drop_bytes=0 backlog_max=0 backlog=0 spk_drop=0 iters=44 mic_ms=909 work_ms=67 mic_pkts=31 mic_samp=16364 mic_miss=0
+16:16:44 192.168.60.113 I (261321) tom.voice: spk pcm peak=15224 mean=1914 n=16320 first=[6090 6616 6930 6980] pushed=16320 sil_drop=0
+16:16:44 192.168.60.113 I (261322) link.voice: call diag: down_ms=22 ev_ms=0 up_ms=34 early_drop=0 mic_poll_gap_max=59 busy_skip=16
+16:16:45 192.168.60.113 I (261960) muse_call: call pump: append=0 append_fail=0 drained=0 paced=0 held=0 state=3 media=1 ptt=0 talk=0 speaking=0 awaiting=0 s_in=0 mic_pend=0 polls=5 send_ms=0 send_max_ms=0 trim=0 sends=0 batch_max=0
+16:16:45 192.168.60.113 I (262131) tom.voice: mic guard: zeroing (audible tail 65 ms left, guard_chunks=43)
+16:16:45 192.168.60.113 I (262210) tom.voice: mic peak=9805 rms=1570 mean=-1 clip=0.00% n=6352 first=[831 575 -448 -466] floor=711 gate=1.00 avail=128 ovf=0
+16:16:45 192.168.60.113 I (262212) tom.spi: spk active: periodic SET_VOL 100
+16:16:45 192.168.60.113 I (262237) tom.voice: mic diag: avail_entry=448 wait_ms=0 wait_max=0 deadline_hits=0 got_min=320 underrun_reads=0 guard_reads=41 trim_cnt=0
+16:16:45 192.168.60.113 I (262309) link.voice: call uplink: chunks=0 frames=0 pcm_bytes=0 peak=0 ret_ok=0 ret_fail=0 withheld=46 live=1 drop_chunks=0 drop_bytes=0 backlog_max=0 backlog=0 spk_drop=0 iters=46 mic_ms=883 work_ms=89 mic_pkts=31 mic_samp=16308 mic_miss=0
+16:16:45 192.168.60.113 I (262325) link.voice: call diag: down_ms=26 ev_ms=0 up_ms=53 early_drop=0 mic_poll_gap_max=53 busy_skip=16
+16:16:45 192.168.60.113 I (262327) tom.voice: spk pcm peak=18642 mean=2052 n=16320 first=[5194 5678 6158 6260] pushed=16000 sil_drop=320
+16:16:45 192.168.60.113 I (262473) muse_call: response done: completed
+16:16:46 192.168.60.113 I (263047) muse_call: call pump: append=0 append_fail=0 drained=0 paced=0 held=0 state=3 media=1 ptt=0 talk=0 speaking=0 awaiting=0 s_in=0 mic_pend=0 polls=5 send_ms=0 send_max_ms=0 trim=0 sends=0 batch_max=0
+16:16:46 192.168.60.113 I (263054) link.heartbeat: hb t=262s setup=done wifi=up ws=up raw=down ble=off int=56K/26K min=43K dma=29K/24K psram=740K tun rx+0/0B tx+0/0B drop+0
+16:16:46 192.168.60.113 I (263144) tom.voice: mic guard: zeroing (audible tail 137 ms left, guard_chunks=37)
+16:16:46 192.168.60.113 I (263237) tom.spi: spk active: periodic SET_VOL 100
+16:16:46 192.168.60.113 I (263246) tom.voice: mic diag: avail_entry=304 wait_ms=64 wait_max=25 deadline_hits=0 got_min=192 underrun_reads=3 guard_reads=39 trim_cnt=0
+16:16:46 192.168.60.113 I (263322) link.voice: call uplink: chunks=0 frames=0 pcm_bytes=0 peak=0 ret_ok=0 ret_fail=0 withheld=46 live=1 drop_chunks=0 drop_bytes=0 backlog_max=0 backlog=0 spk_drop=0 iters=46 mic_ms=897 work_ms=71 mic_pkts=32 mic_samp=16348 mic_miss=0
+16:16:46 192.168.60.113 I (263331) tom.voice: spk pcm peak=17636 mean=1930 n=16000 first=[-10 -7 -8 -5] pushed=15360 sil_drop=640
+16:16:46 192.168.60.113 I (263349) link.voice: call diag: down_ms=30 ev_ms=0 up_ms=33 early_drop=0 mic_poll_gap_max=54 busy_skip=17
+16:16:47 192.168.60.113 I (264155) tom.voice: mic guard: zeroing (audible tail 148 ms left, guard_chunks=43)
+16:16:47 192.168.60.113 I (264246) muse_call: call pump: append=0 append_fail=0 drained=0 paced=0 held=0 state=3 media=1 ptt=0 talk=0 speaking=0 awaiting=0 s_in=0 mic_pend=0 polls=5 send_ms=0 send_max_ms=0 trim=0 sends=0 batch_max=0
+16:16:47 192.168.60.113 I (264257) tom.voice: mic diag: avail_entry=0 wait_ms=0 wait_max=0 deadline_hits=0 got_min=-1 underrun_reads=0 guard_reads=43 trim_cnt=0
+16:16:47 192.168.60.113 I (264258) tom.spi: spk active: periodic SET_VOL 100
+16:16:47 192.168.60.113 I (264339) link.voice: call uplink: chunks=0 frames=0 pcm_bytes=0 peak=0 ret_ok=0 ret_fail=0 withheld=43 live=1 drop_chunks=0 drop_bytes=0 backlog_max=0 backlog=0 spk_drop=0 iters=43 mic_ms=892 work_ms=82 mic_pkts=30 mic_samp=15856 mic_miss=0
+16:16:47 192.168.60.113 I (264347) tom.voice: spk pcm peak=15590 mean=1849 n=16320 first=[0 2 8 12] pushed=16320 sil_drop=0
+16:16:47 192.168.60.113 I (264372) link.voice: call diag: down_ms=25 ev_ms=0 up_ms=46 early_drop=0 mic_poll_gap_max=56 busy_skip=17
+16:16:48 192.168.60.113 I (265158) tom.voice: mic guard: zeroing (audible tail 150 ms left, guard_chunks=42)
+16:16:48 192.168.60.113 I (265261) tom.voice: mic diag: avail_entry=0 wait_ms=0 wait_max=0 deadline_hits=0 got_min=-1 underrun_reads=0 guard_reads=42 trim_cnt=0
+16:16:48 192.168.60.113 I (265294) tom.spi: spk active: periodic SET_VOL 100
+16:16:48 192.168.60.113 I (265345) link.voice: call uplink: chunks=0 frames=0 pcm_bytes=0 peak=0 ret_ok=0 ret_fail=0 withheld=42 live=1 drop_chunks=0 drop_bytes=0 backlog_max=0 backlog=0 spk_drop=0 iters=42 mic_ms=866 work_ms=98 mic_pkts=31 mic_samp=16180 mic_miss=0
+16:16:48 192.168.60.113 I (265370) link.voice: call diag: down_ms=33 ev_ms=1 up_ms=53 early_drop=0 mic_poll_gap_max=64 busy_skip=17
+16:16:48 192.168.60.113 I (265373) tom.voice: spk pcm peak=10466 mean=1705 n=16320 first=[232 146 -216 -384] pushed=16320 sil_drop=0
+16:16:48 192.168.60.113 I (265461) muse_call: call pump: append=0 append_fail=0 drained=0 paced=0 held=0 state=3 media=1 ptt=0 talk=0 speaking=0 awaiting=0 s_in=0 mic_pend=0 polls=5 send_ms=0 send_max_ms=0 trim=0 sends=0 batch_max=0
+16:16:48 192.168.60.113 I (265521) tom.voice: mic peak=16834 rms=3924 mean=2 clip=0.00% n=3600 first=[-1041 41 163 -3537] floor=711 gate=1.00 avail=144 ovf=0
+16:16:48 192.168.60.113 I (265670) tom.spi: dbg spk_pkts=844 spk_samples=406720 spk_fail=0 mic_pkts=12956 mic_samples=4122842 mic_miss=5 mic_ovf=0 timeouts=0 factory=0x0000 ext=1 sonix_active=1 sonix_used=496 dac_vol=100 init_rc=100 codec_start=0 underruns=0
+16:16:49 192.168.60.113 I (266271) tom.voice: mic diag: avail_entry=90 wait_ms=512 wait_max=25 deadline_hits=12 got_min=0 underrun_reads=24 guard_reads=8 trim_cnt=0
+16:16:49 192.168.60.113 I (266297) tom.spi: spk active: periodic SET_VOL 100
+16:16:49 192.168.60.113 I (266353) link.voice: call uplink: chunks=50 frames=13518 pcm_bytes=27036 peak=6176 ret_ok=50 ret_fail=0 withheld=11 live=1 drop_chunks=0 drop_bytes=0 backlog_max=8988 backlog=9532 spk_drop=0 iters=61 mic_ms=891 work_ms=62 mic_pkts=38 mic_samp=16412 mic_
+16:16:49 192.168.60.113 I (266380) link.voice: call diag: down_ms=10 ev_ms=0 up_ms=36 early_drop=30 mic_poll_gap_max=62 busy_skip=5
+16:16:49 192.168.60.113 I (266388) tom.voice: spk pcm peak=0 mean=0 n=16320 first=[0 0 0 0] pushed=3840 sil_drop=12480
+16:16:49 192.168.60.113 I (266407) tom.eyes: animate(BLINK,1,0.0) -> queued
+16:16:49 192.168.60.113 I (266435) tom.spi: cmd reply len=128 [0E01....(BLINK,1,0.0)...........................]
+16:16:49 192.168.60.113 I (266443) tom.eyes: SKIN:REAL_CAT_GREEN -> queued (after idle blink)
+16:16:49 192.168.60.113 I (266473) tom.spi: cmd reply len=128 [0E000E00AL_CAT_GREEN............................]
+16:16:49 192.168.60.113 I (266478) muse_call: call pump: append=14 append_fail=0 drained=0 paced=0 held=0 state=3 media=1 ptt=0 talk=0 speaking=0 awaiting=0 s_in=14492 mic_pend=0 polls=3 send_ms=189 send_max_ms=69 trim=0 sends=4 batch_max=4
+16:16:49 192.168.60.113 I (266575) tom.voice: mic peak=6176 rms=1234 mean=0 clip=0.00% n=16272 first=[34 2059 465 -1426] floor=920 gate=1.00 avail=680 ovf=0
+16:16:50 192.168.60.113 I (267273) tom.voice: mic diag: avail_entry=150 wait_ms=631 wait_max=25 deadline_hits=19 got_min=0 underrun_reads=35 guard_reads=0 trim_cnt=0
+16:16:50 192.168.60.113 I (267355) link.voice: call uplink: chunks=71 frames=18866 pcm_bytes=37732 peak=3493 ret_ok=71 ret_fail=0 withheld=0 live=1 drop_chunks=0 drop_bytes=0 backlog_max=20572 backlog=4352 spk_drop=0 iters=71 mic_ms=871 work_ms=56 mic_pkts=38 mic_samp=15746 mic_
+16:16:50 192.168.60.113 I (267384) link.voice: call diag: down_ms=1 ev_ms=1 up_ms=36 early_drop=38 mic_poll_gap_max=82 busy_skip=0
+16:16:50 192.168.60.113 I (267410) tom.voice: spk pcm peak=0 mean=0 n=16320 first=[0 0 0 0] pushed=0 sil_drop=16320
+16:16:50 192.168.60.113 I (267581) tom.voice: mic peak=3493 rms=555 mean=0 clip=0.00% n=16800 first=[488 399 -75 -635] floor=650 gate=1.00 avail=160 ovf=0
+16:16:50 192.168.60.113 I (267588) muse_call: call pump: append=22 append_fail=0 drained=0 paced=0 held=0 state=3 media=1 ptt=0 talk=0 speaking=0 awaiting=0 s_in=11324 mic_pend=0 polls=3 send_ms=305 send_max_ms=75 trim=14176 sends=6 batch_max=4
+16:16:51 192.168.60.113 I (268274) tom.voice: mic diag: avail_entry=102 wait_ms=623 wait_max=25 deadline_hits=14 got_min=0 underrun_reads=34 guard_reads=0 trim_cnt=0
+16:16:51 192.168.60.113 I (268358) link.voice: call uplink: chunks=70 frames=16800 pcm_bytes=33600 peak=2951 ret_ok=70 ret_fail=0 withheld=0 live=1 drop_chunks=0 drop_bytes=0 backlog_max=16124 backlog=1988 spk_drop=0 iters=70 mic_ms=867 work_ms=70 mic_pkts=51 mic_samp=16320 mic_
+16:16:51 192.168.60.113 I (268382) link.voice: call diag: down_ms=6 ev_ms=0 up_ms=47 early_drop=48 mic_poll_gap_max=53 busy_skip=0
+16:16:51 192.168.60.113 I (268413) tom.voice: spk pcm peak=0 mean=0 n=16000 first=[0 0 0 0] pushed=0 sil_drop=16000
+16:16:51 192.168.60.113 I (268597) tom.voice: mic peak=6892 rms=805 mean=0 clip=0.00% n=16320 first=[564 817 869 992] floor=513 gate=1.00 avail=34 ovf=0
+16:16:51 192.168.60.113 I (268719) muse_call: call pump: append=23 append_fail=0 drained=0 paced=0 held=0 state=3 media=1 ptt=0 talk=0 speaking=0 awaiting=0 s_in=9312 mic_pend=0 polls=3 send_ms=293 send_max_ms=57 trim=10364 sends=6 batch_max=4
+16:16:52 192.168.60.113 I (269279) tom.voice: mic diag: avail_entry=70 wait_ms=632 wait_max=25 deadline_hits=13 got_min=18 underrun_reads=33 guard_reads=0 trim_cnt=0
+16:16:52 192.168.60.113 I (269365) link.voice: call uplink: chunks=67 frames=16000 pcm_bytes=32000 peak=6892 ret_ok=67 ret_fail=0 withheld=0 live=1 drop_chunks=0 drop_bytes=0 backlog_max=11520 backlog=9920 spk_drop=0 iters=67 mic_ms=890 work_ms=53 mic_pkts=54 mic_samp=15840 mic_
+16:16:52 192.168.60.113 I (269391) link.voice: call diag: down_ms=2 ev_ms=0 up_ms=34 early_drop=38 mic_poll_gap_max=38 busy_skip=0
+16:16:52 192.168.60.113 I (269422) tom.voice: spk pcm peak=0 mean=0 n=16000 first=[0 0 0 0] pushed=0 sil_drop=16000
+16:16:52 192.168.60.113 I (269604) tom.voice: mic peak=4664 rms=973 mean=0 clip=0.00% n=16000 first=[-2870 -2040 -1598 -1217] floor=831 gate=1.00 avail=0 ovf=0
+16:16:53 192.168.60.113 I (269869) muse_call: call pump: append=24 append_fail=0 drained=0 paced=0 held=0 state=3 media=1 ptt=0 talk=0 speaking=0 awaiting=0 s_in=15932 mic_pend=0 polls=3 send_ms=299 send_max_ms=57 trim=0 sends=6 batch_max=4
+16:16:53 192.168.60.113 I (269880) link.heartbeat: hb t=269s setup=done wifi=up ws=up raw=down ble=off int=56K/26K min=43K dma=29K/24K psram=740K tun rx+0/0B tx+0/0B drop+0
+16:16:53 192.168.60.113 I (270280) tom.voice: mic diag: avail_entry=80 wait_ms=637 wait_max=22 deadline_hits=19 got_min=18 underrun_reads=36 guard_reads=0 trim_cnt=0
+16:16:53 192.168.60.113 I (270371) link.voice: call uplink: chunks=71 frames=16160 pcm_bytes=32320 peak=6871 ret_ok=71 ret_fail=0 withheld=0 live=1 drop_chunks=0 drop_bytes=0 backlog_max=16004 backlog=3588 spk_drop=0 iters=71 mic_ms=886 work_ms=51 mic_pkts=52 mic_samp=16446 mic_
+16:16:53 192.168.60.113 I (270396) link.voice: call diag: down_ms=1 ev_ms=0 up_ms=37 early_drop=42 mic_poll_gap_max=39 busy_skip=0
+16:16:53 192.168.60.113 I (270482) tom.eyes: animate(BLINK,1,0.0) -> queued
+16:16:53 192.168.60.113 I (270483) tom.eyes: SKIN:REAL_CAT_GREEN -> queued (after idle blink)
+16:16:53 192.168.60.113 I (270496) tom.spi: cmd reply len=128 [0E01....(BLINK,1,0.0)...........................]
+16:16:53 192.168.60.113 I (270525) tom.spi: cmd reply len=128 [0E000E00AL_CAT_GREEN............................]
+16:16:53 192.168.60.113 I (270642) tom.voice: mic peak=6871 rms=864 mean=0 clip=0.00% n=15744 first=[292 -113 -3 71] floor=669 gate=1.00 avail=46 ovf=0
+16:16:53 192.168.60.113 I (270671) tom.spi: dbg spk_pkts=844 spk_samples=406720 spk_fail=0 mic_pkts=13188 mic_samples=4201852 mic_miss=5 mic_ovf=0 timeouts=0 factory=0x0000 ext=1 sonix_active=0 sonix_used=0 dac_vol=100 init_rc=100 codec_start=0 underruns=0
+16:16:53 192.168.60.113 [tom.status] ext_ready=1 link_down=0 spk_queued=0 spk_busy=0 mic_avail=12 battery=11 charging=0 dropped=0 missed=0
+16:16:54 192.168.60.113 I (270905) muse_call: call pump: append=22 append_fail=0 drained=0 paced=0 held=0 state=3 media=1 ptt=0 talk=0 speaking=0 awaiting=0 s_in=9212 mic_pend=0 polls=3 send_ms=286 send_max_ms=59 trim=10244 sends=6 batch_max=4
+16:16:54 192.168.60.113 I (271298) tom.voice: mic diag: avail_entry=121 wait_ms=677 wait_max=25 deadline_hits=17 got_min=0 underrun_reads=31 guard_reads=0 trim_cnt=0
+16:16:54 192.168.60.113 I (271371) link.voice: call uplink: chunks=66 frames=16446 pcm_bytes=32892 peak=5017 ret_ok=66 ret_fail=0 withheld=0 live=1 drop_chunks=0 drop_bytes=0 backlog_max=11588 backlog=5760 spk_drop=0 iters=66 mic_ms=890 work_ms=49 mic_pkts=36 mic_samp=14880 mic_
+16:16:54 192.168.60.113 I (271402) link.voice: call diag: down_ms=3 ev_ms=1 up_ms=33 early_drop=48 mic_poll_gap_max=107 busy_skip=0
+16:16:54 192.168.60.113 I (271643) tom.voice: mic peak=5017 rms=755 mean=0 clip=0.00% n=15810 first=[-730 -197 -325 179] floor=353 gate=1.00 avail=0 ovf=0
+16:16:55 192.168.60.113 I (271948) muse_call: call pump: append=24 append_fail=0 drained=0 paced=0 held=0 state=3 media=1 ptt=0 talk=0 speaking=0 awaiting=0 s_in=13760 mic_pend=0 polls=3 send_ms=264 send_max_ms=49 trim=0 sends=6 batch_max=4
+16:16:55 192.168.60.113 I (272316) tom.voice: mic diag: avail_entry=92 wait_ms=611 wait_max=24 deadline_hits=17 got_min=18 underrun_reads=37 guard_reads=0 trim_cnt=0
+16:16:55 192.168.60.113 I (272379) link.voice: call uplink: chunks=71 frames=16160 pcm_bytes=32320 peak=3666 ret_ok=71 ret_fail=0 withheld=0 live=1 drop_chunks=0 drop_bytes=0 backlog_max=14656 backlog=7360 spk_drop=0 iters=71 mic_ms=876 work_ms=60 mic_pkts=53 mic_samp=16208 mic_
+16:16:55 192.168.60.113 I (272406) link.voice: call diag: down_ms=1 ev_ms=1 up_ms=48 early_drop=48 mic_poll_gap_max=30 busy_skip=0
+16:16:55 192.168.60.113 I (272654) tom.voice: mic peak=3666 rms=643 mean=0 clip=0.00% n=16160 first=[-83 -355 -351 -277] floor=584 gate=1.00 avail=286 ovf=0
+16:16:56 192.168.60.113 I (272979) muse_call: call pump: append=24 append_fail=0 drained=0 paced=0 held=0 state=3 media=1 ptt=0 talk=0 speaking=0 awaiting=0 s_in=16320 mic_pend=0 polls=3 send_ms=296 send_max_ms=68 trim=0 sends=6 batch_max=4
+16:16:56 192.168.60.113 I (273327) tom.voice: mic diag: avail_entry=64 wait_ms=669 wait_max=23 deadline_hits=19 got_min=18 underrun_reads=39 guard_reads=0 trim_cnt=0
+16:16:56 192.168.60.113 I (273386) link.voice: call uplink: chunks=72 frames=15876 pcm_bytes=31752 peak=2544 ret_ok=72 ret_fail=0 withheld=0 live=1 drop_chunks=0 drop_bytes=0 backlog_max=16320 backlog=2472 spk_drop=0 iters=72 mic_ms=888 work_ms=50 mic_pkts=50 mic_samp=15828 mic_
+16:16:56 192.168.60.113 I (273418) link.voice: call diag: down_ms=0 ev_ms=0 up_ms=43 early_drop=46 mic_poll_gap_max=38 busy_skip=0
+16:16:56 192.168.60.113 I (273655) tom.voice: mic peak=3418 rms=604 mean=0 clip=0.00% n=16126 first=[1180 1182 928 713] floor=701 gate=1.00 avail=0 ovf=0
+16:16:57 192.168.60.113 I (274271) muse_call: call pump: append=29 append_fail=0 drained=0 paced=0 held=0 state=3 media=1 ptt=0 talk=0 speaking=0 awaiting=0 s_in=10788 mic_pend=0 polls=4 send_ms=342 send_max_ms=52 trim=9988 sends=8 batch_max=4
+16:16:57 192.168.60.113 I (274332) tom.voice: mic diag: avail_entry=87 wait_ms=605 wait_max=24 deadline_hits=16 got_min=18 underrun_reads=37 guard_reads=0 trim_cnt=0
+16:16:57 192.168.60.113 I (274389) link.voice: call uplink: chunks=70 frames=16284 pcm_bytes=32568 peak=3418 ret_ok=70 ret_fail=0 withheld=0 live=1 drop_chunks=0 drop_bytes=0 backlog_max=11232 backlog=4320 spk_drop=0 iters=70 mic_ms=872 work_ms=67 mic_pkts=53 mic_samp=16318 mic_
+16:16:57 192.168.60.113 I (274419) link.voice: call diag: down_ms=1 ev_ms=1 up_ms=51 early_drop=48 mic_poll_gap_max=34 busy_skip=0
+16:16:57 192.168.60.113 I (274574) tom.eyes: animate(BLINK,1,0.0) -> queued
+16:16:57 192.168.60.113 I (274582) tom.eyes: SKIN:REAL_CAT_GREEN -> queued (after idle blink)
+16:16:57 192.168.60.113 I (274597) tom.spi: cmd reply len=128 [0E01....(BLINK,1,0.0)...........................]
+16:16:57 192.168.60.113 I (274635) tom.spi: cmd reply len=128 [0E000E00AL_CAT_GREEN............................]
+16:16:57 192.168.60.113 I (274662) tom.voice: mic peak=2764 rms=510 mean=0 clip=0.00% n=16034 first=[75 71 304 307] floor=597 gate=0.25 avail=238 ovf=0
+16:16:58 192.168.60.113 I (275319) muse_call: call pump: append=24 append_fail=0 drained=0 paced=0 held=0 state=3 media=1 ptt=0 talk=0 speaking=0 awaiting=0 s_in=16960 mic_pend=0 polls=3 send_ms=264 send_max_ms=50 trim=0 sends=6 batch_max=4
+16:16:58 192.168.60.113 I (275331) link.heartbeat: hb t=275s setup=done wifi=up ws=up raw=down ble=off int=56K/26K min=43K dma=29K/24K psram=740K tun rx+0/0B tx+0/0B drop+0
+16:16:58 192.168.60.113 I (275336) tom.voice: mic diag: avail_entry=146 wait_ms=620 wait_max=29 deadline_hits=16 got_min=0 underrun_reads=31 guard_reads=0 trim_cnt=0
+16:16:58 192.168.60.113 I (275391) link.voice: call uplink: chunks=69 frames=17794 pcm_bytes=35588 peak=21458 ret_ok=69 ret_fail=0 withheld=0 live=1 drop_chunks=0 drop_bytes=0 backlog_max=16960 backlog=3108 spk_drop=0 iters=69 mic_ms=873 work_ms=63 mic_pkts=40 mic_samp=15840 mic
+16:16:58 192.168.60.113 I (275423) link.voice: call diag: down_ms=2 ev_ms=1 up_ms=48 early_drop=48 mic_poll_gap_max=57 busy_skip=0
+16:16:58 192.168.60.113 I (275676) tom.spi: dbg spk_pkts=844 spk_samples=406720 spk_fail=0 mic_pkts=13426 mic_samples=4281964 mic_miss=5 mic_ovf=0 timeouts=0 factory=0x0000 ext=1 sonix_active=0 sonix_used=0 dac_vol=100 init_rc=100 codec_start=0 underruns=0
+16:16:58 192.168.60.113 I (275685) tom.voice: mic peak=21458 rms=2336 mean=0 clip=0.00% n=16446 first=[-1 -10 12 11] floor=520 gate=1.00 avail=50 ovf=0
+16:16:59 192.168.60.113 I (276336) tom.voice: mic diag: avail_entry=97 wait_ms=620 wait_max=24 deadline_hits=15 got_min=18 underrun_reads=34 guard_reads=0 trim_cnt=0
+16:16:59 192.168.60.113 I (276399) link.voice: call uplink: chunks=69 frames=16160 pcm_bytes=32320 peak=21459 ret_ok=69 ret_fail=0 withheld=0 live=1 drop_chunks=0 drop_bytes=0 backlog_max=11136 backlog=3588 spk_drop=0 iters=69 mic_ms=895 work_ms=49 mic_pkts=51 mic_samp=16320 mic
+16:16:59 192.168.60.113 I (276433) link.voice: call diag: down_ms=1 ev_ms=3 up_ms=36 early_drop=48 mic_poll_gap_max=60 busy_skip=0
+16:16:59 192.168.60.113 I (276668) muse_call: call pump: append=29 append_fail=0 drained=0 paced=0 held=0 state=3 media=1 ptt=0 talk=0 speaking=0 awaiting=0 s_in=12544 mic_pend=0 polls=4 send_ms=371 send_max_ms=61 trim=11200 sends=8 batch_max=4
+16:16:59 192.168.60.113 I (276699) tom.voice: mic peak=28088 rms=5246 mean=0 clip=0.00% n=16210 first=[-1999 -2743 -2588 -3072] floor=950 gate=1.00 avail=144 ovf=0
+16:17:00 192.168.60.113 I (277347) tom.voice: mic diag: avail_entry=89 wait_ms=638 wait_max=22 deadline_hits=16 got_min=18 underrun_reads=34 guard_reads=0 trim_cnt=0
+16:17:00 192.168.60.113 I (277403) link.voice: call uplink: chunks=69 frames=16126 pcm_bytes=32252 peak=28088 ret_ok=69 ret_fail=0 withheld=0 live=1 drop_chunks=0 drop_bytes=0 backlog_max=13280 backlog=10240 spk_drop=0 iters=69 mic_ms=878 work_ms=59 mic_pkts=52 mic_samp=15966 mi
+16:17:00 192.168.60.113 I (277434) link.voice: call diag: down_ms=0 ev_ms=0 up_ms=47 early_drop=48 mic_poll_gap_max=33 busy_skip=0
+16:17:00 192.168.60.113 I (277708) muse_call: call pump: append=24 append_fail=0 drained=0 paced=0 held=0 state=3 media=1 ptt=0 talk=0 speaking=0 awaiting=0 s_in=14720 mic_pend=0 polls=3 send_ms=307 send_max_ms=62 trim=0 sends=6 batch_max=4
+16:17:00 192.168.60.113 I (277717) tom.voice: mic peak=21016 rms=2747 mean=0 clip=0.00% n=16430 first=[1726 1773 1619 1541] floor=725 gate=0.19 avail=36 ovf=0
+16:17:01 192.168.60.113 I (278630) tom.voice: mic diag: avail_entry=385 wait_ms=293 wait_max=21 deadline_hits=10 got_min=18 underrun_reads=20 guard_reads=0 trim_cnt=0
+16:17:01 192.168.60.113 I (278643) link.voice: call uplink: chunks=33 frames=7410 pcm_bytes=14820 peak=1065 ret_ok=33 ret_fail=0 withheld=0 live=1 drop_chunks=0 drop_bytes=0 backlog_max=14240 backlog=640 spk_drop=0 iters=33 mic_ms=392 work_ms=816 mic_pkts=62 mic_samp=18720 mic_m
+16:17:01 192.168.60.113 I (278663) link.voice: call diag: down_ms=772 ev_ms=0 up_ms=41 early_drop=16 mic_poll_gap_max=98 busy_skip=0
+16:17:01 192.168.60.113 W (278674) tom.voice: mic backlog 12310 (>750ms): trimmed 9110, kept newest 200ms
+16:17:01 192.168.60.113 I (278684) tom.voice: spk pcm peak=0 mean=0 n=4160 first=[0 0 0 0] pushed=0 sil_drop=4160
+16:17:01 192.168.60.113 I (278726) tom.voice: mic peak=2788 rms=512 mean=0 clip=0.00% n=4210 first=[71 10 -12 12] floor=653 gate=1.00 avail=2776 ovf=0
+16:17:01 192.168.60.113 I (278784) tom.eyes: animate(BLINK,1,0.0) -> queued
+16:17:01 192.168.60.113 I (278802) tom.eyes: SKIN:REAL_CAT_GREEN -> queued (after idle blink)
+16:17:01 192.168.60.113 I (278803) tom.spi: cmd reply len=128 [0E01....(BLINK,1,0.0)...........................]
+16:17:02 192.168.60.113 I (278857) tom.spi: cmd reply len=128 [0E000E00AL_CAT_GREEN............................]
+16:17:02 192.168.60.113 I (279005) muse_call: call pump: append=17 append_fail=0 drained=0 paced=0 held=0 state=3 media=1 ptt=0 talk=0 speaking=1 awaiting=0 s_in=16192 mic_pend=0 polls=5 send_ms=213 send_max_ms=54 trim=0 sends=5 batch_max=4
+16:17:02 192.168.60.113 I (279640) tom.voice: mic diag: avail_entry=551 wait_ms=629 wait_max=27 deadline_hits=20 got_min=0 underrun_reads=32 guard_reads=0 trim_cnt=1
+16:17:02 192.168.60.113 I (279645) link.voice: call uplink: chunks=77 frames=20280 pcm_bytes=40560 peak=6934 ret_ok=77 ret_fail=0 withheld=0 live=1 drop_chunks=0 drop_bytes=0 backlog_max=16192 backlog=5220 spk_drop=0 iters=77 mic_ms=873 work_ms=53 mic_pkts=39 mic_samp=16194 mic_
+16:17:02 192.168.60.113 I (279680) link.voice: call diag: down_ms=10 ev_ms=0 up_ms=32 early_drop=70 mic_poll_gap_max=66 busy_skip=0
+16:17:02 192.168.60.113 I (279727) tom.voice: mic peak=6934 rms=1002 mean=0 clip=0.00% n=17914 first=[-173 -38 -157 -172] floor=756 gate=1.00 avail=0 ovf=0
+16:17:03 192.168.60.113 I (280294) muse_call: call pump: append=30 append_fail=0 drained=0 paced=0 held=0 state=3 media=1 ptt=0 talk=0 speaking=1 awaiting=0 s_in=10088 mic_pend=0 polls=4 send_ms=380 send_max_ms=80 trim=10432 sends=8 batch_max=4
+16:17:03 192.168.60.113 I (280645) tom.voice: mic diag: avail_entry=86 wait_ms=642 wait_max=21 deadline_hits=14 got_min=18 underrun_reads=34 guard_reads=0 trim_cnt=0
+16:17:03 192.168.60.113 I (280660) link.voice: call uplink: chunks=68 frames=15876 pcm_bytes=31752 peak=2729 ret_ok=68 ret_fail=0 withheld=0 live=1 drop_chunks=0 drop_bytes=0 backlog_max=11048 backlog=6252 spk_drop=0 iters=68 mic_ms=882 work_ms=65 mic_pkts=54 mic_samp=16320 mic_
+16:17:03 192.168.60.113 I (280677) tom.spi: dbg spk_pkts=844 spk_samples=406720 spk_fail=0 mic_pkts=13669 mic_samples=4360890 mic_miss=5 mic_ovf=0 timeouts=0 factory=0x0000 ext=1 sonix_active=0 sonix_used=0 dac_vol=100 init_rc=100 codec_start=0 underruns=0
+16:17:03 192.168.60.113 I (280689) link.voice: call diag: down_ms=1 ev_ms=0 up_ms=53 early_drop=46 mic_poll_gap_max=33 busy_skip=0
+16:17:03 192.168.60.113 I (280734) tom.voice: mic peak=2481 rms=299 mean=0 clip=0.00% n=15042 first=[-742 -526 -649 -427] floor=437 gate=0.48 avail=798 ovf=0
+16:17:03 192.168.60.113 [tom.status] ext_ready=1 link_down=0 spk_queued=0 spk_busy=0 mic_avail=0 battery=10 charging=0 dropped=0 missed=0
+16:17:04 192.168.60.113 I (281232) link.voice: call heard: 这几天会下雨雪吗？
+16:17:04 192.168.60.113 I (281522) muse_call: call pump: append=32 append_fail=0 drained=0 paced=0 held=0 state=3 media=1 ptt=0 talk=0 speaking=0 awaiting=0 s_in=8740 mic_pend=0 polls=4 send_ms=410 send_max_ms=86 trim=0 sends=8 batch_max=4
+16:17:04 192.168.60.113 I (281532) link.heartbeat: hb t=281s setup=done wifi=up ws=up raw=down ble=off int=56K/26K min=43K dma=29K/24K psram=745K tun rx+0/0B tx+0/0B drop+0
+16:17:04 192.168.60.113 I (281653) tom.voice: mic diag: avail_entry=136 wait_ms=602 wait_max=26 deadline_hits=16 got_min=18 underrun_reads=34 guard_reads=0 trim_cnt=0
+16:17:04 192.168.60.113 I (281674) link.voice: call uplink: chunks=69 frames=16316 pcm_bytes=32632 peak=5110 ret_ok=69 ret_fail=0 withheld=0 live=1 drop_chunks=0 drop_bytes=0 backlog_max=13380 backlog=3044 spk_drop=0 iters=69 mic_ms=879 work_ms=69 mic_pkts=52 mic_samp=16320 mic_
+16:17:04 192.168.60.113 I (281691) link.voice: call diag: down_ms=0 ev_ms=7 up_ms=55 early_drop=30 mic_poll_gap_max=44 busy_skip=0
+16:17:04 192.168.60.113 I (281738) tom.voice: mic peak=8740 rms=992 mean=0 clip=0.00% n=16956 first=[39 55 87 102] floor=222 gate=1.00 avail=164 ovf=0
+16:17:04 192.168.60.113 I (281802) tom.voice: spk pcm peak=976 mean=5 n=9600 first=[0 0 0 0] pushed=320 sil_drop=9280
+16:17:04 192.168.60.113 I (281804) tom.voice: mic guard: zeroing (audible tail 136 ms left, guard_chunks=13)
+16:17:04 192.168.60.113 I (281853) tom.spi: spk active: re-applied DAC volume 100
+16:17:05 192.168.60.113 I (281875) tom.spi: spk active: periodic SET_VOL 100
+16:17:05 192.168.60.113 I (282669) tom.voice: mic diag: avail_entry=309 wait_ms=36 wait_max=12 deadline_hits=1 got_min=158 underrun_reads=3 guard_reads=40 trim_cnt=0
+16:17:05 192.168.60.113 I (282702) link.voice: call uplink: chunks=7 frames=1922 pcm_bytes=3844 peak=8740 ret_ok=7 ret_fail=0 withheld=42 live=1 drop_chunks=0 drop_bytes=0 backlog_max=6572 backlog=0 spk_drop=0 iters=49 mic_ms=915 work_ms=65 mic_pkts=32 mic_samp=16418 mic_miss=0
+16:17:05 192.168.60.113 I (282722) link.voice: call diag: down_ms=26 ev_ms=0 up_ms=35 early_drop=2 mic_poll_gap_max=65 busy_skip=14
+16:17:05 192.168.60.113 I (282752) muse_call: call pump: append=13 append_fail=0 drained=0 paced=0 held=0 state=3 media=1 ptt=0 talk=0 speaking=0 awaiting=0 s_in=0 mic_pend=0 polls=5 send_ms=172 send_max_ms=58 trim=0 sends=4 batch_max=4
+16:17:05 192.168.60.113 I (282816) tom.voice: spk pcm peak=14424 mean=1445 n=18560 first=[70 -524 50 1260] pushed=18560 sil_drop=0
+16:17:05 192.168.60.113 I (282823) tom.voice: mic guard: zeroing (audible tail 349 ms left, guard_chunks=44)
+16:17:06 192.168.60.113 I (282877) tom.spi: spk active: periodic SET_VOL 100
+16:17:06 192.168.60.113 I (283689) tom.voice: mic diag: avail_entry=0 wait_ms=0 wait_max=0 deadline_hits=0 got_min=-1 underrun_reads=0 guard_reads=44 trim_cnt=0
+16:17:06 192.168.60.113 I (283728) link.voice: call uplink: chunks=0 frames=0 pcm_bytes=0 peak=0 ret_ok=0 ret_fail=0 withheld=44 live=1 drop_chunks=0 drop_bytes=0 backlog_max=0 backlog=0 spk_drop=0 iters=44 mic_ms=915 work_ms=67 mic_pkts=32 mic_samp=16318 mic_miss=0
+16:17:06 192.168.60.113 I (283759) link.voice: call diag: down_ms=23 ev_ms=0 up_ms=34 early_drop=0 mic_poll_gap_max=48 busy_skip=17
+16:17:06 192.168.60.113 I (283828) tom.voice: spk pcm peak=14542 mean=841 n=17280 first=[264 230 168 128] pushed=17280 sil_drop=0
+16:17:06 192.168.60.113 I (283832) tom.voice: mic guard: zeroing (audible tail 419 ms left, guard_chunks=43)
+16:17:07 192.168.60.113 I (283892) tom.spi: spk active: periodic SET_VOL 100
+16:17:07 192.168.60.113 I (283956) muse_call: call pump: append=0 append_fail=0 drained=0 paced=0 held=0 state=3 media=1 ptt=0 talk=0 speaking=0 awaiting=0 s_in=0 mic_pend=0 polls=5 send_ms=0 send_max_ms=0 trim=0 sends=0 batch_max=0
+16:17:07 192.168.60.113 I (284208) muse_call: response done: completed
+16:17:07 192.168.60.113 I (284697) tom.voice: mic diag: avail_entry=0 wait_ms=0 wait_max=0 deadline_hits=0 got_min=-1 underrun_reads=0 guard_reads=43 trim_cnt=0
+16:17:07 192.168.60.113 I (284729) link.voice: call uplink: chunks=10 frames=3200 pcm_bytes=6400 peak=0 ret_ok=10 ret_fail=0 withheld=33 live=1 drop_chunks=0 drop_bytes=0 backlog_max=4480 backlog=5120 spk_drop=0 iters=43 mic_ms=888 work_ms=67 mic_pkts=30 mic_samp=15376 mic_miss=
+16:17:07 192.168.60.113 I (284748) link.voice: call diag: down_ms=12 ev_ms=1 up_ms=40 early_drop=6 mic_poll_gap_max=57 busy_skip=16
+16:17:07 192.168.60.113 I (284782) tom.voice: mic peak=5988 rms=1587 mean=1 clip=0.00% n=1442 first=[4516 2257 142 895] floor=222 gate=1.00 avail=1012 ovf=0
+16:17:08 192.168.60.113 I (284832) tom.voice: spk pcm peak=6012 mean=222 n=16000 first=[228 6 -118 -94] pushed=16000 sil_drop=0
+16:17:08 192.168.60.113 I (284900) tom.spi: spk active: periodic SET_VOL 100
+16:17:08 192.168.60.113 I (285195) muse_call: call pump: append=9 append_fail=0 drained=0 paced=0 held=0 state=3 media=1 ptt=0 talk=0 speaking=0 awaiting=0 s_in=12252 mic_pend=0 polls=5 send_ms=106 send_max_ms=45 trim=0 sends=3 batch_max=4
+16:17:08 192.168.60.113 I (285678) tom.spi: dbg spk_pkts=944 spk_samples=458880 spk_fail=0 mic_pkts=13857 mic_samples=4441050 mic_miss=5 mic_ovf=0 timeouts=0 factory=0x0000 ext=1 sonix_active=1 sonix_used=0 dac_vol=100 init_rc=100 codec_start=0 underruns=0
+16:17:08 192.168.60.113 I (285700) tom.voice: mic diag: avail_entry=155 wait_ms=571 wait_max=25 deadline_hits=19 got_min=0 underrun_reads=28 guard_reads=0 trim_cnt=0
+16:17:08 192.168.60.113 I (285731) link.voice: call uplink: chunks=68 frames=17568 pcm_bytes=35136 peak=10185 ret_ok=68 ret_fail=0 withheld=0 live=1 drop_chunks=0 drop_bytes=0 backlog_max=13052 backlog=10176 spk_drop=0 iters=68 mic_ms=877 work_ms=63 mic_pkts=45 mic_samp=16782 mi
+16:17:08 192.168.60.113 I (285761) link.voice: call diag: down_ms=2 ev_ms=1 up_ms=45 early_drop=44 mic_poll_gap_max=53 busy_skip=3
+16:17:08 192.168.60.113 I (285792) tom.voice: mic peak=10185 rms=1259 mean=0 clip=0.00% n=17248 first=[417 -178 7 634] floor=388 gate=1.00 avail=160 ovf=0
+16:17:09 192.168.60.113 I (285880) tom.eyes: animate(BLINK,1,0.0) -> queued
+16:17:09 192.168.60.113 I (285882) tom.eyes: SKIN:REAL_CAT_GREEN -> queued (after idle blink)
+16:17:09 192.168.60.113 I (285916) tom.spi: cmd reply len=128 [0E01....(BLINK,1,0.0)...........................]
+16:17:09 192.168.60.113 I (285945) tom.spi: cmd reply len=128 [0E000E00AL_CAT_GREEN............................]
+16:17:09 192.168.60.113 I (286241) tom.voice: spk pcm peak=876 mean=11 n=3200 first=[0 0 0 0] pushed=320 sil_drop=2880
+16:17:09 192.168.60.113 I (286262) tom.voice: mic guard: zeroing (audible tail 118 ms left, guard_chunks=40)
+16:17:09 192.168.60.113 I (286337) tom.spi: spk active: re-applied DAC volume 100
+16:17:09 192.168.60.113 I (286388) tom.spi: spk active: periodic SET_VOL 100
+16:17:09 192.168.60.113 I (286425) muse_call: call pump: append=32 append_fail=0 drained=0 paced=0 held=0 state=3 media=1 ptt=0 talk=0 speaking=0 awaiting=0 s_in=5660 mic_pend=0 polls=4 send_ms=364 send_max_ms=58 trim=0 sends=8 batch_max=4
+16:17:09 192.168.60.113 I (286711) tom.voice: mic diag: avail_entry=130 wait_ms=343 wait_max=25 deadline_hits=11 got_min=0 underrun_reads=17 guard_reads=21 trim_cnt=0
+16:17:09 192.168.60.113 I (286739) link.voice: call uplink: chunks=30 frames=7982 pcm_bytes=15964 peak=4043 ret_ok=30 ret_fail=0 withheld=22 live=1 drop_chunks=0 drop_bytes=0 backlog_max=10816 backlog=0 spk_drop=0 iters=52 mic_ms=896 work_ms=58 mic_pkts=29 mic_samp=14992 mic_mis
+16:17:09 192.168.60.113 I (286777) link.voice: call diag: down_ms=12 ev_ms=0 up_ms=37 early_drop=13 mic_poll_gap_max=120 busy_skip=6
+16:17:10 192.168.60.113 I (287118) tom.voice: mic peak=4043 rms=676 mean=0 clip=0.00% n=6382 first=[-680 -645 -431 -38] floor=705 gate=1.00 avail=270 ovf=0
+16:17:10 192.168.60.113 I (287270) tom.voice: mic guard: zeroing (audible tail 314 ms left, guard_chunks=41)
+16:17:10 192.168.60.113 I (287274) tom.voice: spk pcm peak=15380 mean=2168 n=18880 first=[-38 -174 204 -128] pushed=18880 sil_drop=0
+16:17:10 192.168.60.113 I (287352) tom.spi: spk active: periodic SET_VOL 100
+16:17:10 192.168.60.113 I (287653) muse_call: call pump: append=5 append_fail=0 drained=0 paced=0 held=0 state=3 media=1 ptt=0 talk=0 speaking=0 awaiting=0 s_in=0 mic_pend=0 polls=5 send_ms=57 send_max_ms=40 trim=0 sends=2 batch_max=4
+16:17:10 192.168.60.113 I (287660) link.heartbeat: hb t=287s setup=done wifi=up ws=up raw=down ble=off int=56K/26K min=43K dma=29K/24K psram=745K tun rx+0/0B tx+0/0B drop+0
+16:17:10 192.168.60.113 I (287732) tom.voice: mic diag: avail_entry=90 wait_ms=30 wait_max=25 deadline_hits=1 got_min=0 underrun_reads=2 guard_reads=42 trim_cnt=0
+16:17:10 192.168.60.113 I (287771) link.voice: call uplink: chunks=2 frames=590 pcm_bytes=1180 peak=5259 ret_ok=2 ret_fail=0 withheld=43 live=1 drop_chunks=0 drop_bytes=0 backlog_max=640 backlog=0 spk_drop=0 iters=45 mic_ms=909 work_ms=81 mic_pkts=31 mic_samp=16708 mic_miss=0
+16:17:10 192.168.60.113 I (287796) link.voice: call diag: down_ms=29 ev_ms=0 up_ms=42 early_drop=0 mic_poll_gap_max=54 busy_skip=16
+16:17:11 192.168.60.113 I (288287) tom.voice: spk pcm peak=21068 mean=2709 n=16960 first=[4492 4186 4108 4360] pushed=16960 sil_drop=0
+16:17:11 192.168.60.113 I (288289) tom.voice: mic guard: zeroing (audible tail 376 ms left, guard_chunks=44)
+16:17:11 192.168.60.113 I (288370) tom.spi: spk active: periodic SET_VOL 100
+16:17:11 192.168.60.113 I (288748) tom.voice: mic diag: avail_entry=0 wait_ms=0 wait_max=0 deadline_hits=0 got_min=-1 underrun_reads=0 guard_reads=43 trim_cnt=0
+16:17:11 192.168.60.113 I (288778) link.voice: call uplink: chunks=0 frames=0 pcm_bytes=0 peak=0 ret_ok=0 ret_fail=0 withheld=43 live=1 drop_chunks=0 drop_bytes=0 backlog_max=0 backlog=0 spk_drop=0 iters=43 mic_ms=895 work_ms=71 mic_pkts=32 mic_samp=15948 mic_miss=0
+16:17:11 192.168.60.113 I (288810) link.voice: call diag: down_ms=25 ev_ms=0 up_ms=38 early_drop=0 mic_poll_gap_max=48 busy_skip=17
+16:17:11 192.168.60.113 I (288818) muse_call: call pump: append=0 append_fail=0 drained=0 paced=0 held=0 state=3 media=1 ptt=0 talk=0 speaking=0 awaiting=0 s_in=0 mic_pend=0 polls=5 send_ms=0 send_max_ms=0 trim=0 sends=0 batch_max=0
+16:17:12 192.168.60.113 I (289020) tom.voice: mic peak=5259 rms=1228 mean=8 clip=0.00% n=590 first=[585 809 -179 166] floor=705 gate=1.00 avail=284 ovf=0
+16:17:12 192.168.60.113 I (289291) tom.voice: mic guard: zeroing (audible tail 374 ms left, guard_chunks=40)
+16:17:12 192.168.60.113 I (289295) tom.voice: spk pcm peak=13534 mean=825 n=16320 first=[104 302 404 522] pushed=16320 sil_drop=0
+16:17:12 192.168.60.113 I (289415) tom.spi: spk active: periodic SET_VOL 100
+16:17:12 192.168.60.113 I (289751) tom.voice: mic diag: avail_entry=443 wait_ms=12 wait_max=12 deadline_hits=1 got_min=110 underrun_reads=2 guard_reads=41 trim_cnt=0
+16:17:12 192.168.60.113 I (289790) link.voice: call uplink: chunks=0 frames=0 pcm_bytes=0 peak=0 ret_ok=0 ret_fail=0 withheld=47 live=1 drop_chunks=0 drop_bytes=0 backlog_max=0 backlog=0 spk_drop=0 iters=47 mic_ms=896 work_ms=71 mic_pkts=30 mic_samp=16224 mic_miss=0
+16:17:12 192.168.60.113 I (289814) link.voice: call diag: down_ms=24 ev_ms=0 up_ms=36 early_drop=0 mic_poll_gap_max=58 busy_skip=16
+16:17:13 192.168.60.113 I (289973) muse_call: call pump: append=0 append_fail=0 drained=0 paced=0 held=0 state=3 media=1 ptt=0 talk=0 speaking=0 awaiting=0 s_in=0 mic_pend=0 polls=5 send_ms=0 send_max_ms=0 trim=0 sends=0 batch_max=0
+16:17:13 192.168.60.113 I (290302) tom.voice: mic guard: zeroing (audible tail 382 ms left, guard_chunks=44)
+16:17:13 192.168.60.113 I (290329) tom.voice: spk pcm peak=22430 mean=2234 n=16320 first=[4670 3378 2026 978] pushed=16320 sil_drop=0
+16:17:13 192.168.60.113 I (290408) tom.spi: spk active: periodic SET_VOL 100
+16:17:13 192.168.60.113 I (290713) tom.spi: dbg spk_pkts=1086 spk_samples=533440 spk_fail=0 mic_pkts=14010 mic_samples=4520650 mic_miss=5 mic_ovf=0 timeouts=0 factory=0x0000 ext=1 sonix_active=1 sonix_used=4958 dac_vol=100 init_rc=100 codec_start=0 underruns=0
+16:17:13 192.168.60.113 I (290753) tom.voice: mic diag: avail_entry=0 wait_ms=0 wait_max=0 deadline_hits=0 got_min=-1 underrun_reads=0 guard_reads=43 trim_cnt=0
+16:17:13 192.168.60.113 I (290794) link.voice: call uplink: chunks=0 frames=0 pcm_bytes=0 peak=0 ret_ok=0 ret_fail=0 withheld=43 live=1 drop_chunks=0 drop_bytes=0 backlog_max=0 backlog=0 spk_drop=0 iters=43 mic_ms=896 work_ms=66 mic_pkts=31 mic_samp=15904 mic_miss=0
+16:17:13 192.168.60.113 I (290813) link.voice: call diag: down_ms=21 ev_ms=0 up_ms=35 early_drop=0 mic_poll_gap_max=54 busy_skip=18
+16:17:13 192.168.60.113 [tom.status] ext_ready=1 link_down=0 spk_queued=1 spk_busy=1 mic_avail=546 battery=11 charging=0 dropped=0 missed=0
+16:17:14 192.168.60.113 I (291125) muse_call: call pump: append=0 append_fail=0 drained=0 paced=0 held=0 state=3 media=1 ptt=0 talk=0 speaking=0 awaiting=0 s_in=0 mic_pend=0 polls=5 send_ms=0 send_max_ms=0 trim=0 sends=0 batch_max=0
+16:17:14 192.168.60.113 I (291310) tom.voice: mic guard: zeroing (audible tail 373 ms left, guard_chunks=43)
+16:17:14 192.168.60.113 I (291336) tom.voice: spk pcm peak=16884 mean=1744 n=16320 first=[54 -18 122 64] pushed=16320 sil_drop=0
+16:17:14 192.168.60.113 I (291429) tom.spi: spk active: periodic SET_VOL 100
+16:17:14 192.168.60.113 I (291757) tom.voice: mic diag: avail_entry=0 wait_ms=0 wait_max=0 deadline_hits=0 got_min=-1 underrun_reads=0 guard_reads=43 trim_cnt=0
+16:17:14 192.168.60.113 I (291806) link.voice: call uplink: chunks=0 frames=0 pcm_bytes=0 peak=0 ret_ok=0 ret_fail=0 withheld=44 live=1 drop_chunks=0 drop_bytes=0 backlog_max=0 backlog=0 spk_drop=0 iters=44 mic_ms=893 work_ms=72 mic_pkts=31 mic_samp=16242 mic_miss=0
+16:17:14 192.168.60.113 I (291827) link.voice: call diag: down_ms=26 ev_ms=0 up_ms=37 early_drop=0 mic_poll_gap_max=64 busy_skip=15
+16:17:15 192.168.60.113 I (292076) tom.voice: mic peak=13451 rms=2833 mean=-8 clip=0.00% n=1612 first=[-1070 -1601 -1160 -821] floor=705 gate=1.00 avail=144 ovf=0
+16:17:15 192.168.60.113 I (292274) muse_call: call pump: append=0 append_fail=0 drained=0 paced=0 held=0 state=3 media=1 ptt=0 talk=0 speaking=0 awaiting=0 s_in=0 mic_pend=0 polls=5 send_ms=0 send_max_ms=0 trim=0 sends=0 batch_max=0
+16:17:15 192.168.60.113 I (292329) tom.voice: mic guard: zeroing (audible tail 356 ms left, guard_chunks=41)
+16:17:15 192.168.60.113 I (292359) tom.voice: spk pcm peak=21928 mean=1422 n=16320 first=[34 178 322 466] pushed=16320 sil_drop=0
+16:17:15 192.168.60.113 I (292446) tom.spi: spk active: periodic SET_VOL 100
+16:17:15 192.168.60.113 I (292770) tom.voice: mic diag: avail_entry=220 wait_ms=30 wait_max=25 deadline_hits=1 got_min=0 underrun_reads=2 guard_reads=41 trim_cnt=0
+16:17:15 192.168.60.113 I (292807) link.voice: call uplink: chunks=0 frames=0 pcm_bytes=0 peak=0 ret_ok=0 ret_fail=0 withheld=44 live=1 drop_chunks=0 drop_bytes=0 backlog_max=0 backlog=0 spk_drop=0 iters=44 mic_ms=878 work_ms=76 mic_pkts=30 mic_samp=15838 mic_miss=0
+16:17:15 192.168.60.113 I (292832) link.voice: call diag: down_ms=27 ev_ms=0 up_ms=41 early_drop=0 mic_poll_gap_max=60 busy_skip=18
+16:17:16 192.168.60.113 I (293332) tom.voice: mic guard: zeroing (audible tail 332 ms left, guard_chunks=43)
+16:17:16 192.168.60.113 I (293375) tom.voice: spk pcm peak=20288 mean=2598 n=16320 first=[7356 6106 4706 3970] pushed=16320 sil_drop=0
+16:17:16 192.168.60.113 I (293462) tom.spi: spk active: periodic SET_VOL 100
+16:17:16 192.168.60.113 I (293464) muse_call: call pump: append=0 append_fail=0 drained=0 paced=0 held=0 state=3 media=1 ptt=0 talk=0 speaking=0 awaiting=0 s_in=0 mic_pend=0 polls=5 send_ms=0 send_max_ms=0 trim=0 sends=0 batch_max=0
+16:17:16 192.168.60.113 I (293644) link.heartbeat: hb t=293s setup=done wifi=up ws=up raw=down ble=off int=56K/26K min=43K dma=29K/24K psram=761K tun rx+0/0B tx+0/0B drop+0
+16:17:16 192.168.60.113 I (293677) tom.voice: mic peak=16337 rms=4132 mean=7 clip=0.00% n=912 first=[8468 1009 -9113 520] floor=705 gate=1.00 avail=144 ovf=0
+16:17:16 192.168.60.113 I (293788) tom.voice: mic diag: avail_entry=0 wait_ms=6 wait_max=6 deadline_hits=0 got_min=320 underrun_reads=0 guard_reads=42 trim_cnt=0
+16:17:16 192.168.60.113 I (293818) link.voice: call uplink: chunks=0 frames=0 pcm_bytes=0 peak=0 ret_ok=0 ret_fail=0 withheld=43 live=1 drop_chunks=0 drop_bytes=0 backlog_max=0 backlog=0 spk_drop=0 iters=43 mic_ms=893 work_ms=72 mic_pkts=30 mic_samp=16336 mic_miss=0
+16:17:16 192.168.60.113 I (293846) link.voice: call diag: down_ms=26 ev_ms=0 up_ms=35 early_drop=0 mic_poll_gap_max=51 busy_skip=17
+16:17:17 192.168.60.113 I (294333) tom.voice: mic guard: zeroing (audible tail 372 ms left, guard_chunks=42)
+16:17:17 192.168.60.113 I (294387) tom.voice: spk pcm peak=18434 mean=1514 n=16000 first=[0 0 -2 -4] pushed=16000 sil_drop=0
+16:17:17 192.168.60.113 I (294465) muse_call: call pump: append=0 append_fail=0 drained=0 paced=0 held=0 state=3 media=1 ptt=0 talk=0 speaking=0 awaiting=0 s_in=0 mic_pend=0 polls=74 send_ms=0 send_max_ms=0 trim=0 sends=0 batch_max=0
+16:17:17 192.168.60.113 I (294483) tom.spi: spk active: periodic SET_VOL 100
+16:17:17 192.168.60.113 I (294803) tom.voice: mic diag: avail_entry=0 wait_ms=0 wait_max=0 deadline_hits=0 got_min=-1 underrun_reads=0 guard_reads=44 trim_cnt=0
+16:17:17 192.168.60.113 I (294847) link.voice: call uplink: chunks=0 frames=0 pcm_bytes=0 peak=0 ret_ok=0 ret_fail=0 withheld=44 live=1 drop_chunks=0 drop_bytes=0 backlog_max=0 backlog=0 spk_drop=0 iters=44 mic_ms=922 work_ms=67 mic_pkts=32 mic_samp=16304 mic_miss=0
+16:17:18 192.168.60.113 I (294871) link.voice: call diag: down_ms=23 ev_ms=0 up_ms=36 early_drop=0 mic_poll_gap_max=59 busy_skip=18
+16:17:18 192.168.60.113 I (295241) muse_call: response done: completed
+16:17:18 192.168.60.113 I (295352) tom.voice: mic guard: zeroing (audible tail 132 ms left, guard_chunks=43)
+16:17:18 192.168.60.113 I (295392) tom.voice: spk pcm peak=15048 mean=1176 n=16320 first=[228 152 250 228] pushed=16320 sil_drop=0
+16:17:18 192.168.60.113 I (295488) muse_call: call pump: append=0 append_fail=0 drained=0 paced=0 held=0 state=3 media=1 ptt=0 talk=0 speaking=0 awaiting=0 s_in=0 mic_pend=0 polls=56 send_ms=0 send_max_ms=0 trim=0 sends=0 batch_max=0
+16:17:18 192.168.60.113 I (295499) tom.voice: mic peak=5949 rms=1856 mean=-28 clip=0.00% n=320 first=[339 1168 -2517 -3929] floor=705 gate=1.00 avail=216 ovf=0
+16:17:18 192.168.60.113 I (295509) tom.spi: spk active: periodic SET_VOL 100
+16:17:18 192.168.60.113 I (295721) tom.spi: dbg spk_pkts=1254 spk_samples=613440 spk_fail=0 mic_pkts=14162 mic_samples=4600764 mic_miss=5 mic_ovf=0 timeouts=0 factory=0x0000 ext=1 sonix_active=1 sonix_used=5024 dac_vol=100 init_rc=100 codec_start=0 underruns=0
+16:17:18 192.168.60.113 I (295813) tom.voice: mic diag: avail_entry=479 wait_ms=23 wait_max=23 deadline_hits=0 got_min=300 underrun_reads=1 guard_reads=38 trim_cnt=0
+16:17:19 192.168.60.113 I (295852) link.voice: call uplink: chunks=0 frames=0 pcm_bytes=0 peak=0 ret_ok=0 ret_fail=0 withheld=43 live=1 drop_chunks=0 drop_bytes=0 backlog_max=0 backlog=0 spk_drop=0 iters=43 mic_ms=873 work_ms=88 mic_pkts=30 mic_samp=16384 mic_miss=0
+16:17:19 192.168.60.113 I (295880) link.voice: call diag: down_ms=30 ev_ms=0 up_ms=48 early_drop=0 mic_poll_gap_max=56 busy_skip=17
+16:17:19 192.168.60.113 I (296364) tom.voice: mic guard: zeroing (audible tail 381 ms left, guard_chunks=39)
+16:17:19 192.168.60.113 I (296394) tom.voice: spk pcm peak=16910 mean=2663 n=16000 first=[-45 -21 5 25] pushed=16000 sil_drop=0
+16:17:19 192.168.60.113 I (296500) muse_call: call pump: append=0 append_fail=0 drained=0 paced=0 held=0 state=3 media=1 ptt=0 talk=0 speaking=0 awaiting=0 s_in=0 mic_pend=0 polls=79 send_ms=0 send_max_ms=0 trim=0 sends=0 batch_max=0
+16:17:19 192.168.60.113 I (296532) tom.spi: spk active: periodic SET_VOL 100
+16:17:19 192.168.60.113 I (296828) tom.voice: mic diag: avail_entry=0 wait_ms=0 wait_max=0 deadline_hits=0 got_min=-1 underrun_reads=0 guard_reads=44 trim_cnt=0
+16:17:20 192.168.60.113 I (296862) link.voice: call uplink: chunks=6 frames=1920 pcm_bytes=3840 peak=0 ret_ok=6 ret_fail=0 withheld=38 live=1 drop_chunks=0 drop_bytes=0 backlog_max=1920 backlog=2560 spk_drop=0 iters=44 mic_ms=898 work_ms=68 mic_pkts=29 mic_samp=15778 mic_miss=0
+16:17:20 192.168.60.113 I (296890) link.voice: call diag: down_ms=22 ev_ms=0 up_ms=36 early_drop=0 mic_poll_gap_max=62 busy_skip=16
+16:17:20 192.168.60.113 I (296914) tom.voice: mic peak=10061 rms=2144 mean=2 clip=0.00% n=1580 first=[1738 -2646 -1248 3761] floor=705 gate=1.00 avail=1136 ovf=0
+16:17:20 192.168.60.113 I (297425) tom.voice: spk pcm peak=8068 mean=91 n=16320 first=[1910 2082 2094 1640] pushed=9600 sil_drop=6720
+16:17:20 192.168.60.113 I (297551) tom.spi: spk active: periodic SET_VOL 100
+16:17:20 192.168.60.113 I (297613) muse_call: call pump: append=11 append_fail=0 drained=0 paced=0 held=0 state=3 media=1 ptt=0 talk=0 speaking=0 awaiting=0 s_in=14848 mic_pend=0 polls=13 send_ms=201 send_max_ms=73 trim=0 sends=4 batch_max=4
+16:17:21 192.168.60.113 I (297847) tom.voice: mic diag: avail_entry=182 wait_ms=588 wait_max=25 deadline_hits=18 got_min=18 underrun_reads=29 guard_reads=0 trim_cnt=0
+16:17:21 192.168.60.113 I (297864) link.voice: call uplink: chunks=67 frames=16896 pcm_bytes=33792 peak=15915 ret_ok=67 ret_fail=0 withheld=0 live=1 drop_chunks=0 drop_bytes=0 backlog_max=15488 backlog=13312 spk_drop=0 iters=67 mic_ms=866 work_ms=65 mic_pkts=44 mic_samp=16430 mi
+16:17:21 192.168.60.113 I (297893) link.voice: call diag: down_ms=3 ev_ms=0 up_ms=51 early_drop=40 mic_poll_gap_max=40 busy_skip=3
+16:17:21 192.168.60.113 I (297920) tom.voice: mic peak=15915 rms=1900 mean=0 clip=0.00% n=17216 first=[-145 1788 -1662 -1716] floor=207 gate=0.18 avail=256 ovf=0
+16:17:21 192.168.60.113 I (298006) tom.eyes: animate(BLINK,1,0.0) -> queued
+16:17:21 192.168.60.113 I (298014) tom.eyes: SKIN:REAL_CAT_GREEN -> queued (after idle blink)
+16:17:21 192.168.60.113 I (298028) tom.spi: cmd reply len=128 [0E01....(BLINK,1,0.0)...........................]
+16:17:21 192.168.60.113 I (298065) tom.spi: cmd reply len=128 [0E000E00AL_CAT_GREEN............................]
+16:17:21 192.168.60.113 I (298721) muse_call: call pump: append=24 append_fail=0 drained=0 paced=0 held=0 state=3 media=1 ptt=0 talk=0 speaking=0 awaiting=0 s_in=12544 mic_pend=0 polls=3 send_ms=314 send_max_ms=69 trim=11456 sends=6 batch_max=4
+16:17:21 192.168.60.113 I (298730) link.heartbeat: hb t=298s setup=done wifi=up ws=up raw=down ble=off int=56K/26K min=43K dma=29K/24K psram=744K tun rx+0/0B tx+0/0B drop+0
+16:17:22 192.168.60.113 I (298852) tom.voice: mic diag: avail_entry=147 wait_ms=624 wait_max=26 deadline_hits=16 got_min=0 underrun_reads=29 guard_reads=0 trim_cnt=0
+16:17:22 192.168.60.113 I (298878) link.voice: call uplink: chunks=66 frames=17538 pcm_bytes=35076 peak=4265 ret_ok=66 ret_fail=0 withheld=0 live=1 drop_chunks=0 drop_bytes=0 backlog_max=17632 backlog=6212 spk_drop=0 iters=66 mic_ms=896 work_ms=52 mic_pkts=38 mic_samp=16224 mic_
+16:17:22 192.168.60.113 I (298903) link.voice: call diag: down_ms=1 ev_ms=1 up_ms=37 early_drop=44 mic_poll_gap_max=107 busy_skip=0
+16:17:22 192.168.60.113 I (298922) tom.voice: mic peak=4265 rms=837 mean=0 clip=0.00% n=15298 first=[12 4 91 75] floor=690 gate=1.00 avail=766 ovf=0
+16:17:22 192.168.60.113 I (299746) muse_call: call pump: append=24 append_fail=0 drained=0 paced=0 held=0 state=3 media=1 ptt=0 talk=0 speaking=0 awaiting=0 s_in=14224 mic_pend=0 polls=3 send_ms=283 send_max_ms=56 trim=0 sends=6 batch_max=4
+16:17:22 192.168.60.113 I (299857) tom.voice: mic diag: avail_entry=96 wait_ms=633 wait_max=20 deadline_hits=17 got_min=18 underrun_reads=36 guard_reads=0 trim_cnt=0
+16:17:23 192.168.60.113 I (299894) link.voice: call uplink: chunks=74 frames=16766 pcm_bytes=33532 peak=3779 ret_ok=74 ret_fail=0 withheld=0 live=1 drop_chunks=0 drop_bytes=0 backlog_max=14224 backlog=9024 spk_drop=0 iters=74 mic_ms=896 work_ms=48 mic_pkts=53 mic_samp=16160 mic_
+16:17:23 192.168.60.113 I (299927) link.voice: call diag: down_ms=2 ev_ms=0 up_ms=39 early_drop=48 mic_poll_gap_max=31 busy_skip=0
+16:17:23 192.168.60.113 I (299942) tom.voice: mic peak=3779 rms=762 mean=0 clip=0.00% n=16766 first=[534 423 410 413] floor=950 gate=1.00 avail=450 ovf=0
+16:17:23 192.168.60.113 I (300725) tom.spi: dbg spk_pkts=1298 spk_samples=634560 spk_fail=0 mic_pkts=14372 mic_samples=4680828 mic_miss=5 mic_ovf=0 timeouts=0 factory=0x0000 ext=1 sonix_active=0 sonix_used=0 dac_vol=100 init_rc=100 codec_start=0 underruns=0
+16:17:23 192.168.60.113 I (300763) muse_call: call pump: append=22 append_fail=0 drained=0 paced=0 held=0 state=3 media=1 ptt=0 talk=0 speaking=0 awaiting=0 s_in=8388 mic_pend=0 polls=3 send_ms=264 send_max_ms=54 trim=10688 sends=6 batch_max=4
+16:17:23 192.168.60.113 I (300868) tom.voice: mic diag: avail_entry=85 wait_ms=618 wait_max=29 deadline_hits=18 got_min=16 underrun_reads=37 guard_reads=0 trim_cnt=0
+16:17:23 192.168.60.113 [tom.status] ext_ready=1 link_down=0 spk_queued=0 spk_busy=0 mic_avail=0 battery=11 charging=0 dropped=0 missed=0
+16:17:24 192.168.60.113 I (300912) link.voice: call uplink: chunks=71 frames=16194 pcm_bytes=32388 peak=1903 ret_ok=71 ret_fail=0 withheld=0 live=1 drop_chunks=0 drop_bytes=0 backlog_max=16452 backlog=2628 spk_drop=0 iters=71 mic_ms=889 work_ms=61 mic_pkts=52 mic_samp=16480 mic_
+16:17:24 192.168.60.113 I (300941) link.voice: call diag: down_ms=3 ev_ms=1 up_ms=44 early_drop=48 mic_poll_gap_max=49 busy_skip=0
+16:17:24 192.168.60.113 I (300961) tom.voice: mic peak=1903 rms=233 mean=0 clip=0.00% n=16194 first=[-21 2 -45 -148] floor=573 gate=0.48 avail=446 ovf=0
+16:17:24 192.168.60.113 I (301786) muse_call: call pump: append=24 append_fail=0 drained=0 paced=0 held=0 state=3 media=1 ptt=0 talk=0 speaking=0 awaiting=0 s_in=10308 mic_pend=0 polls=3 send_ms=294 send_max_ms=57 trim=0 sends=6 batch_max=4
+16:17:25 192.168.60.113 I (301871) tom.voice: mic diag: avail_entry=82 wait_ms=636 wait_max=23 deadline_hits=18 got_min=18 underrun_reads=37 guard_reads=0 trim_cnt=0
+16:17:25 192.168.60.113 I (301933) link.voice: call uplink: chunks=73 frames=16320 pcm_bytes=32640 peak=1388 ret_ok=73 ret_fail=0 withheld=0 live=1 drop_chunks=0 drop_bytes=0 backlog_max=10308 backlog=4548 spk_drop=0 iters=73 mic_ms=888 work_ms=61 mic_pkts=53 mic_samp=16320 mic_
+16:17:25 192.168.60.113 I (301961) link.voice: call diag: down_ms=1 ev_ms=2 up_ms=45 early_drop=48 mic_poll_gap_max=33 busy_skip=0
+16:17:25 192.168.60.113 I (301982) tom.voice: mic peak=1449 rms=171 mean=0 clip=0.00% n=16320 first=[-87 -73 -82 -90] floor=132 gate=1.00 avail=366 ovf=0
+16:17:25 192.168.60.113 I (302007) tom.eyes: animate(BLINK,1,0.0) -> queued
+16:17:25 192.168.60.113 I (302023) tom.eyes: SKIN:REAL_CAT_GREEN -> queued (after idle blink)
+16:17:25 192.168.60.113 I (302026) tom.spi: cmd reply len=128 [0E01....(BLINK,1,0.0)...........................]
+16:17:25 192.168.60.113 I (302055) tom.spi: cmd reply len=128 [0E000E00AL_CAT_GREEN............................]
+16:17:26 192.168.60.113 I (302849) muse_call: call pump: append=24 append_fail=0 drained=0 paced=0 held=0 state=3 media=1 ptt=0 talk=0 speaking=0 awaiting=0 s_in=16000 mic_pend=0 polls=3 send_ms=285 send_max_ms=58 trim=0 sends=6 batch_max=4
+16:17:26 192.168.60.113 I (302886) tom.voice: mic diag: avail_entry=139 wait_ms=644 wait_max=25 deadline_hits=21 got_min=0 underrun_reads=34 guard_reads=0 trim_cnt=0
+16:17:26 192.168.60.113 I (302940) link.voice: call uplink: chunks=68 frames=17326 pcm_bytes=34652 peak=1834 ret_ok=68 ret_fail=0 withheld=0 live=1 drop_chunks=0 drop_bytes=0 backlog_max=16000 backlog=160 spk_drop=0 iters=68 mic_ms=880 work_ms=62 mic_pkts=41 mic_samp=14800 mic_m
+16:17:26 192.168.60.113 I (302968) link.voice: call diag: down_ms=2 ev_ms=0 up_ms=46 early_drop=48 mic_poll_gap_max=95 busy_skip=0
+16:17:26 192.168.60.113 I (302985) tom.voice: mic peak=1834 rms=398 mean=0 clip=0.00% n=15086 first=[974 754 459 -95] floor=350 gate=1.00 avail=720 ovf=0
+16:17:27 192.168.60.113 I (303911) tom.voice: mic diag: avail_entry=75 wait_ms=643 wait_max=21 deadline_hits=17 got_min=18 underrun_reads=36 guard_reads=0 trim_cnt=0
+16:17:27 192.168.60.113 I (303954) link.voice: call uplink: chunks=72 frames=16400 pcm_bytes=32800 peak=12967 ret_ok=72 ret_fail=0 withheld=0 live=1 drop_chunks=0 drop_bytes=0 backlog_max=9600 backlog=2880 spk_drop=0 iters=72 mic_ms=891 work_ms=53 mic_pkts=55 mic_samp=16400 mic_
+16:17:27 192.168.60.113 I (303980) link.voice: call diag: down_ms=0 ev_ms=0 up_ms=42 early_drop=48 mic_poll_gap_max=38 busy_skip=0
+16:17:27 192.168.60.113 I (303999) tom.voice: mic peak=12967 rms=553 mean=0 clip=0.00% n=16400 first=[-147 13 -83 -210] floor=431 gate=1.00 avail=514 ovf=0
+16:17:27 192.168.60.113 I (304200) muse_call: call pump: append=30 append_fail=0 drained=0 paced=0 held=0 state=3 media=1 ptt=0 talk=0 speaking=0 awaiting=0 s_in=10560 mic_pend=0 polls=4 send_ms=381 send_max_ms=59 trim=10240 sends=8 batch_max=4
+16:17:28 192.168.60.113 I (304926) tom.voice: mic diag: avail_entry=94 wait_ms=607 wait_max=21 deadline_hits=14 got_min=18 underrun_reads=34 guard_reads=0 trim_cnt=0
+16:17:28 192.168.60.113 I (304960) link.voice: call uplink: chunks=68 frames=16160 pcm_bytes=32320 peak=17054 ret_ok=68 ret_fail=0 withheld=0 live=1 drop_chunks=0 drop_bytes=0 backlog_max=11840 backlog=7040 spk_drop=0 iters=68 mic_ms=877 work_ms=57 mic_pkts=55 mic_samp=16194 mic
+16:17:28 192.168.60.113 I (304976) link.voice: call diag: down_ms=0 ev_ms=0 up_ms=45 early_drop=48 mic_poll_gap_max=28 busy_skip=0
+16:17:28 192.168.60.113 I (305000) tom.voice: mic peak=17054 rms=1979 mean=0 clip=0.00% n=16160 first=[-843 -634 1769 277] floor=498 gate=0.27 avail=320 ovf=0
+16:17:28 192.168.60.113 I (305260) muse_call: call pump: append=24 append_fail=0 drained=0 paced=0 held=0 state=3 media=1 ptt=0 talk=0 speaking=0 awaiting=0 s_in=14148 mic_pend=0 polls=3 send_ms=305 send_max_ms=65 trim=0 sends=6 batch_max=4
+16:17:28 192.168.60.113 I (305269) link.heartbeat: hb t=305s setup=done wifi=up ws=up raw=down ble=off int=56K/26K min=43K dma=29K/24K psram=741K tun rx+0/0B tx+0/0B drop+0
+16:17:28 192.168.60.113 I (305735) tom.spi: dbg spk_pkts=1298 spk_samples=634560 spk_fail=0 mic_pkts=14625 mic_samples=4760028 mic_miss=5 mic_ovf=0 timeouts=0 factory=0x0000 ext=1 sonix_active=0 sonix_used=0 dac_vol=100 init_rc=100 codec_start=0 underruns=0
+16:17:29 192.168.60.113 I (305928) tom.voice: mic diag: avail_entry=66 wait_ms=619 wait_max=25 deadline_hits=16 got_min=0 underrun_reads=36 guard_reads=0 trim_cnt=0
+16:17:29 192.168.60.113 I (305984) link.voice: call uplink: chunks=71 frames=16640 pcm_bytes=33280 peak=1397 ret_ok=71 ret_fail=0 withheld=0 live=1 drop_chunks=0 drop_bytes=0 backlog_max=16320 backlog=1920 spk_drop=0 iters=71 mic_ms=903 work_ms=55 mic_pkts=52 mic_samp=16320 mic_
+16:17:29 192.168.60.113 I (306016) link.voice: call diag: down_ms=1 ev_ms=0 up_ms=46 early_drop=46 mic_poll_gap_max=50 busy_skip=0
+16:17:29 192.168.60.113 I (306043) tom.voice: mic peak=1397 rms=287 mean=0 clip=0.00% n=16320 first=[3 -11 2 -3] floor=384 gate=1.00 avail=816 ovf=0
+16:17:29 192.168.60.113 I (306070) tom.eyes: animate(BLINK,1,0.0) -> queued
+16:17:29 192.168.60.113 I (306088) tom.eyes: SKIN:REAL_CAT_GREEN -> queued (after idle blink)
+16:17:29 192.168.60.113 I (306098) tom.spi: cmd reply len=128 [0E01....(BLINK,1,0.0)...........................]
+16:17:29 192.168.60.113 I (306135) tom.spi: cmd reply len=128 [0E000E00AL_CAT_GREEN............................]
+16:17:29 192.168.60.113 I (306280) muse_call: call pump: append=21 append_fail=0 drained=0 paced=0 held=0 state=3 media=1 ptt=0 talk=0 speaking=1 awaiting=0 s_in=9024 mic_pend=0 polls=3 send_ms=294 send_max_ms=58 trim=10240 sends=6 batch_max=4
+16:17:30 192.168.60.113 I (307062) tom.voice: mic peak=2546 rms=636 mean=0 clip=0.00% n=3872 first=[356 402 371 318] floor=384 gate=1.00 avail=11204 ovf=0
+16:17:30 192.168.60.113 I (307069) tom.voice: mic diag: avail_entry=729 wait_ms=178 wait_max=25 deadline_hits=4 got_min=0 underrun_reads=8 guard_reads=0 trim_cnt=0
+16:17:30 192.168.60.113 I (307090) link.voice: call uplink: chunks=18 frames=5152 pcm_bytes=10304 peak=2546 ret_ok=18 ret_fail=0 withheld=0 live=1 drop_chunks=0 drop_bytes=0 backlog_max=9024 backlog=640 spk_drop=0 iters=18 mic_ms=266 work_ms=819 mic_pkts=41 mic_samp=15362 mic_mi
+16:17:30 192.168.60.113 I (307106) link.voice: call diag: down_ms=769 ev_ms=1 up_ms=47 early_drop=12 mic_poll_gap_max=102 busy_skip=0
+16:17:30 192.168.60.113 I (307124) link.voice: call heard: 谢谢。
+16:17:30 192.168.60.113 W (307131) tom.voice: mic backlog 13124 (>750ms): trimmed 9924, kept newest 200ms
+16:17:30 192.168.60.113 I (307141) tom.voice: spk pcm peak=0 mean=0 n=14720 first=[0 0 0 0] pushed=0 sil_drop=14720
+16:17:30 192.168.60.113 I (307532) muse_call: call pump: append=16 append_fail=0 drained=0 paced=0 held=0 state=3 media=1 ptt=0 talk=0 speaking=0 awaiting=0 s_in=9276 mic_pend=0 polls=15 send_ms=204 send_max_ms=67 trim=0 sends=4 batch_max=4
+16:17:31 192.168.60.113 I (307953) tom.voice: mic guard: zeroing (audible tail 127 ms left, guard_chunks=22)
+16:17:31 192.168.60.113 I (307982) tom.spi: spk active: re-applied DAC volume 100
+16:17:31 192.168.60.113 I (307990) tom.spi: spk active: periodic SET_VOL 100
+16:17:31 192.168.60.113 I (308084) tom.voice: mic diag: avail_entry=462 wait_ms=491 wait_max=25 deadline_hits=15 got_min=18 underrun_reads=30 guard_reads=6 trim_cnt=1
+16:17:31 192.168.60.113 I (308128) link.voice: call uplink: chunks=55 frames=13756 pcm_bytes=27512 peak=636 ret_ok=55 ret_fail=0 withheld=19 live=1 drop_chunks=0 drop_bytes=0 backlog_max=10236 backlog=0 spk_drop=0 iters=74 mic_ms=889 work_ms=75 mic_pkts=50 mic_samp=17916 mic_mis
+16:17:31 192.168.60.113 I (308143) tom.voice: spk pcm peak=20776 mean=366 n=19200 first=[0 0 0 0] pushed=3520 sil_drop=15680
+16:17:31 192.168.60.113 I (308146) link.voice: call diag: down_ms=23 ev_ms=5 up_ms=38 early_drop=13 mic_poll_gap_max=46 busy_skip=3
+16:17:31 192.168.60.113 I (308622) tom.voice: mic peak=7315 rms=265 mean=0 clip=0.00% n=16636 first=[-636 -567 -498 -389] floor=112 gate=1.00 avail=422 ovf=0
+16:17:31 192.168.60.113 I (308699) muse_call: call pump: append=14 append_fail=0 drained=0 paced=0 held=0 state=3 media=1 ptt=0 talk=0 speaking=0 awaiting=0 s_in=0 mic_pend=0 polls=4 send_ms=207 send_max_ms=69 trim=0 sends=4 batch_max=4
+16:17:32 192.168.60.113 I (309012) tom.spi: spk active: periodic SET_VOL 100
+16:17:32 192.168.60.113 I (309045) tom.voice: mic guard: zeroing (audible tail 123 ms left, guard_chunks=26)
+16:17:32 192.168.60.113 I (309100) tom.voice: mic diag: avail_entry=145 wait_ms=263 wait_max=23 deadline_hits=8 got_min=18 underrun_reads=13 guard_reads=23 trim_cnt=0
+16:17:32 192.168.60.113 I (309133) link.voice: call uplink: chunks=4 frames=1088 pcm_bytes=2176 peak=13920 ret_ok=4 ret_fail=0 withheld=48 live=1 drop_chunks=0 drop_bytes=0 backlog_max=1892 backlog=0 spk_drop=0 iters=52 mic_ms=871 work_ms=83 mic_pkts=36 mic_samp=16272 mic_miss=0
+16:17:32 192.168.60.113 I (309162) link.voice: call diag: down_ms=17 ev_ms=1 up_ms=56 early_drop=0 mic_poll_gap_max=52 busy_skip=14
+16:17:32 192.168.60.113 I (309170) tom.voice: spk pcm peak=13998 mean=1004 n=16320 first=[-10076 -9710 -8804 -8652] pushed=12160 sil_drop=4160
+16:17:33 192.168.60.113 I (309872) muse_call: call pump: append=2 append_fail=0 drained=0 paced=0 held=0 state=3 media=1 ptt=0 talk=0 speaking=0 awaiting=0 s_in=0 mic_pend=0 polls=5 send_ms=26 send_max_ms=26 trim=0 sends=1 batch_max=2
+16:17:33 192.168.60.113 I (310027) tom.spi: spk active: periodic SET_VOL 100
+16:17:33 192.168.60.113 I (310062) tom.voice: mic guard: zeroing (audible tail 157 ms left, guard_chunks=44)
+16:17:33 192.168.60.113 I (310114) tom.voice: mic diag: avail_entry=0 wait_ms=0 wait_max=0 deadline_hits=0 got_min=-1 underrun_reads=0 guard_reads=44 trim_cnt=0
+16:17:33 192.168.60.113 I (310147) link.voice: call uplink: chunks=0 frames=0 pcm_bytes=0 peak=0 ret_ok=0 ret_fail=0 withheld=44 live=1 drop_chunks=0 drop_bytes=0 backlog_max=0 backlog=0 spk_drop=0 iters=44 mic_ms=900 work_ms=71 mic_pkts=31 mic_samp=15872 mic_miss=0
+16:17:33 192.168.60.113 I (310176) link.voice: call diag: down_ms=28 ev_ms=0 up_ms=36 early_drop=0 mic_poll_gap_max=53 busy_skip=17
+16:17:33 192.168.60.113 I (310185) tom.voice: spk pcm peak=21686 mean=2712 n=16320 first=[-96 -148 -190 -204] pushed=16320 sil_drop=0
+16:17:33 192.168.60.113 I (310755) tom.spi: dbg spk_pkts=1384 spk_samples=674880 spk_fail=0 mic_pkts=14814 mic_samples=4839402 mic_miss=5 mic_ovf=0 timeouts=0 factory=0x0000 ext=1 sonix_active=1 sonix_used=739 dac_vol=100 init_rc=100 codec_start=0 underruns=0
+16:17:34 192.168.60.113 [tom.status] ext_ready=1 link_down=0 spk_queued=320 spk_busy=1 mic_avail=0 battery=10 charging=0 dropped=0 missed=0
+16:17:34 192.168.60.113 I (311046) tom.spi: spk active: periodic SET_VOL 100
+16:17:34 192.168.60.113 I (311058) muse_call: call pump: append=0 append_fail=0 drained=0 paced=0 held=0 state=3 media=1 ptt=0 talk=0 speaking=0 awaiting=0 s_in=0 mic_pend=0 polls=5 send_ms=0 send_max_ms=0 trim=0 sends=0 batch_max=0
+16:17:34 192.168.60.113 I (311064) tom.voice: mic guard: zeroing (audible tail 163 ms left, guard_chunks=42)
+16:17:34 192.168.60.113 I (311068) link.heartbeat: hb t=310s setup=done wifi=up ws=up raw=down ble=off int=56K/26K min=43K dma=29K/24K psram=740K tun rx+0/0B tx+0/0B drop+0
+16:17:34 192.168.60.113 I (311126) tom.voice: mic diag: avail_entry=0 wait_ms=0 wait_max=0 deadline_hits=0 got_min=-1 underrun_reads=0 guard_reads=42 trim_cnt=0
+16:17:34 192.168.60.113 I (311158) link.voice: call uplink: chunks=0 frames=0 pcm_bytes=0 peak=0 ret_ok=0 ret_fail=0 withheld=42 live=1 drop_chunks=0 drop_bytes=0 backlog_max=0 backlog=0 spk_drop=0 iters=42 mic_ms=886 work_ms=85 mic_pkts=31 mic_samp=16368 mic_miss=0
+16:17:34 192.168.60.113 I (311185) link.voice: call diag: down_ms=26 ev_ms=0 up_ms=45 early_drop=0 mic_poll_gap_max=52 busy_skip=15
+16:17:34 192.168.60.113 I (311204) tom.voice: spk pcm peak=19390 mean=2144 n=16320 first=[-2712 -3178 -3802 -4372] pushed=16320 sil_drop=0
+16:17:34 192.168.60.113 I (311547) tom.voice: mic peak=13920 rms=1885 mean=0 clip=0.00% n=7104 first=[-605 735 2199 -698] floor=110 gate=1.00 avail=146 ovf=0
+16:17:35 192.168.60.113 I (312075) tom.spi: spk active: periodic SET_VOL 100
+16:17:35 192.168.60.113 I (312083) tom.voice: mic guard: zeroing (audible tail 146 ms left, guard_chunks=32)
+16:17:35 192.168.60.113 I (312141) tom.voice: mic diag: avail_entry=200 wait_ms=156 wait_max=25 deadline_hits=6 got_min=0 underrun_reads=8 guard_reads=32 trim_cnt=0
+16:17:35 192.168.60.113 I (312169) link.voice: call uplink: chunks=0 frames=0 pcm_bytes=0 peak=0 ret_ok=0 ret_fail=0 withheld=51 live=1 drop_chunks=0 drop_bytes=0 backlog_max=0 backlog=0 spk_drop=0 iters=51 mic_ms=893 work_ms=70 mic_pkts=29 mic_samp=16304 mic_miss=0
+16:17:35 192.168.60.113 I (312190) link.voice: call diag: down_ms=26 ev_ms=0 up_ms=33 early_drop=0 mic_poll_gap_max=63 busy_skip=14
+16:17:35 192.168.60.113 I (312219) tom.voice: spk pcm peak=15532 mean=1697 n=16000 first=[2496 3312 3948 4416] pushed=14080 sil_drop=1920
+16:17:35 192.168.60.113 I (312248) muse_call: call pump: append=0 append_fail=0 drained=0 paced=0 held=0 state=3 media=1 ptt=0 talk=0 speaking=0 awaiting=0 s_in=0 mic_pend=0 polls=5 send_ms=0 send_max_ms=0 trim=0 sends=0 batch_max=0
+16:17:35 192.168.60.113 I (312552) muse_call: response done: completed
+16:17:36 192.168.60.113 I (313089) tom.spi: spk active: periodic SET_VOL 100
+16:17:36 192.168.60.113 I (313100) tom.voice: mic guard: zeroing (audible tail 145 ms left, guard_chunks=44)
+16:17:36 192.168.60.113 I (313150) tom.voice: mic diag: avail_entry=0 wait_ms=0 wait_max=0 deadline_hits=0 got_min=-1 underrun_reads=0 guard_reads=44 trim_cnt=0
+16:17:36 192.168.60.113 I (313177) link.voice: call uplink: chunks=0 frames=0 pcm_bytes=0 peak=0 ret_ok=0 ret_fail=0 withheld=44 live=1 drop_chunks=0 drop_bytes=0 backlog_max=0 backlog=0 spk_drop=0 iters=44 mic_ms=902 work_ms=63 mic_pkts=31 mic_samp=15778 mic_miss=0
+16:17:36 192.168.60.113 I (313202) link.voice: call diag: down_ms=15 ev_ms=0 up_ms=39 early_drop=0 mic_poll_gap_max=64 busy_skip=17
+16:17:36 192.168.60.113 I (313228) tom.voice: spk pcm peak=15400 mean=2300 n=16320 first=[-1748 -2252 -2640 -2860] pushed=16320 sil_drop=0
+16:17:36 192.168.60.113 I (313317) muse_call: call pump: append=0 append_fail=0 drained=0 paced=0 held=0 state=3 media=1 ptt=0 talk=0 speaking=0 awaiting=0 s_in=0 mic_pend=0 polls=43 send_ms=0 send_max_ms=0 trim=0 sends=0 batch_max=0
+16:17:36 192.168.60.113 I (313666) tom.voice: mic peak=16059 rms=3109 mean=0 clip=0.00% n=4516 first=[-1946 -293 -844 3062] floor=636 gate=1.00 avail=128 ovf=0
+16:17:37 192.168.60.113 I (314089) tom.spi: spk active: periodic SET_VOL 100
+16:17:37 192.168.60.113 I (314157) tom.voice: mic diag: avail_entry=92 wait_ms=336 wait_max=25 deadline_hits=10 got_min=0 underrun_reads=17 guard_reads=21 trim_cnt=0
+16:17:37 192.168.60.113 I (314191) link.voice: call uplink: chunks=32 frames=7856 pcm_bytes=15712 peak=18985 ret_ok=32 ret_fail=0 withheld=25 live=1 drop_chunks=0 drop_bytes=0 backlog_max=6816 backlog=2880 spk_drop=0 iters=57 mic_ms=904 work_ms=51 mic_pkts=36 mic_samp=16254 mic_
+16:17:37 192.168.60.113 I (314225) link.voice: call diag: down_ms=10 ev_ms=0 up_ms=32 early_drop=16 mic_poll_gap_max=53 busy_skip=11
+16:17:37 192.168.60.113 I (314245) tom.voice: spk pcm peak=10376 mean=561 n=16320 first=[2536 2552 2548 2702] pushed=8640 sil_drop=7680
+16:17:37 192.168.60.113 I (314543) muse_call: call pump: append=12 append_fail=0 drained=0 paced=0 held=0 state=3 media=1 ptt=0 talk=0 speaking=0 awaiting=0 s_in=11808 mic_pend=0 polls=48 send_ms=291 send_max_ms=107 trim=0 sends=4 batch_max=4
+16:17:37 192.168.60.113 I (314553) tom.eyes: animate(BLINK,1,0.0) -> queued
+16:17:37 192.168.60.113 I (314565) tom.eyes: SKIN:REAL_CAT_GREEN -> queued (after idle blink)
+16:17:37 192.168.60.113 I (314568) tom.spi: cmd reply len=128 [0E01....(BLINK,1,0.0)...........................]
+16:17:37 192.168.60.113 I (314596) tom.spi: cmd reply len=128 [0E000E00AL_CAT_GREEN............................]
+16:17:37 192.168.60.113 I (314675) tom.voice: mic peak=18985 rms=2015 mean=0 clip=0.00% n=15968 first=[2455 407 -5066 7809] floor=950 gate=1.00 avail=0 ovf=0
+16:17:38 192.168.60.113 I (315162) tom.voice: mic diag: avail_entry=165 wait_ms=623 wait_max=25 deadline_hits=21 got_min=0 underrun_reads=31 guard_reads=0 trim_cnt=0
+16:17:38 192.168.60.113 I (315203) link.voice: call uplink: chunks=71 frames=18210 pcm_bytes=36420 peak=3103 ret_ok=71 ret_fail=0 withheld=0 live=1 drop_chunks=0 drop_bytes=0 backlog_max=16760 backlog=6756 spk_drop=0 iters=71 mic_ms=879 work_ms=65 mic_pkts=40 mic_samp=16290 mic_
+16:17:38 192.168.60.113 I (315230) link.voice: call diag: down_ms=0 ev_ms=0 up_ms=44 early_drop=40 mic_poll_gap_max=72 busy_skip=0
+16:17:38 192.168.60.113 I (315630) muse_call: call pump: append=23 append_fail=0 drained=0 paced=0 held=0 state=3 media=1 ptt=0 talk=0 speaking=0 awaiting=0 s_in=10176 mic_pend=0 polls=3 send_ms=323 send_max_ms=87 trim=10404 sends=6 batch_max=4
+16:17:38 192.168.60.113 I (315684) tom.voice: mic peak=4678 rms=983 mean=0 clip=0.00% n=16368 first=[438 373 340 295] floor=950 gate=1.00 avail=0 ovf=0
+16:17:38 192.168.60.113 I (315755) tom.spi: dbg spk_pkts=1480 spk_samples=721920 spk_fail=0 mic_pkts=14992 mic_samples=4919388 mic_miss=5 mic_ovf=0 timeouts=0 factory=0x0000 ext=1 sonix_active=0 sonix_used=0 dac_vol=100 init_rc=100 codec_start=0 underruns=0
+16:17:39 192.168.60.113 I (316179) tom.voice: mic diag: avail_entry=65 wait_ms=660 wait_max=20 deadline_hits=18 got_min=18 underrun_reads=39 guard_reads=0 trim_cnt=0
+16:17:39 192.168.60.113 I (316209) link.voice: call uplink: chunks=72 frames=16160 pcm_bytes=32320 peak=4678 ret_ok=72 ret_fail=0 withheld=0 live=1 drop_chunks=0 drop_bytes=0 backlog_max=11208 backlog=8356 spk_drop=0 iters=72 mic_ms=868 work_ms=63 mic_pkts=53 mic_samp=16304 mic_
+16:17:39 192.168.60.113 I (316235) link.voice: call diag: down_ms=0 ev_ms=0 up_ms=55 early_drop=46 mic_poll_gap_max=39 busy_skip=0
+16:17:39 192.168.60.113 I (316683) muse_call: call pump: append=24 append_fail=0 drained=0 paced=0 held=0 state=3 media=1 ptt=0 talk=0 speaking=0 awaiting=0 s_in=12836 mic_pend=0 polls=3 send_ms=309 send_max_ms=61 trim=0 sends=6 batch_max=4
+16:17:39 192.168.60.113 I (316686) tom.voice: mic peak=4493 rms=867 mean=0 clip=0.00% n=16018 first=[-182 77 44 143] floor=852 gate=1.00 avail=144 ovf=0
+16:17:39 192.168.60.113 I (316694) link.heartbeat: hb t=316s setup=done wifi=up ws=up raw=down ble=off int=56K/26K min=43K dma=29K/24K psram=740K tun rx+0/0B tx+0/0B drop+0
+16:17:40 192.168.60.113 I (317205) tom.voice: mic diag: avail_entry=73 wait_ms=598 wait_max=25 deadline_hits=15 got_min=18 underrun_reads=36 guard_reads=0 trim_cnt=0
+16:17:40 192.168.60.113 I (317232) link.voice: call uplink: chunks=68 frames=15950 pcm_bytes=31900 peak=3874 ret_ok=68 ret_fail=0 withheld=0 live=1 drop_chunks=0 drop_bytes=0 backlog_max=14336 backlog=9536 spk_drop=0 iters=68 mic_ms=895 work_ms=63 mic_pkts=54 mic_samp=16320 mic_
+16:17:40 192.168.60.113 I (317264) link.voice: call diag: down_ms=1 ev_ms=2 up_ms=45 early_drop=42 mic_poll_gap_max=30 busy_skip=0
+16:17:40 192.168.60.113 I (317699) muse_call: call pump: append=22 append_fail=0 drained=0 paced=0 held=0 state=3 media=1 ptt=0 talk=0 speaking=0 awaiting=0 s_in=8572 mic_pend=0 polls=3 send_ms=287 send_max_ms=64 trim=9856 sends=6 batch_max=4
+16:17:40 192.168.60.113 I (317707) tom.voice: mic peak=2055 rms=393 mean=0 clip=0.00% n=16430 first=[-359 -419 -585 -189] floor=373 gate=0.19 avail=34 ovf=0
+16:17:41 192.168.60.113 I (318216) tom.voice: mic diag: avail_entry=106 wait_ms=618 wait_max=26 deadline_hits=16 got_min=0 underrun_reads=36 guard_reads=0 trim_cnt=0
+16:17:41 192.168.60.113 I (318248) link.voice: call uplink: chunks=73 frames=16994 pcm_bytes=33988 peak=2076 ret_ok=73 ret_fail=0 withheld=0 live=1 drop_chunks=0 drop_bytes=0 backlog_max=15616 backlog=5760 spk_drop=0 iters=73 mic_ms=885 work_ms=60 mic_pkts=51 mic_samp=16320 mic_
+16:17:41 192.168.60.113 I (318276) link.voice: call diag: down_ms=5 ev_ms=0 up_ms=46 early_drop=50 mic_poll_gap_max=53 busy_skip=0
+16:17:41 192.168.60.113 I (318600) tom.eyes: animate(BLINK,1,0.0) -> queued
+16:17:41 192.168.60.113 I (318601) tom.eyes: SKIN:REAL_CAT_GREEN -> queued (after idle blink)
+16:17:41 192.168.60.113 I (318633) tom.spi: cmd reply len=128 [0E01....(BLINK,1,0.0)...........................]
+16:17:41 192.168.60.113 I (318671) tom.spi: cmd reply len=128 [0E000E00AL_CAT_GREEN............................]
+16:17:41 192.168.60.113 I (318749) muse_call: call pump: append=24 append_fail=0 drained=0 paced=0 held=0 state=3 media=1 ptt=0 talk=0 speaking=0 awaiting=0 s_in=11292 mic_pend=0 polls=3 send_ms=269 send_max_ms=56 trim=0 sends=6 batch_max=4
+16:17:41 192.168.60.113 I (318758) tom.voice: mic peak=8893 rms=1665 mean=0 clip=0.00% n=15440 first=[18 14 9 12] floor=534 gate=1.00 avail=472 ovf=0
+16:17:42 192.168.60.113 I (319242) tom.voice: mic diag: avail_entry=119 wait_ms=718 wait_max=29 deadline_hits=20 got_min=0 underrun_reads=35 guard_reads=0 trim_cnt=0
+16:17:42 192.168.60.113 I (319250) link.voice: call uplink: chunks=68 frames=17566 pcm_bytes=35132 peak=8893 ret_ok=68 ret_fail=0 withheld=0 live=1 drop_chunks=0 drop_bytes=0 backlog_max=13404 backlog=10172 spk_drop=0 iters=68 mic_ms=885 work_ms=50 mic_pkts=39 mic_samp=15006 mic
+16:17:42 192.168.60.113 I (319281) link.voice: call diag: down_ms=2 ev_ms=1 up_ms=37 early_drop=46 mic_poll_gap_max=100 busy_skip=0
+16:17:42 192.168.60.113 I (319766) tom.voice: mic peak=6730 rms=1230 mean=0 clip=0.00% n=16400 first=[-2035 -2355 -2727 -1821] floor=770 gate=0.82 avail=0 ovf=0
+16:17:43 192.168.60.113 I (320081) muse_call: call pump: append=32 append_fail=0 drained=0 paced=0 held=0 state=3 media=1 ptt=0 talk=0 speaking=0 awaiting=0 s_in=16572 mic_pend=0 polls=4 send_ms=351 send_max_ms=56 trim=0 sends=8 batch_max=4
+16:17:43 192.168.60.113 I (320244) tom.voice: mic diag: avail_entry=79 wait_ms=643 wait_max=19 deadline_hits=20 got_min=18 underrun_reads=38 guard_reads=0 trim_cnt=0
+16:17:43 192.168.60.113 I (320251) link.voice: call uplink: chunks=72 frames=16000 pcm_bytes=32000 peak=3303 ret_ok=72 ret_fail=0 withheld=0 live=1 drop_chunks=0 drop_bytes=0 backlog_max=16572 backlog=1920 spk_drop=0 iters=72 mic_ms=873 work_ms=59 mic_pkts=50 mic_samp=15840 mic_
+16:17:43 192.168.60.113 I (320272) link.voice: call diag: down_ms=1 ev_ms=0 up_ms=48 early_drop=48 mic_poll_gap_max=39 busy_skip=0
+16:17:43 192.168.60.113 I (320765) tom.spi: dbg spk_pkts=1480 spk_samples=721920 spk_fail=0 mic_pkts=15235 mic_samples=4998588 mic_miss=5 mic_ovf=0 timeouts=0 factory=0x0000 ext=1 sonix_active=0 sonix_used=0 dac_vol=100 init_rc=100 codec_start=0 underruns=0
+16:17:44 192.168.60.113 [tom.status] ext_ready=1 link_down=0 spk_queued=0 spk_busy=0 mic_avail=11520 battery=10 charging=0 dropped=0 missed=0
+16:17:44 192.168.60.113 W (321056) tom.voice: mic backlog 12354 (>750ms): trimmed 9154, kept newest 200ms
+16:17:44 192.168.60.113 I (321065) tom.voice: mic peak=1180 rms=99 mean=0 clip=0.00% n=8000 first=[-135 -226 -292 -331] floor=216 gate=1.00 avail=2880 ovf=0
+16:17:44 192.168.60.113 I (321092) tom.voice: spk pcm peak=0 mean=0 n=12160 first=[0 0 0 0] pushed=0 sil_drop=12160
+16:17:44 192.168.60.113 I (321246) tom.voice: mic diag: avail_entry=1762 wait_ms=52 wait_max=21 deadline_hits=0 got_min=160 underrun_reads=3 guard_reads=0 trim_cnt=1
+16:17:44 192.168.60.113 I (321247) muse_call: call pump: append=9 append_fail=0 drained=0 paced=0 held=0 state=3 media=1 ptt=0 talk=0 speaking=1 awaiting=0 s_in=13372 mic_pend=0 polls=5 send_ms=115 send_max_ms=55 trim=10240 sends=3 batch_max=4
+16:17:44 192.168.60.113 I (321264) link.voice: call uplink: chunks=23 frames=7006 pcm_bytes=14012 peak=5573 ret_ok=23 ret_fail=0 withheld=0 live=1 drop_chunks=0 drop_bytes=0 backlog_max=13372 backlog=14012 spk_drop=0 iters=23 mic_ms=161 work_ms=831 mic_pkts=47 mic_samp=16194 mic
+16:17:44 192.168.60.113 I (321303) link.voice: call diag: down_ms=797 ev_ms=0 up_ms=30 early_drop=8 mic_poll_gap_max=78 busy_skip=0
+16:17:45 192.168.60.113 I (322090) tom.voice: mic peak=5573 rms=694 mean=0 clip=0.00% n=20126 first=[-171 -150 -325 -188] floor=312 gate=1.00 avail=34 ovf=0
+16:17:45 192.168.60.113 I (322250) tom.voice: mic diag: avail_entry=90 wait_ms=587 wait_max=21 deadline_hits=12 got_min=18 underrun_reads=33 guard_reads=0 trim_cnt=0
+16:17:45 192.168.60.113 I (322267) link.voice: call uplink: chunks=68 frames=16320 pcm_bytes=32640 peak=1587 ret_ok=68 ret_fail=0 withheld=0 live=1 drop_chunks=0 drop_bytes=0 backlog_max=16252 backlog=7360 spk_drop=0 iters=68 mic_ms=873 work_ms=67 mic_pkts=54 mic_samp=16320 mic_
+16:17:45 192.168.60.113 I (322295) link.voice: call diag: down_ms=1 ev_ms=1 up_ms=48 early_drop=42 mic_poll_gap_max=42 busy_skip=0
+16:17:45 192.168.60.113 I (322394) muse_call: call pump: append=23 append_fail=0 drained=0 paced=0 held=0 state=3 media=1 ptt=0 talk=0 speaking=1 awaiting=0 s_in=11268 mic_pend=0 polls=3 send_ms=310 send_max_ms=75 trim=9920 sends=6 batch_max=4
+16:17:45 192.168.60.113 I (322405) link.heartbeat: hb t=322s setup=done wifi=up ws=up raw=down ble=off int=56K/26K min=43K dma=29K/24K psram=740K tun rx+0/0B tx+0/0B drop+0
+16:17:45 192.168.60.113 I (322622) tom.eyes: animate(BLINK,1,0.0) -> queued
+16:17:45 192.168.60.113 I (322631) tom.eyes: SKIN:REAL_CAT_GREEN -> queued (after idle blink)
+16:17:45 192.168.60.113 I (322636) tom.spi: cmd reply len=128 [0E01....(BLINK,1,0.0)...........................]
+16:17:45 192.168.60.113 I (322749) tom.spi: cmd reply len=128 [0E000E00AL_CAT_GREEN............................]
+16:17:46 192.168.60.113 I (322946) link.voice: call heard: 读一下日至吧.
+16:17:46 192.168.60.113 I (323111) tom.voice: mic peak=3085 rms=534 mean=0 clip=0.00% n=15296 first=[-79 -195 -278 -291] floor=406 gate=0.42 avail=98 ovf=0
+16:17:46 192.168.60.113 I (323263) tom.voice: mic diag: avail_entry=100 wait_ms=706 wait_max=25 deadline_hits=20 got_min=0 underrun_reads=35 guard_reads=0 trim_cnt=0
+16:17:46 192.168.60.113 I (323274) link.voice: call uplink: chunks=67 frames=17472 pcm_bytes=34944 peak=3085 ret_ok=67 ret_fail=0 withheld=0 live=1 drop_chunks=0 drop_bytes=0 backlog_max=13600 backlog=11584 spk_drop=0 iters=67 mic_ms=890 work_ms=53 mic_pkts=38 mic_samp=14896 mic
+16:17:46 192.168.60.113 I (323299) link.voice: call diag: down_ms=1 ev_ms=7 up_ms=37 early_drop=32 mic_poll_gap_max=104 busy_skip=0
+16:17:46 192.168.60.113 I (323322) tom.voice: spk pcm peak=1058 mean=4 n=17920 first=[0 0 0 0] pushed=320 sil_drop=17600
+16:17:46 192.168.60.113 I (323333) tom.voice: mic guard: zeroing (audible tail 127 ms left, guard_chunks=24)
+16:17:46 192.168.60.113 I (323378) tom.spi: spk active: re-applied DAC volume 100
+16:17:46 192.168.60.113 I (323402) tom.spi: spk active: periodic SET_VOL 100
+16:17:46 192.168.60.113 I (323646) muse_call: call pump: append=32 append_fail=0 drained=0 paced=0 held=0 state=3 media=1 ptt=0 talk=0 speaking=0 awaiting=0 s_in=1344 mic_pend=0 polls=4 send_ms=458 send_max_ms=130 trim=0 sends=8 batch_max=4
+16:17:47 192.168.60.113 I (324276) link.voice: call uplink: chunks=0 frames=0 pcm_bytes=0 peak=0 ret_ok=0 ret_fail=0 withheld=50 live=1 drop_chunks=0 drop_bytes=0 backlog_max=0 backlog=0 spk_drop=0 iters=50 mic_ms=893 work_ms=66 mic_pkts=33 mic_samp=15982 mic_miss=0
+16:17:47 192.168.60.113 I (324302) link.voice: call diag: down_ms=20 ev_ms=0 up_ms=36 early_drop=1 mic_poll_gap_max=57 busy_skip=14
+16:17:47 192.168.60.113 I (324313) tom.voice: mic diag: avail_entry=458 wait_ms=12 wait_max=12 deadline_hits=1 got_min=36 underrun_reads=2 guard_reads=44 trim_cnt=0
+16:17:47 192.168.60.113 I (324323) tom.voice: spk pcm peak=19858 mean=1601 n=17280 first=[-322 -216 868 1198] pushed=17280 sil_drop=0
+16:17:47 192.168.60.113 I (324347) tom.voice: mic guard: zeroing (audible tail 348 ms left, guard_chunks=44)
+16:17:47 192.168.60.113 I (324396) tom.spi: spk active: periodic SET_VOL 100
+16:17:47 192.168.60.113 I (324810) muse_call: call pump: append=1 append_fail=0 drained=0 paced=0 held=0 state=3 media=1 ptt=0 talk=0 speaking=0 awaiting=0 s_in=0 mic_pend=0 polls=5 send_ms=15 send_max_ms=15 trim=0 sends=1 batch_max=1
+16:17:48 192.168.60.113 I (325288) link.voice: call uplink: chunks=0 frames=0 pcm_bytes=0 peak=0 ret_ok=0 ret_fail=0 withheld=44 live=1 drop_chunks=0 drop_bytes=0 backlog_max=0 backlog=0 spk_drop=0 iters=44 mic_ms=896 work_ms=67 mic_pkts=29 mic_samp=15728 mic_miss=0
+16:17:48 192.168.60.113 I (325304) link.voice: call diag: down_ms=22 ev_ms=0 up_ms=35 early_drop=0 mic_poll_gap_max=54 busy_skip=16
+16:17:48 192.168.60.113 I (325327) tom.voice: mic diag: avail_entry=0 wait_ms=0 wait_max=0 deadline_hits=0 got_min=-1 underrun_reads=0 guard_reads=44 trim_cnt=0
+16:17:48 192.168.60.113 I (325340) tom.voice: spk pcm peak=12780 mean=1378 n=16320 first=[-4604 -4236 -3720 -3174] pushed=16320 sil_drop=0
+16:17:48 192.168.60.113 I (325361) tom.voice: mic guard: zeroing (audible tail 93 ms left, guard_chunks=44)
+16:17:48 192.168.60.113 I (325425) tom.spi: spk active: periodic SET_VOL 100
+16:17:48 192.168.60.113 I (325470) tom.voice: mic peak=2807 rms=295 mean=0 clip=0.00% n=4740 first=[-24 -6 2 6] floor=272 gate=1.00 avail=160 ovf=0
+16:17:48 192.168.60.113 I (325815) tom.spi: dbg spk_pkts=1556 spk_samples=761280 spk_fail=0 mic_pkts=15429 mic_samples=5078442 mic_miss=5 mic_ovf=0 timeouts=0 factory=0x0000 ext=1 sonix_active=1 sonix_used=2400 dac_vol=100 init_rc=100 codec_start=0 underruns=0
+16:17:49 192.168.60.113 I (325930) muse_call: call pump: append=0 append_fail=0 drained=0 paced=0 held=0 state=3 media=1 ptt=0 talk=0 speaking=0 awaiting=0 s_in=0 mic_pend=0 polls=5 send_ms=0 send_max_ms=0 trim=0 sends=0 batch_max=0
+16:17:49 192.168.60.113 I (326290) link.voice: call uplink: chunks=1 frames=320 pcm_bytes=640 peak=0 ret_ok=1 ret_fail=0 withheld=48 live=1 drop_chunks=0 drop_bytes=0 backlog_max=0 backlog=0 spk_drop=0 iters=49 mic_ms=884 work_ms=72 mic_pkts=31 mic_samp=16758 mic_miss=0
+16:17:49 192.168.60.113 I (326317) link.voice: call diag: down_ms=21 ev_ms=0 up_ms=37 early_drop=0 mic_poll_gap_max=59 busy_skip=15
+16:17:49 192.168.60.113 I (326331) tom.voice: mic diag: avail_entry=191 wait_ms=121 wait_max=25 deadline_hits=5 got_min=80 underrun_reads=7 guard_reads=33 trim_cnt=0
+16:17:49 192.168.60.113 I (326351) tom.voice: spk pcm peak=16648 mean=1796 n=16000 first=[-43 -28 4 25] pushed=14720 sil_drop=1280
+16:17:49 192.168.60.113 I (326370) tom.voice: mic guard: zeroing (audible tail 225 ms left, guard_chunks=33)
+16:17:49 192.168.60.113 I (326434) tom.spi: spk active: periodic SET_VOL 100
+16:17:50 192.168.60.113 I (327105) muse_call: call pump: append=0 append_fail=0 drained=0 paced=0 held=0 state=3 media=1 ptt=0 talk=0 speaking=0 awaiting=0 s_in=0 mic_pend=0 polls=5 send_ms=0 send_max_ms=0 trim=0 sends=0 batch_max=0
+16:17:50 192.168.60.113 I (327304) link.voice: call uplink: chunks=0 frames=0 pcm_bytes=0 peak=0 ret_ok=0 ret_fail=0 withheld=44 live=1 drop_chunks=0 drop_bytes=0 backlog_max=0 backlog=0 spk_drop=0 iters=44 mic_ms=903 work_ms=64 mic_pkts=30 mic_samp=15930 mic_miss=0
+16:17:50 192.168.60.113 I (327333) link.voice: call diag: down_ms=20 ev_ms=0 up_ms=38 early_drop=0 mic_poll_gap_max=60 busy_skip=17
+16:17:50 192.168.60.113 I (327345) tom.voice: mic diag: avail_entry=0 wait_ms=0 wait_max=0 deadline_hits=0 got_min=-1 underrun_reads=0 guard_reads=44 trim_cnt=0
+16:17:50 192.168.60.113 I (327367) tom.voice: spk pcm peak=17108 mean=2269 n=16320 first=[43 45 50 48] pushed=16320 sil_drop=0
+16:17:50 192.168.60.113 I (327376) tom.voice: mic guard: zeroing (audible tail 279 ms left, guard_chunks=44)
+16:17:50 192.168.60.113 I (327458) tom.spi: spk active: periodic SET_VOL 100
+16:17:50 192.168.60.113 I (327565) link.heartbeat: hb t=327s setup=done wifi=up ws=up raw=down ble=off int=56K/26K min=43K dma=29K/24K psram=761K tun rx+0/0B tx+0/0B drop+0
+16:17:51 192.168.60.113 I (327913) tom.voice: mic peak=5277 rms=908 mean=0 clip=0.00% n=3996 first=[1074 32 317 137] floor=272 gate=1.00 avail=222 ovf=0
+16:17:51 192.168.60.113 I (328200) muse_call: call pump: append=0 append_fail=0 drained=0 paced=0 held=0 state=3 media=1 ptt=0 talk=0 speaking=0 awaiting=0 s_in=0 mic_pend=0 polls=61 send_ms=0 send_max_ms=0 trim=0 sends=0 batch_max=0
+16:17:51 192.168.60.113 I (328321) link.voice: call uplink: chunks=0 frames=0 pcm_bytes=0 peak=0 ret_ok=0 ret_fail=0 withheld=46 live=1 drop_chunks=0 drop_bytes=0 backlog_max=0 backlog=0 spk_drop=0 iters=46 mic_ms=899 work_ms=74 mic_pkts=32 mic_samp=15856 mic_miss=0
+16:17:51 192.168.60.113 I (328347) link.voice: call diag: down_ms=27 ev_ms=0 up_ms=40 early_drop=0 mic_poll_gap_max=47 busy_skip=17
+16:17:51 192.168.60.113 I (328356) tom.voice: mic diag: avail_entry=70 wait_ms=59 wait_max=14 deadline_hits=2 got_min=128 underrun_reads=3 guard_reads=39 trim_cnt=0
+16:17:51 192.168.60.113 I (328386) tom.voice: mic guard: zeroing (audible tail 249 ms left, guard_chunks=39)
+16:17:51 192.168.60.113 I (328387) tom.voice: spk pcm peak=12182 mean=1274 n=16320 first=[-1600 -1612 932 1128] pushed=16320 sil_drop=0
+16:17:51 192.168.60.113 I (328481) tom.spi: spk active: periodic SET_VOL 100
+16:17:52 192.168.60.113 I (329202) muse_call: call pump: append=0 append_fail=0 drained=0 paced=0 held=0 state=3 media=1 ptt=0 talk=0 speaking=0 awaiting=0 s_in=0 mic_pend=0 polls=91 send_ms=0 send_max_ms=0 trim=0 sends=0 batch_max=0
+16:17:52 192.168.60.113 I (329326) link.voice: call uplink: chunks=0 frames=0 pcm_bytes=0 peak=0 ret_ok=0 ret_fail=0 withheld=44 live=1 drop_chunks=0 drop_bytes=0 backlog_max=0 backlog=0 spk_drop=0 iters=44 mic_ms=901 work_ms=59 mic_pkts=34 mic_samp=16802 mic_miss=0
+16:17:52 192.168.60.113 I (329350) link.voice: call diag: down_ms=17 ev_ms=0 up_ms=34 early_drop=0 mic_poll_gap_max=52 busy_skip=18
+16:17:52 192.168.60.113 I (329367) tom.voice: mic diag: avail_entry=0 wait_ms=0 wait_max=0 deadline_hits=0 got_min=-1 underrun_reads=0 guard_reads=44 trim_cnt=0
+16:17:52 192.168.60.113 I (329396) tom.voice: spk pcm peak=21068 mean=2350 n=16320 first=[28 39 49 57] pushed=16320 sil_drop=0
+16:17:52 192.168.60.113 I (329410) tom.voice: mic guard: zeroing (audible tail 284 ms left, guard_chunks=44)
+16:17:52 192.168.60.113 I (329502) tom.spi: spk active: periodic SET_VOL 100
+16:17:52 192.168.60.113 I (329783) tom.voice: mic peak=9092 rms=1982 mean=0 clip=0.00% n=1774 first=[-392 2236 -379 -1720] floor=272 gate=1.00 avail=128 ovf=0
+16:17:53 192.168.60.113 I (330205) muse_call: call pump: append=0 append_fail=0 drained=0 paced=0 held=0 state=3 media=1 ptt=0 talk=0 speaking=0 awaiting=0 s_in=0 mic_pend=0 polls=45 send_ms=0 send_max_ms=0 trim=0 sends=0 batch_max=0
+16:17:53 192.168.60.113 I (330342) link.voice: call uplink: chunks=0 frames=0 pcm_bytes=0 peak=0 ret_ok=0 ret_fail=0 withheld=47 live=1 drop_chunks=0 drop_bytes=0 backlog_max=0 backlog=0 spk_drop=0 iters=47 mic_ms=905 work_ms=64 mic_pkts=32 mic_samp=16318 mic_miss=0
+16:17:53 192.168.60.113 I (330368) link.voice: call diag: down_ms=18 ev_ms=0 up_ms=39 early_drop=0 mic_poll_gap_max=48 busy_skip=16
+16:17:53 192.168.60.113 I (330375) tom.voice: mic diag: avail_entry=158 wait_ms=102 wait_max=25 deadline_hits=2 got_min=0 underrun_reads=5 guard_reads=35 trim_cnt=0
+16:17:53 192.168.60.113 I (330412) tom.voice: spk pcm peak=16044 mean=1367 n=16000 first=[34 166 206 278] pushed=15680 sil_drop=320
+16:17:53 192.168.60.113 I (330417) tom.voice: mic guard: zeroing (audible tail 258 ms left, guard_chunks=35)
+16:17:53 192.168.60.113 I (330547) tom.spi: spk active: periodic SET_VOL 100
+16:17:53 192.168.60.113 I (330784) tom.voice: mic peak=16516 rms=4010 mean=0 clip=0.00% n=4218 first=[2041 -750 -761 676] floor=475 gate=1.00 avail=0 ovf=0
+16:17:54 192.168.60.113 I (330881) tom.spi: dbg spk_pkts=1724 spk_samples=841920 spk_fail=0 mic_pkts=15585 mic_samples=5159482 mic_miss=5 mic_ovf=0 timeouts=0 factory=0x0000 ext=1 sonix_active=1 sonix_used=1950 dac_vol=100 init_rc=100 codec_start=0 underruns=0
+16:17:54 192.168.60.113 [tom.status] ext_ready=1 link_down=0 spk_queued=1 spk_busy=1 mic_avail=0 battery=10 charging=0 dropped=0 missed=0
+16:17:54 192.168.60.113 I (331218) muse_call: call pump: append=0 append_fail=0 drained=0 paced=0 held=0 state=3 media=1 ptt=0 talk=0 speaking=0 awaiting=0 s_in=0 mic_pend=0 polls=78 send_ms=0 send_max_ms=0 trim=0 sends=0 batch_max=0
+16:17:54 192.168.60.113 I (331348) link.voice: call uplink: chunks=0 frames=0 pcm_bytes=0 peak=0 ret_ok=0 ret_fail=0 withheld=46 live=1 drop_chunks=0 drop_bytes=0 backlog_max=0 backlog=0 spk_drop=0 iters=46 mic_ms=906 work_ms=53 mic_pkts=29 mic_samp=15920 mic_miss=0
+16:17:54 192.168.60.113 I (331380) link.voice: call diag: down_ms=14 ev_ms=0 up_ms=31 early_drop=0 mic_poll_gap_max=56 busy_skip=17
+16:17:54 192.168.60.113 I (331388) tom.voice: mic diag: avail_entry=80 wait_ms=109 wait_max=25 deadline_hits=4 got_min=0 underrun_reads=6 guard_reads=35 trim_cnt=0
+16:17:54 192.168.60.113 I (331416) tom.voice: spk pcm peak=24133 mean=2232 n=16320 first=[-148 -182 -224 -214] pushed=16000 sil_drop=320
+16:17:54 192.168.60.113 I (331429) tom.voice: mic guard: zeroing (audible tail 246 ms left, guard_chunks=35)
+16:17:54 192.168.60.113 I (331565) tom.spi: spk active: periodic SET_VOL 100
+16:17:55 192.168.60.113 I (332230) muse_call: call pump: append=0 append_fail=0 drained=0 paced=0 held=0 state=3 media=1 ptt=0 talk=0 speaking=0 awaiting=0 s_in=0 mic_pend=0 polls=68 send_ms=0 send_max_ms=0 trim=0 sends=0 batch_max=0
+16:17:55 192.168.60.113 I (332274) tom.voice: mic peak=14610 rms=3228 mean=0 clip=0.00% n=1324 first=[4106 -2984 -5338 7320] floor=475 gate=1.00 avail=148 ovf=0
+16:17:55 192.168.60.113 I (332351) link.voice: call uplink: chunks=0 frames=0 pcm_bytes=0 peak=0 ret_ok=0 ret_fail=0 withheld=46 live=1 drop_chunks=0 drop_bytes=0 backlog_max=0 backlog=0 spk_drop=0 iters=46 mic_ms=897 work_ms=60 mic_pkts=30 mic_samp=16134 mic_miss=0
+16:17:55 192.168.60.113 I (332370) link.voice: call diag: down_ms=16 ev_ms=1 up_ms=36 early_drop=0 mic_poll_gap_max=64 busy_skip=15
+16:17:55 192.168.60.113 I (332401) tom.voice: mic diag: avail_entry=216 wait_ms=57 wait_max=25 deadline_hits=3 got_min=0 underrun_reads=3 guard_reads=38 trim_cnt=0
+16:17:55 192.168.60.113 I (332416) tom.voice: spk pcm peak=20968 mean=1446 n=16000 first=[-2880 -2486 -2072 -1718] pushed=15360 sil_drop=640
+16:17:55 192.168.60.113 I (332452) tom.voice: mic guard: zeroing (audible tail 203 ms left, guard_chunks=38)
+16:17:55 192.168.60.113 I (332582) tom.spi: spk active: periodic SET_VOL 100
+16:17:55 192.168.60.113 I (332674) link.heartbeat: hb t=332s setup=done wifi=up ws=up raw=down ble=off int=56K/26K min=43K dma=29K/24K psram=761K tun rx+0/0B tx+0/0B drop+0
+16:17:56 192.168.60.113 I (333309) muse_call: call pump: append=0 append_fail=0 drained=0 paced=0 held=0 state=3 media=1 ptt=0 talk=0 speaking=0 awaiting=0 s_in=0 mic_pend=0 polls=85 send_ms=0 send_max_ms=0 trim=0 sends=0 batch_max=0
+16:17:56 192.168.60.113 I (333358) link.voice: call uplink: chunks=0 frames=0 pcm_bytes=0 peak=0 ret_ok=0 ret_fail=0 withheld=47 live=1 drop_chunks=0 drop_bytes=0 backlog_max=0 backlog=0 spk_drop=0 iters=47 mic_ms=912 work_ms=49 mic_pkts=31 mic_samp=15978 mic_miss=0
+16:17:56 192.168.60.113 I (333384) link.voice: call diag: down_ms=16 ev_ms=0 up_ms=26 early_drop=0 mic_poll_gap_max=60 busy_skip=18
+16:17:56 192.168.60.113 I (333412) tom.voice: mic diag: avail_entry=296 wait_ms=21 wait_max=21 deadline_hits=0 got_min=320 underrun_reads=0 guard_reads=44 trim_cnt=0
+16:17:56 192.168.60.113 I (333420) tom.voice: spk pcm peak=22088 mean=2127 n=16000 first=[-30 -146 -192 -132] pushed=16000 sil_drop=0
+16:17:56 192.168.60.113 I (333469) tom.voice: mic guard: zeroing (audible tail 206 ms left, guard_chunks=45)
+16:17:56 192.168.60.113 I (333611) tom.spi: spk active: periodic SET_VOL 100
+16:17:57 192.168.60.113 I (333978) tom.voice: mic peak=12136 rms=2678 mean=0 clip=0.00% n=3024 first=[-390 -195 -868 -135] floor=475 gate=1.00 avail=144 ovf=0
+16:17:57 192.168.60.113 I (334328) muse_call: call pump: append=0 append_fail=0 drained=0 paced=0 held=0 state=3 media=1 ptt=0 talk=0 speaking=0 awaiting=0 s_in=0 mic_pend=0 polls=84 send_ms=0 send_max_ms=0 trim=0 sends=0 batch_max=0
+16:17:57 192.168.60.113 I (334376) link.voice: call uplink: chunks=0 frames=0 pcm_bytes=0 peak=0 ret_ok=0 ret_fail=0 withheld=49 live=1 drop_chunks=0 drop_bytes=0 backlog_max=0 backlog=0 spk_drop=0 iters=49 mic_ms=912 work_ms=60 mic_pkts=32 mic_samp=16288 mic_miss=0
+16:17:57 192.168.60.113 I (334404) link.voice: call diag: down_ms=20 ev_ms=0 up_ms=31 early_drop=0 mic_poll_gap_max=52 busy_skip=16
+16:17:57 192.168.60.113 I (334415) tom.voice: mic diag: avail_entry=150 wait_ms=140 wait_max=26 deadline_hits=4 got_min=128 underrun_reads=6 guard_reads=34 trim_cnt=0
+16:17:57 192.168.60.113 I (334438) tom.voice: spk pcm peak=17870 mean=1416 n=16320 first=[-188 -458 46 -122] pushed=15040 sil_drop=1280
+16:17:57 192.168.60.113 I (334472) tom.voice: mic guard: zeroing (audible tail 140 ms left, guard_chunks=34)
+16:17:57 192.168.60.113 I (334584) muse_call: response done: completed
+16:17:57 192.168.60.113 I (334630) tom.spi: spk active: periodic SET_VOL 100
+16:17:58 192.168.60.113 I (335182) tom.voice: mic peak=10592 rms=1532 mean=0 clip=0.00% n=3724 first=[-164 -660 1422 639] floor=950 gate=1.00 avail=272 ovf=0
+16:17:58 192.168.60.113 I (335348) muse_call: call pump: append=1 append_fail=0 drained=0 paced=0 held=0 state=3 media=1 ptt=0 talk=0 speaking=0 awaiting=0 s_in=1824 mic_pend=0 polls=60 send_ms=24 send_max_ms=24 trim=0 sends=1 batch_max=1
+16:17:58 192.168.60.113 I (335383) link.voice: call uplink: chunks=10 frames=2416 pcm_bytes=4832 peak=17216 ret_ok=10 ret_fail=0 withheld=39 live=1 drop_chunks=0 drop_bytes=0 backlog_max=1824 backlog=640 spk_drop=0 iters=49 mic_ms=888 work_ms=70 mic_pkts=33 mic_samp=16306 mic_mi
+16:17:58 192.168.60.113 I (335419) link.voice: call diag: down_ms=23 ev_ms=0 up_ms=37 early_drop=4 mic_poll_gap_max=47 busy_skip=16
+16:17:58 192.168.60.113 I (335428) tom.voice: mic diag: avail_entry=108 wait_ms=137 wait_max=21 deadline_hits=4 got_min=112 underrun_reads=7 guard_reads=33 trim_cnt=0
+16:17:58 192.168.60.113 I (335465) tom.voice: spk pcm peak=12928 mean=928 n=16320 first=[2578 2626 2620 2594] pushed=13440 sil_drop=2880
+16:17:58 192.168.60.113 I (335630) tom.spi: spk active: periodic SET_VOL 100
+16:17:59 192.168.60.113 I (335886) tom.spi: dbg spk_pkts=1870 spk_samples=911040 spk_fail=0 mic_pkts=15747 mic_samples=5239564 mic_miss=5 mic_ovf=0 timeouts=0 factory=0x0000 ext=1 sonix_active=1 sonix_used=0 dac_vol=100 init_rc=100 codec_start=0 underruns=0
+16:17:59 192.168.60.113 I (336079) tom.eyes: animate(BLINK,1,0.0) -> queued
+16:17:59 192.168.60.113 I (336089) tom.eyes: SKIN:REAL_CAT_GREEN -> queued (after idle blink)
+16:17:59 192.168.60.113 I (336098) tom.spi: cmd reply len=128 [0E01....(BLINK,1,0.0)...........................]
+16:17:59 192.168.60.113 I (336135) tom.spi: cmd reply len=128 [0E000E00AL_CAT_GREEN............................]
+16:17:59 192.168.60.113 I (336187) tom.voice: mic peak=17216 rms=2057 mean=0 clip=0.00% n=16226 first=[-5751 5605 2851 -697] floor=950 gate=1.00 avail=128 ovf=0
+16:17:59 192.168.60.113 I (336385) link.voice: call uplink: chunks=66 frames=16448 pcm_bytes=32896 peak=8251 ret_ok=66 ret_fail=0 withheld=0 live=1 drop_chunks=0 drop_bytes=0 backlog_max=10176 backlog=8576 spk_drop=0 iters=66 mic_ms=856 work_ms=75 mic_pkts=40 mic_samp=14830 mic_
+16:17:59 192.168.60.113 I (336412) link.voice: call diag: down_ms=2 ev_ms=0 up_ms=57 early_drop=40 mic_poll_gap_max=71 busy_skip=0
+16:17:59 192.168.60.113 I (336438) tom.voice: mic diag: avail_entry=119 wait_ms=620 wait_max=28 deadline_hits=22 got_min=0 underrun_reads=36 guard_reads=0 trim_cnt=0
+16:17:59 192.168.60.113 I (336680) muse_call: call pump: append=26 append_fail=0 drained=0 paced=0 held=0 state=3 media=1 ptt=0 talk=0 speaking=0 awaiting=0 s_in=15088 mic_pend=0 polls=4 send_ms=390 send_max_ms=85 trim=0 sends=7 batch_max=4
+16:18:00 192.168.60.113 I (337213) tom.voice: mic peak=7101 rms=1140 mean=0 clip=0.00% n=15454 first=[-187 -73 -30 27] floor=238 gate=1.00 avail=34 ovf=0
+16:18:00 192.168.60.113 I (337394) link.voice: call uplink: chunks=72 frames=17074 pcm_bytes=34148 peak=7101 ret_ok=72 ret_fail=0 withheld=0 live=1 drop_chunks=0 drop_bytes=0 backlog_max=15456 backlog=12004 spk_drop=0 iters=72 mic_ms=893 work_ms=51 mic_pkts=48 mic_samp=16400 mic
+16:18:00 192.168.60.113 I (337417) link.voice: call diag: down_ms=0 ev_ms=1 up_ms=36 early_drop=48 mic_poll_gap_max=46 busy_skip=0
+16:18:00 192.168.60.113 I (337445) tom.voice: mic diag: avail_entry=95 wait_ms=650 wait_max=25 deadline_hits=20 got_min=0 underrun_reads=34 guard_reads=0 trim_cnt=0
+16:18:00 192.168.60.113 I (337689) muse_call: call pump: append=24 append_fail=0 drained=0 paced=0 held=0 state=3 media=1 ptt=0 talk=0 speaking=0 awaiting=0 s_in=16736 mic_pend=0 polls=3 send_ms=235 send_max_ms=49 trim=0 sends=6 batch_max=4
+16:18:01 192.168.60.113 I (338216) tom.voice: mic peak=2298 rms=304 mean=0 clip=0.00% n=16000 first=[-1065 -972 -970 -1208] floor=147 gate=1.00 avail=0 ovf=0
+16:18:01 192.168.60.113 I (338395) link.voice: call uplink: chunks=73 frames=16322 pcm_bytes=32644 peak=2458 ret_ok=73 ret_fail=0 withheld=0 live=1 drop_chunks=0 drop_bytes=0 backlog_max=16736 backlog=4872 spk_drop=0 iters=73 mic_ms=880 work_ms=51 mic_pkts=48 mic_samp=15716 mic_
+16:18:01 192.168.60.113 I (338416) link.voice: call diag: down_ms=1 ev_ms=1 up_ms=39 early_drop=48 mic_poll_gap_max=53 busy_skip=0
+16:18:01 192.168.60.113 I (338445) tom.voice: mic diag: avail_entry=82 wait_ms=639 wait_max=25 deadline_hits=20 got_min=0 underrun_reads=39 guard_reads=0 trim_cnt=0
+16:18:02 192.168.60.113 I (339039) muse_call: call pump: append=31 append_fail=0 drained=0 paced=0 held=0 state=3 media=1 ptt=0 talk=0 speaking=0 awaiting=0 s_in=10556 mic_pend=0 polls=4 send_ms=361 send_max_ms=61 trim=10404 sends=8 batch_max=4
+16:18:02 192.168.60.113 I (339230) tom.voice: mic peak=2458 rms=362 mean=0 clip=0.00% n=16194 first=[95 578 199 -59] floor=351 gate=1.00 avail=0 ovf=0
+16:18:02 192.168.60.113 I (339383) link.heartbeat: hb t=339s setup=done wifi=up ws=up raw=down ble=off int=56K/26K min=43K dma=29K/24K psram=741K tun rx+0/0B tx+0/0B drop+0
+16:18:02 192.168.60.113 I (339399) link.voice: call uplink: chunks=70 frames=16160 pcm_bytes=32320 peak=1314 ret_ok=70 ret_fail=0 withheld=0 live=1 drop_chunks=0 drop_bytes=0 backlog_max=10556 backlog=6720 spk_drop=0 iters=70 mic_ms=886 work_ms=48 mic_pkts=51 mic_samp=16318 mic_
+16:18:02 192.168.60.113 I (339443) link.voice: call diag: down_ms=5 ev_ms=0 up_ms=34 early_drop=48 mic_poll_gap_max=37 busy_skip=0
+16:18:02 192.168.60.113 I (339466) tom.voice: mic diag: avail_entry=90 wait_ms=643 wait_max=22 deadline_hits=18 got_min=18 underrun_reads=35 guard_reads=0 trim_cnt=0
+16:18:03 192.168.60.113 I (340052) muse_call: call pump: append=24 append_fail=0 drained=0 paced=0 held=0 state=3 media=1 ptt=0 talk=0 speaking=0 awaiting=0 s_in=11836 mic_pend=0 polls=3 send_ms=282 send_max_ms=69 trim=0 sends=6 batch_max=4
+16:18:03 192.168.60.113 I (340086) tom.eyes: animate(BLINK,1,0.0) -> queued
+16:18:03 192.168.60.113 I (340090) tom.eyes: SKIN:REAL_CAT_GREEN -> queued (after idle blink)
+16:18:03 192.168.60.113 I (340117) tom.spi: cmd reply len=128 [0E01....(BLINK,1,0.0)...........................]
+16:18:03 192.168.60.113 I (340155) tom.spi: cmd reply len=128 [0E000E00AL_CAT_GREEN............................]
+16:18:03 192.168.60.113 I (340273) tom.voice: mic peak=1084 rms=179 mean=0 clip=0.00% n=15838 first=[308 61 -90 -144] floor=199 gate=1.00 avail=50 ovf=0
+16:18:03 192.168.60.113 I (340403) link.voice: call uplink: chunks=66 frames=16316 pcm_bytes=32632 peak=1084 ret_ok=66 ret_fail=0 withheld=0 live=1 drop_chunks=0 drop_bytes=0 backlog_max=13112 backlog=13752 spk_drop=0 iters=66 mic_ms=862 work_ms=80 mic_pkts=46 mic_samp=15120 mic
+16:18:03 192.168.60.113 I (340430) link.voice: call diag: down_ms=3 ev_ms=0 up_ms=65 early_drop=44 mic_poll_gap_max=98 busy_skip=0
+16:18:03 192.168.60.113 I (340483) tom.voice: mic diag: avail_entry=101 wait_ms=647 wait_max=25 deadline_hits=17 got_min=0 underrun_reads=35 guard_reads=0 trim_cnt=0
+16:18:04 192.168.60.113 I (340895) tom.spi: dbg spk_pkts=1870 spk_samples=911040 spk_fail=0 mic_pkts=15977 mic_samples=5317788 mic_miss=5 mic_ovf=0 timeouts=0 factory=0x0000 ext=1 sonix_active=0 sonix_used=0 dac_vol=100 init_rc=100 codec_start=0 underruns=0
+16:18:04 192.168.60.113 [tom.status] ext_ready=1 link_down=0 spk_queued=0 spk_busy=0 mic_avail=0 battery=11 charging=0 dropped=0 missed=0
+16:18:04 192.168.60.113 I (341067) muse_call: call pump: append=21 append_fail=0 drained=0 paced=0 held=0 state=3 media=1 ptt=0 talk=0 speaking=0 awaiting=0 s_in=8640 mic_pend=0 polls=3 send_ms=243 send_max_ms=52 trim=10808 sends=6 batch_max=4
+16:18:04 192.168.60.113 I (341286) tom.voice: mic peak=854 rms=143 mean=0 clip=0.00% n=16288 first=[-506 -605 -446 -496] floor=170 gate=0.18 avail=36 ovf=0
+16:18:04 192.168.60.113 I (341406) link.voice: call uplink: chunks=71 frames=17568 pcm_bytes=35136 peak=854 ret_ok=71 ret_fail=0 withheld=0 live=1 drop_chunks=0 drop_bytes=0 backlog_max=16640 backlog=10880 spk_drop=0 iters=71 mic_ms=872 work_ms=61 mic_pkts=46 mic_samp=16082 mic_
+16:18:04 192.168.60.113 I (341436) link.voice: call diag: down_ms=5 ev_ms=0 up_ms=42 early_drop=50 mic_poll_gap_max=56 busy_skip=0
+16:18:04 192.168.60.113 I (341499) tom.voice: mic diag: avail_entry=110 wait_ms=629 wait_max=25 deadline_hits=16 got_min=0 underrun_reads=34 guard_reads=0 trim_cnt=0
+16:18:05 192.168.60.113 I (342294) tom.voice: mic peak=484 rms=54 mean=0 clip=0.00% n=16000 first=[2 0 -6 0] floor=121 gate=1.00 avail=0 ovf=0
+16:18:05 192.168.60.113 I (342392) muse_call: call pump: append=32 append_fail=0 drained=0 paced=0 held=0 state=3 media=1 ptt=0 talk=0 speaking=0 awaiting=0 s_in=10980 mic_pend=0 polls=4 send_ms=347 send_max_ms=63 trim=0 sends=8 batch_max=4
+16:18:05 192.168.60.113 I (342428) link.voice: call uplink: chunks=70 frames=16320 pcm_bytes=32640 peak=484 ret_ok=70 ret_fail=0 withheld=0 live=1 drop_chunks=0 drop_bytes=0 backlog_max=11620 backlog=7680 spk_drop=0 iters=70 mic_ms=902 work_ms=47 mic_pkts=53 mic_samp=16318 mic_m
+16:18:05 192.168.60.113 I (342446) link.voice: call diag: down_ms=1 ev_ms=0 up_ms=34 early_drop=50 mic_poll_gap_max=39 busy_skip=0
+16:18:05 192.168.60.113 I (342500) tom.voice: mic diag: avail_entry=79 wait_ms=639 wait_max=23 deadline_hits=17 got_min=18 underrun_reads=35 guard_reads=0 trim_cnt=0
+16:18:06 192.168.60.113 I (343297) tom.voice: mic peak=372 rms=36 mean=0 clip=0.00% n=16036 first=[-95 -60 11 -149] floor=106 gate=1.00 avail=158 ovf=0
+16:18:06 192.168.60.113 I (343432) muse_call: call pump: append=24 append_fail=0 drained=0 paced=0 held=0 state=3 media=1 ptt=0 talk=0 speaking=0 awaiting=0 s_in=13760 mic_pend=0 polls=3 send_ms=291 send_max_ms=71 trim=0 sends=6 batch_max=4
+16:18:06 192.168.60.113 I (343437) link.voice: call uplink: chunks=72 frames=15874 pcm_bytes=31748 peak=265 ret_ok=72 ret_fail=0 withheld=0 live=1 drop_chunks=0 drop_bytes=0 backlog_max=13760 backlog=13828 spk_drop=0 iters=72 mic_ms=877 work_ms=63 mic_pkts=53 mic_samp=15840 mic_
+16:18:06 192.168.60.113 I (343469) link.voice: call diag: down_ms=2 ev_ms=2 up_ms=45 early_drop=46 mic_poll_gap_max=30 busy_skip=0
+16:18:06 192.168.60.113 I (343511) tom.voice: mic diag: avail_entry=70 wait_ms=632 wait_max=21 deadline_hits=19 got_min=18 underrun_reads=37 guard_reads=0 trim_cnt=0
+16:18:07 192.168.60.113 I (344161) tom.eyes: animate(BLINK,1,0.0) -> queued
+16:18:07 192.168.60.113 I (344163) tom.eyes: SKIN:REAL_CAT_GREEN -> queued (after idle blink)
+16:18:07 192.168.60.113 I (344177) tom.spi: cmd reply len=128 [0E01....(BLINK,1,0.0)...........................]
+16:18:07 192.168.60.113 I (344209) tom.spi: cmd reply len=128 [0E000E00AL_CAT_GREEN............................]
+16:18:07 192.168.60.113 I (344329) tom.voice: mic peak=3372 rms=580 mean=0 clip=0.00% n=15404 first=[-167 -168 -113 -90] floor=144 gate=1.00 avail=284 ovf=0
+16:18:07 192.168.60.113 I (344451) link.voice: call uplink: chunks=68 frames=16302 pcm_bytes=32604 peak=3372 ret_ok=68 ret_fail=0 withheld=0 live=1 drop_chunks=0 drop_bytes=0 backlog_max=15072 backlog=15712 spk_drop=0 iters=68 mic_ms=887 work_ms=58 mic_pkts=47 mic_samp=15594 mic
+16:18:07 192.168.60.113 I (344479) link.voice: call diag: down_ms=0 ev_ms=0 up_ms=49 early_drop=44 mic_poll_gap_max=115 busy_skip=0
+16:18:07 192.168.60.113 I (344502) muse_call: call pump: append=24 append_fail=0 drained=0 paced=0 held=0 state=3 media=1 ptt=0 talk=0 speaking=0 awaiting=0 s_in=16992 mic_pend=0 polls=3 send_ms=337 send_max_ms=73 trim=0 sends=6 batch_max=4
+16:18:07 192.168.60.113 I (344512) link.heartbeat: hb t=344s setup=done wifi=up ws=up raw=down ble=off int=56K/26K min=43K dma=29K/24K psram=740K tun rx+0/0B tx+0/0B drop+0
+16:18:07 192.168.60.113 I (344533) tom.voice: mic diag: avail_entry=78 wait_ms=673 wait_max=25 deadline_hits=19 got_min=0 underrun_reads=36 guard_reads=0 trim_cnt=0
+16:18:08 192.168.60.113 I (345336) tom.voice: mic peak=4470 rms=721 mean=0 clip=0.00% n=16400 first=[214 -40 -49 -23] floor=774 gate=0.57 avail=34 ovf=0
