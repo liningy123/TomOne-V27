@@ -1,0 +1,154 @@
+diff -ruN --exclude=build-tom --exclude=managed_components --exclude=unused_components_backup --exclude=*.bin /tmp/iter12src/esp32/main/voice.c /Users/mac/WorkBuddy/2026-12-16-11-17-35/muse-src-iter12/esp32/main/voice.c
+--- /tmp/iter12src/esp32/main/voice.c	2026-12-16 11:56:51
++++ /Users/mac/WorkBuddy/2026-12-16-11-17-35/muse-src-iter12/esp32/main/voice.c	2026-12-16 12:13:53
+@@ -288,6 +288,118 @@
+ #endif
+ }
+ 
++/* iter13: decode CJK ideographs only (drops spaces/punctuation/ASCII).
++ * Returns the count, or -1 when longer than cap (long chat sentence). */
++static int standby_cjk_cps(const char *s, uint16_t *out, int cap) {
++    int n = 0;
++    const unsigned char *p = (const unsigned char *)s;
++    while (p && *p) {
++        unsigned cp = *p;
++        size_t len = 1;
++        if (cp < 0x80) {
++            len = 1;
++        } else if ((cp & 0xE0) == 0xC0) {
++            cp &= 0x1F; len = 2;
++        } else if ((cp & 0xF0) == 0xE0) {
++            cp &= 0x0F; len = 3;
++        } else if ((cp & 0xF8) == 0xF0) {
++            cp &= 0x07; len = 4;
++        } else {
++            p++; continue;
++        }
++        bool ok = true;
++        for (size_t i = 1; i < len; i++) {
++            if (!p[i] || (p[i] & 0xC0) != 0x80) { ok = false; break; }
++            cp = (cp << 6) | (p[i] & 0x3F);
++        }
++        if (!ok) { p++; continue; }
++        if (cp >= 0x4E00 && cp <= 0x9FFF) {
++            if (n >= cap) return -1;
++            out[n++] = (uint16_t)cp;
++        }
++        p += len;
++    }
++    return n;
++}
++
++static int standby_edit_dist(const uint16_t *a, int na, const uint16_t *b, int nb) {
++    int prev[16], cur[16];
++    if (nb >= 16) nb = 15;
++    for (int j = 0; j <= nb; j++) prev[j] = j;
++    for (int i = 1; i <= na; i++) {
++        cur[0] = i;
++        for (int j = 1; j <= nb; j++) {
++            int sub = prev[j - 1] + (a[i - 1] == b[j - 1] ? 0 : 1);
++            int del = prev[j] + 1;
++            int ins = cur[j - 1] + 1;
++            int m = sub < del ? sub : del;
++            cur[j] = m < ins ? m : ins;
++        }
++        for (int j = 0; j <= nb; j++) prev[j] = cur[j];
++    }
++    return prev[nb];
++}
++
++/* iter12/13 standby phrase match. ASR clips or garbles this short command
++ * ("进入待机模式" -> "进入模式" / "进来机模式"); match the explicit table
++ * first, then a tight edit-distance check limited to short utterances
++ * that still carry a standby anchor character, with other "X模式"
++ * commands (game/phone/earphone/camera/flight/quiet) excluded. */
++static bool standby_phrase_match(const char *text) {
++    if (!text) return false;
++    if (strstr(text, "退出") || strstr(text, "取消") ||
++        strstr(text, "不要") || strstr(text, "不用"))
++        return false;
++    static const char *const exact[] = {
++        "进入待机", "進入待機", "进入带机", "进待机",
++        "去待机", "待机吧", "进入休眠", "進入休眠",
++        "进入模式", "进模式", "待机模式",
++        "待机", "待機", "带机", "帶機",
++        "进来机", "进机模式",
++    };
++    for (size_t i = 0; i < sizeof(exact) / sizeof(exact[0]); i++) {
++        if (strstr(text, exact[i])) {
++            ESP_LOGI(TAG, "standby phrase: exact '%s'", exact[i]);
++            return true;
++        }
++    }
++    static const char *const other_modes[] = {
++        "游戏", "遊戲", "手机", "手機", "耳机", "耳機", "相机", "相機",
++        "飞机", "飛機", "飞行", "飛行", "静音", "靜音", "省电", "省電",
++        "音乐", "音樂", "勿扰", "勿擾", "打扰", "打擾", "免打扰",
++    };
++    for (size_t i = 0; i < sizeof(other_modes) / sizeof(other_modes[0]); i++) {
++        if (strstr(text, other_modes[i])) return false;
++    }
++    uint16_t cps[16];
++    int n = standby_cjk_cps(text, cps, 15);
++    if (n < 2 || n > 10) return false;
++    bool anchor = false;
++    for (int i = 0; i < n; i++) {
++        uint16_t c = cps[i];
++        if (c == 0x5F85 /*待*/ || c == 0x5E36 /*帶*/ || c == 0x5E26 /*带*/ ||
++            c == 0x6A5F /*機*/ || c == 0x673A /*机*/ ||
++            c == 0x4F11 /*休*/ || c == 0x7720 /*眠*/)
++            anchor = true;
++    }
++    if (!anchor) return false;
++    static const char *const targets[] = {
++        "进入待机模式", "進入待機模式", "进入待机", "待机模式", "待機模式",
++        "进入休眠", "進入休眠",
++    };
++    int limit = (n >= 4) ? 2 : 1;
++    for (size_t i = 0; i < sizeof(targets) / sizeof(targets[0]); i++) {
++        uint16_t t[16];
++        int tn = standby_cjk_cps(targets[i], t, 15);
++        if (tn > 0 && standby_edit_dist(cps, n, t, tn) <= limit) {
++            ESP_LOGI(TAG, "standby phrase: fuzzy '%s' ~ '%s'",
++                     text, targets[i]);
++            return true;
++        }
++    }
++    return false;
++}
++
+ // A realtime call, from a tap until it ends; a press (or the mute switch)
+ // hangs up. The mic read paces the loop; the player's own task drains the
+ // reply to the speaker.
+@@ -481,21 +593,10 @@
+                  * also ends the call; this is deterministic and does not
+                  * depend on the model choosing the end-call tool). */
+                 /* iter4: + traditional and common ASR homophone variants
+-                 * (带机 for 待机, 进待机 clipped onset). iter12: + the
+-                 * observed clipped forms ("进入模式。" = 进入待机模式
+-                 * with 待机 dropped) and "待机模式". */
+-                static const char *const phrases[] = {
+-                    "进入待机", "進入待機", "进入带机", "进待机",
+-                    "去待机", "待机吧", "进入休眠", "進入休眠",
+-                    "进入模式", "进模式", "待机模式",
+-                };
+-                bool explicit_standby = false;
+-                for (size_t i = 0; i < sizeof(phrases) / sizeof(phrases[0]); i++) {
+-                    if (strstr(text, phrases[i])) explicit_standby = true;
+-                }
+-                if (strstr(text, "退出") || strstr(text, "取消") ||
+-                    strstr(text, "不要") || strstr(text, "不用"))
+-                    explicit_standby = false;
++                 * (带机 for 待机, 进待机 clipped onset). iter12/13: the
++                 * shared helper handles clipped/garbled short forms
++                 * ("进入模式。" / "进来机模式。") via a guarded fuzzy match. */
++                bool explicit_standby = standby_phrase_match(text);
+                 if (explicit_standby) standby_phrase = true;
+ #if CONFIG_HOMEHUB_VOICE_BOARD_TOM_V27
+                 /* HUD only for the explicit standby command; eye-style
+diff -ruN --exclude=build-tom --exclude=managed_components --exclude=unused_components_backup --exclude=*.bin /tmp/iter12src/esp32/version.txt /Users/mac/WorkBuddy/2026-12-16-11-17-35/muse-src-iter12/esp32/version.txt
+--- /tmp/iter12src/esp32/version.txt	2026-12-16 11:54:30
++++ /Users/mac/WorkBuddy/2026-12-16-11-17-35/muse-src-iter12/esp32/version.txt	2026-12-16 12:14:12
+@@ -1 +1 @@
+-1.0.20
++1.0.21

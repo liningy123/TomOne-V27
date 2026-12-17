@@ -1,0 +1,30 @@
+diff -ruN --exclude=build-tom --exclude=managed_components --exclude=unused_components_backup --exclude=*.bin /tmp/iter27src/esp32/main/tom_mic_dsp.h /Users/mac/WorkBuddy/2026-12-16-11-17-35/muse-src-iter19/esp32/main/tom_mic_dsp.h
+--- /tmp/iter27src/esp32/main/tom_mic_dsp.h	2026-12-17 10:02:57
++++ /Users/mac/WorkBuddy/2026-12-16-11-17-35/muse-src-iter19/esp32/main/tom_mic_dsp.h	2026-12-17 10:36:03
+@@ -68,7 +68,7 @@
+  * still poor at 0.5x with pre_peak in range and hot~0, level is
+  * exonerated and the diag summary points elsewhere. Knee stays
+  * 24000 (soft limit only). Wake feed kept at 1.0x. */
+-#define TOM_MIC_GAIN_CALL 2.0f /* iter25: port Xiaozhi exactly (2.0x + hard clamp, no tanh) */
++#define TOM_MIC_GAIN_CALL 0.5f /* iter28: 2.0x saturated hard on this unit (pre_peak 105k-124k, hot 3-8k/round); 0.5x measured clean (pre_peak 28k-36k, hot 0-32) */
+ #define TOM_MIC_GAIN_WAKE 3.0f /* iter25: Xiaozhi wake feed 3.0x */
+ /* Soft-clip knee, same value/shape as the iter6 downlink gain. */
+ #define TOM_MIC_SOFTCLIP_THRESHOLD 24000.0f
+diff -ruN --exclude=build-tom --exclude=managed_components --exclude=unused_components_backup --exclude=*.bin /tmp/iter27src/esp32/main/voice.c /Users/mac/WorkBuddy/2026-12-16-11-17-35/muse-src-iter19/esp32/main/voice.c
+--- /tmp/iter27src/esp32/main/voice.c	2026-12-17 10:12:49
++++ /Users/mac/WorkBuddy/2026-12-16-11-17-35/muse-src-iter19/esp32/main/voice.c	2026-12-17 10:36:03
+@@ -593,7 +593,7 @@
+     tom_frm_reset(&frm_dec, "call_start");
+     bool diag_utt_audible = false, diag_tail_padded = true;
+     diag_snapshot(&diag_base);
+-    ESP_LOGI(TAG, "diag cfg: iter26 xiaozhi-audio-port mic_gain=2.0(clamp) wake_gain=3.0 gate_hold=0 rel=0.78 spk_gain=1.0 chunk=60ms "
++    ESP_LOGI(TAG, "diag cfg: iter28 xiaozhi-audio-port mic_gain=0.5(clamp) wake_gain=3.0 gate_hold=0 rel=0.78 spk_gain=1.0 chunk=60ms "
+                   "prebuffer=0 rebuffer=0 amp_tail=0 pregain_lead=240ms "
+                   "amp_session=hold uplink_gate=playback+120ms no_preroll "
+                   "no_fillstop frm=dec/ply/brd/spi t_ms=%lld",
+diff -ruN --exclude=build-tom --exclude=managed_components --exclude=unused_components_backup --exclude=*.bin /tmp/iter27src/esp32/version.txt /Users/mac/WorkBuddy/2026-12-16-11-17-35/muse-src-iter19/esp32/version.txt
+--- /tmp/iter27src/esp32/version.txt	2026-12-17 10:23:32
++++ /Users/mac/WorkBuddy/2026-12-16-11-17-35/muse-src-iter19/esp32/version.txt	2026-12-17 10:36:03
+@@ -1 +1 @@
+-1.0.38
++1.0.39

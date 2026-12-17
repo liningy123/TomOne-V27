@@ -1,0 +1,30 @@
+diff -ruN --exclude=build-tom --exclude=managed_components --exclude=unused_components_backup --exclude=*.bin /tmp/iter19src/esp32/main/tom_mic_dsp.h /Users/mac/WorkBuddy/2026-12-16-11-17-35/muse-src-iter19/esp32/main/tom_mic_dsp.h
+--- /tmp/iter19src/esp32/main/tom_mic_dsp.h	2026-12-17 09:06:36
++++ /Users/mac/WorkBuddy/2026-12-16-11-17-35/muse-src-iter19/esp32/main/tom_mic_dsp.h	2026-12-17 09:19:48
+@@ -68,7 +68,7 @@
+  * still poor at 0.5x with pre_peak in range and hot~0, level is
+  * exonerated and the diag summary points elsewhere. Knee stays
+  * 24000 (soft limit only). Wake feed kept at 1.0x. */
+-#define TOM_MIC_GAIN_CALL 2.0f
++#define TOM_MIC_GAIN_CALL 0.5f /* iter20: 2.0x saturated (pre_peak 115k-139k, hot thousands); 0.5x gave pre_peak 28-33k, hot ~0 */
+ #define TOM_MIC_GAIN_WAKE 1.0f
+ /* Soft-clip knee, same value/shape as the iter6 downlink gain. */
+ #define TOM_MIC_SOFTCLIP_THRESHOLD 24000.0f
+diff -ruN --exclude=build-tom --exclude=managed_components --exclude=unused_components_backup --exclude=*.bin /tmp/iter19src/esp32/main/voice.c /Users/mac/WorkBuddy/2026-12-16-11-17-35/muse-src-iter19/esp32/main/voice.c
+--- /tmp/iter19src/esp32/main/voice.c	2026-12-17 09:07:49
++++ /Users/mac/WorkBuddy/2026-12-16-11-17-35/muse-src-iter19/esp32/main/voice.c	2026-12-17 09:21:20
+@@ -479,7 +479,7 @@
+     tom_frm_reset(&frm_dec, "call_start");
+     bool diag_utt_audible = false, diag_tail_padded = true;
+     diag_snapshot(&diag_base);
+-    ESP_LOGI(TAG, "diag cfg: iter19 xiaozhi-pipe mic_gain=2.0 spk_gain=1.0 "
++    ESP_LOGI(TAG, "diag cfg: iter20 xiaozhi-pipe mic_gain=0.5 spk_gain=1.0 "
+                   "prebuffer=0 rebuffer=0 amp_tail=0 pregain_lead=240ms "
+                   "amp_session=hold uplink_gate=playback+120ms no_preroll "
+                   "no_fillstop frm=dec/ply/brd/spi t_ms=%lld",
+diff -ruN --exclude=build-tom --exclude=managed_components --exclude=unused_components_backup --exclude=*.bin /tmp/iter19src/esp32/version.txt /Users/mac/WorkBuddy/2026-12-16-11-17-35/muse-src-iter19/esp32/version.txt
+--- /tmp/iter19src/esp32/version.txt	2026-12-17 09:07:49
++++ /Users/mac/WorkBuddy/2026-12-16-11-17-35/muse-src-iter19/esp32/version.txt	2026-12-17 09:19:56
+@@ -1 +1 @@
+-1.0.30
++1.0.31

@@ -1,0 +1,448 @@
+diff -ruN --exclude=build-tom --exclude=managed_components --exclude=unused_components_backup --exclude=*.bin /tmp/m14src/esp32/main/tom_boot_menu.c /Users/mac/WorkBuddy/2026-12-16-11-17-35/muse-src-iter18/esp32/main/tom_boot_menu.c
+--- /tmp/m14src/esp32/main/tom_boot_menu.c	2026-12-15 05:49:32
++++ /Users/mac/WorkBuddy/2026-12-16-11-17-35/muse-src-iter18/esp32/main/tom_boot_menu.c	2026-12-16 08:18:02
+@@ -11,6 +11,7 @@
+ #include "freertos/FreeRTOS.h"
+ #include "freertos/idf_additions.h"
+ #include "freertos/task.h"
++#include "nvs.h"
+ 
+ #include "tom_dual_slot.h"
+ #include "tom_spi_min.h"
+@@ -50,7 +51,65 @@
+     tom_spi_lcd_push_rect((const uint16_t *)src, 256, 0, 0, 256, 128);
+ }
+ 
++void tom_boot_menu_skip_set(void) {
++    nvs_handle_t h = 0;
++    if (nvs_open("tom_boot", NVS_READWRITE, &h) == ESP_OK) {
++        nvs_set_u8(h, "skip_menu", 1);
++        nvs_commit(h);
++        nvs_close(h);
++    }
++}
++
++/* The voice task's stack lives in PSRAM (xTaskCreateWithCaps(...,
++ * MALLOC_CAP_SPIRAM) in voice.c). NVS access disables the flash cache, and
++ * cache_utils.c asserts if the caller's stack is in PSRAM. So the NVS part of
++ * the one-shot skip flag MUST run on an internal-RAM stack BEFORE the voice
++ * task starts. tom_boot_menu_skip_prefetch() does that from voice_init() on
++ * the app main task; skip_take() below then just returns the cached result on
++ * the PSRAM stack without ever touching flash. */
++static bool s_skip_prefetched = false;
++static bool s_skip_flag = false;
++
++void tom_boot_menu_skip_prefetch(void) {
++    if (s_skip_prefetched) return;
++    s_skip_prefetched = true;
++    nvs_handle_t h = 0;
++    if (nvs_open("tom_boot", NVS_READWRITE, &h) != ESP_OK) return;
++    uint8_t v = 0;
++    s_skip_flag = (nvs_get_u8(h, "skip_menu", &v) == ESP_OK && v == 1);
++    if (s_skip_flag) {
++        nvs_erase_key(h, "skip_menu");
++        nvs_commit(h);
++    }
++    nvs_close(h);
++    ESP_LOGI(TAG, "[MENU] skip flag prefetched on internal stack: %d", s_skip_flag);
++}
++
++bool tom_boot_menu_skip_take(void) {
++    if (s_skip_prefetched) {
++        bool v = s_skip_flag;
++        s_skip_flag = false;   /* one-shot: consumed */
++        return v;
++    }
++    /* Fallback (caller without prefetch): legacy behaviour. Not used on the
++     * toy, where voice_init() always prefetches first. */
++    nvs_handle_t h = 0;
++    if (nvs_open("tom_boot", NVS_READWRITE, &h) != ESP_OK) return false;
++    uint8_t v = 0;
++    bool skip = (nvs_get_u8(h, "skip_menu", &v) == ESP_OK && v == 1);
++    if (skip) {
++        nvs_erase_key(h, "skip_menu");
++        nvs_commit(h);
++    }
++    nvs_close(h);
++    return skip;
++}
++
+ void tom_boot_menu_run(void) {
++    if (tom_boot_menu_skip_take()) {
++        ESP_LOGI(TAG, "[MENU] skipped: just switched here from the other system's menu");
++        return;
++    }
+     /* The Sonix renders direct-push frames only once TOMX answered. */
+     int64_t wait_start = esp_timer_get_time();
+     while (!tom_spi_ext_ready() && esp_timer_get_time() - wait_start < 3000000LL) {
+@@ -76,7 +135,7 @@
+     push_frame(cursor);
+     ESP_LOGW(TAG, "[MENU] xiaozhi(left) / Muse(right): tap=switch, double-tap=confirm, 5s");
+ 
+-    const int64_t deadline_us = esp_timer_get_time() + MENU_WINDOW_US;
++    int64_t deadline_us = esp_timer_get_time() + MENU_WINDOW_US;  /* idle timeout, refreshed by every press */
+     int64_t last_press_us = 0;
+     int64_t toggle_at_us = 0;
+     bool toggle_pending = false;
+@@ -85,6 +144,9 @@
+         int presses = tom_spi_take_button_presses();
+         for (int i = 0; i < presses && chosen < 0; ++i) {
+             int64_t now = esp_timer_get_time();
++            /* Every press restarts the idle timeout so the user always gets a
++             * full window to look at the moved cursor before it auto-enters. */
++            deadline_us = now + 8000000LL;
+             if (last_press_us > 0 && now - last_press_us <= MENU_DBL_US) {
+                 /* Double press confirms whatever is highlighted on screen right
+                  * now. The first tap of the pair armed a deferred move; cancel
+diff -ruN --exclude=build-tom --exclude=managed_components --exclude=unused_components_backup --exclude=*.bin /tmp/m14src/esp32/main/tom_boot_menu.h /Users/mac/WorkBuddy/2026-12-16-11-17-35/muse-src-iter18/esp32/main/tom_boot_menu.h
+--- /tmp/m14src/esp32/main/tom_boot_menu.h	2026-12-14 10:48:02
++++ /Users/mac/WorkBuddy/2026-12-16-11-17-35/muse-src-iter18/esp32/main/tom_boot_menu.h	2026-12-16 08:18:06
+@@ -11,7 +11,20 @@
+  */
+ #pragma once
+ 
++#include <stdbool.h>
++
+ /* Show the selector once, before the standby display/wake-word tasks start.
+  * Blocks up to ~5 s. Returns normally when this firmware keeps running;
+  * does not return when the press chose the other slot (it restarts). */
+-void tom_boot_menu_run(void);
+\ No newline at end of file
++void tom_boot_menu_run(void);
++
++/* One-shot "skip the next boot menu" flag (NVS "tom_boot"/"skip_menu"),
++ * shared by both firmware slots. A cross-slot choice already showed the
++ * menu, so the target firmware skips its own menu once after restarting. */
++void tom_boot_menu_skip_set(void);
++bool tom_boot_menu_skip_take(void);
++
++/* Read+clear the one-shot skip flag from an internal-RAM stack. Must be called
++ * from voice_init() (app main task) BEFORE the PSRAM-stack voice task starts;
++ * otherwise skip_take() on the PSRAM stack would touch NVS and assert. */
++void tom_boot_menu_skip_prefetch(void);
+\ No newline at end of file
+diff -ruN --exclude=build-tom --exclude=managed_components --exclude=unused_components_backup --exclude=*.bin /tmp/m14src/esp32/main/tom_display.c /Users/mac/WorkBuddy/2026-12-16-11-17-35/muse-src-iter18/esp32/main/tom_display.c
+--- /tmp/m14src/esp32/main/tom_display.c	2026-12-16 03:29:20
++++ /Users/mac/WorkBuddy/2026-12-16-11-17-35/muse-src-iter18/esp32/main/tom_display.c	2026-12-16 20:43:24
+@@ -199,7 +199,7 @@
+     }
+     char buf[40] = {0};
+     size_t len = sizeof(buf);
+-    esp_err_t err = nvs_get_str(h, "skin", buf, &len);
++    esp_err_t err = nvs_get_str(h, "muse_skin", buf, &len);
+     nvs_close(h);
+     if (err != ESP_OK || !buf[0]) {
+         ESP_LOGI(TAG, "no saved eye skin, keeping default %s",
+@@ -225,7 +225,7 @@
+     int style = (int)(intptr_t)arg;
+     nvs_handle_t h = 0;
+     if (nvs_open("tom_cfg", NVS_READWRITE, &h) == ESP_OK) {
+-        nvs_set_str(h, "skin", k_skin_names[style]);
++        nvs_set_str(h, "muse_skin", k_skin_names[style]);
+         nvs_commit(h);
+         nvs_close(h);
+     }
+diff -ruN --exclude=build-tom --exclude=managed_components --exclude=unused_components_backup --exclude=*.bin /tmp/m14src/esp32/main/tom_dual_slot.c /Users/mac/WorkBuddy/2026-12-16-11-17-35/muse-src-iter18/esp32/main/tom_dual_slot.c
+--- /tmp/m14src/esp32/main/tom_dual_slot.c	2026-12-13 13:08:28
++++ /Users/mac/WorkBuddy/2026-12-16-11-17-35/muse-src-iter18/esp32/main/tom_dual_slot.c	2026-12-15 23:04:51
+@@ -20,6 +20,7 @@
+ #include "nvs.h"
+ 
+ #include "identity.h"
++#include "tom_boot_menu.h"
+ 
+ static const char *TAG = "tom.dual_slot";
+ 
+@@ -60,6 +61,7 @@
+     ESP_LOGW(TAG, "switching boot slot %s -> %s (%s %s), restarting",
+              running ? running->label : "?", other->label,
+              desc.project_name, desc.version);
++    tom_boot_menu_skip_set();
+     if (esp_ota_set_boot_partition(other) != ESP_OK) {
+         ESP_LOGE(TAG, "esp_ota_set_boot_partition failed");
+         return false;
+diff -ruN --exclude=build-tom --exclude=managed_components --exclude=unused_components_backup --exclude=*.bin /tmp/m14src/esp32/main/voice.c /Users/mac/WorkBuddy/2026-12-16-11-17-35/muse-src-iter18/esp32/main/voice.c
+--- /tmp/m14src/esp32/main/voice.c	2026-12-16 09:09:36
++++ /Users/mac/WorkBuddy/2026-12-16-11-17-35/muse-src-iter18/esp32/main/voice.c	2026-12-16 20:43:24
+@@ -35,6 +35,7 @@
+ #include "led_status.h"
+ #include "link_pairing.h"
+ #include "muse_chat.h"
++#include "tom_boot_menu.h" /* merge: restore cross-slot skip-menu flag */
+ #include "voice_board.h"
+ #include "voice_muse_chat.h"
+ #include "voice_player.h"
+@@ -289,6 +290,119 @@
+ #endif
+ }
+ 
++/* iter13: decode CJK ideographs only (drops spaces/punctuation/ASCII).
++ * Returns the count, or -1 when longer than cap (long chat sentence). */
++static int standby_cjk_cps(const char *s, uint16_t *out, int cap) {
++    int n = 0;
++    const unsigned char *p = (const unsigned char *)s;
++    while (p && *p) {
++        unsigned cp = *p;
++        size_t len = 1;
++        if (cp < 0x80) {
++            len = 1;
++        } else if ((cp & 0xE0) == 0xC0) {
++            cp &= 0x1F; len = 2;
++        } else if ((cp & 0xF0) == 0xE0) {
++            cp &= 0x0F; len = 3;
++        } else if ((cp & 0xF8) == 0xF0) {
++            cp &= 0x07; len = 4;
++        } else {
++            p++; continue;
++        }
++        bool ok = true;
++        for (size_t i = 1; i < len; i++) {
++            if (!p[i] || (p[i] & 0xC0) != 0x80) { ok = false; break; }
++            cp = (cp << 6) | (p[i] & 0x3F);
++        }
++        if (!ok) { p++; continue; }
++        if (cp >= 0x4E00 && cp <= 0x9FFF) {
++            if (n >= cap) return -1;
++            out[n++] = (uint16_t)cp;
++        }
++        p += len;
++    }
++    return n;
++}
++
++static int standby_edit_dist(const uint16_t *a, int na, const uint16_t *b, int nb) {
++    int prev[16], cur[16];
++    if (nb >= 16) nb = 15;
++    for (int j = 0; j <= nb; j++) prev[j] = j;
++    for (int i = 1; i <= na; i++) {
++        cur[0] = i;
++        for (int j = 1; j <= nb; j++) {
++            int sub = prev[j - 1] + (a[i - 1] == b[j - 1] ? 0 : 1);
++            int del = prev[j] + 1;
++            int ins = cur[j - 1] + 1;
++            int m = sub < del ? sub : del;
++            cur[j] = m < ins ? m : ins;
++        }
++        for (int j = 0; j <= nb; j++) prev[j] = cur[j];
++    }
++    return prev[nb];
++}
++
++/* iter12/13 standby phrase match. ASR clips or garbles this short command
++ * ("进入待机模式" -> "进入模式" / "进来机模式"); match the explicit table
++ * first, then a tight edit-distance check limited to short utterances
++ * that still carry a standby anchor character, with other "X模式"
++ * commands (game/phone/earphone/camera/flight/quiet) excluded. */
++static bool standby_phrase_match(const char *text) {
++    if (!text) return false;
++    if (strstr(text, "退出") || strstr(text, "取消") ||
++        strstr(text, "不要") || strstr(text, "不用"))
++        return false;
++    static const char *const exact[] = {
++        "进入待机", "進入待機", "进入带机", "进待机",
++        "去待机", "待机吧", "进入休眠", "進入休眠",
++        "进入模式", "进模式", "待机模式",
++        "待机", "待機", "带机", "帶機",
++        "进来机", "进机模式",
++        "入待机", "进入待鸡", "进人待机", "带机吧", "回到待机", "返回待机",
++    };
++    for (size_t i = 0; i < sizeof(exact) / sizeof(exact[0]); i++) {
++        if (strstr(text, exact[i])) {
++            ESP_LOGI(TAG, "standby phrase: exact '%s'", exact[i]);
++            return true;
++        }
++    }
++    static const char *const other_modes[] = {
++        "游戏", "遊戲", "手机", "手機", "耳机", "耳機", "相机", "相機",
++        "飞机", "飛機", "飞行", "飛行", "静音", "靜音", "省电", "省電",
++        "音乐", "音樂", "勿扰", "勿擾", "打扰", "打擾", "免打扰",
++    };
++    for (size_t i = 0; i < sizeof(other_modes) / sizeof(other_modes[0]); i++) {
++        if (strstr(text, other_modes[i])) return false;
++    }
++    uint16_t cps[16];
++    int n = standby_cjk_cps(text, cps, 15);
++    if (n < 2 || n > 10) return false;
++    bool anchor = false;
++    for (int i = 0; i < n; i++) {
++        uint16_t c = cps[i];
++        if (c == 0x5F85 /*待*/ || c == 0x5E36 /*帶*/ || c == 0x5E26 /*带*/ ||
++            c == 0x6A5F /*機*/ || c == 0x673A /*机*/ ||
++            c == 0x4F11 /*休*/ || c == 0x7720 /*眠*/)
++            anchor = true;
++    }
++    if (!anchor) return false;
++    static const char *const targets[] = {
++        "进入待机模式", "進入待機模式", "进入待机", "待机模式", "待機模式",
++        "进入休眠", "進入休眠",
++    };
++    int limit = (n >= 4) ? 2 : 1;
++    for (size_t i = 0; i < sizeof(targets) / sizeof(targets[0]); i++) {
++        uint16_t t[16];
++        int tn = standby_cjk_cps(targets[i], t, 15);
++        if (tn > 0 && standby_edit_dist(cps, n, t, tn) <= limit) {
++            ESP_LOGI(TAG, "standby phrase: fuzzy '%s' ~ '%s'",
++                     text, targets[i]);
++            return true;
++        }
++    }
++    return false;
++}
++
+ // A realtime call, from a tap until it ends; a press (or the mute switch)
+ // hangs up. The mic read paces the loop; the player's own task drains the
+ // reply to the speaker.
+@@ -345,11 +459,15 @@
+     voice_player_stop();
+     led_status_set_level(0);
+     led_status_set_voice(LED_VOICE_THINKING);
++    /* merge: start the player before the mic, so any wait for the previous
++     * reply's tail cannot stall capture with the mic already on (which
++     * backed up >750 ms and trimmed the first syllable). */
++    voice_player_begin();
+     if (voice_board_mic_start() != ESP_OK) {
++        voice_player_stop();
+         fail("microphone unavailable");
+         return;
+     }
+-    voice_player_begin();
+     muse_voice_call_start();
+     ESP_LOGI(TAG, "call: started (%s duplex)", duplex ? "full" : "half");
+     /* iter10: once per call, so preemption hypotheses have the
+@@ -493,41 +611,10 @@
+                 /* Local standby phrase (the server's session_control stop
+                  * also ends the call; this is deterministic and does not
+                  * depend on the model choosing the end-call tool). */
+-                /* iter4: + traditional and common ASR homophone variants
+-                 * (带机 for 待机, 进待机 clipped onset). iter13: + 入待机
+-                 * (clipped 进), 进入待鸡 / 进人待机 (homophones), 带机吧,
+-                 * 回到待机 / 返回待机. Deliberately NO bare 待机 (too
+-                 * easy to hit in ordinary speech about standby).
+-                 * Negation guard: 不要/别/不用 within the few characters
+-                 * before an occurrence ("不要进入待机") skips that
+-                 * occurrence -- the look-back window also covers the
+-                 * shorter 入待机 inside a negated 进入待机. */
+-                static const char *const phrases[] = {
+-                    "进入待机", "進入待機", "进入带机", "进待机",
+-                    "去待机", "待机吧", "进入休眠", "進入休眠",
+-                    "入待机", "进入待鸡", "进人待机", "带机吧",
+-                    "回到待机", "返回待机",
+-                };
+-                static const char *const negations[] = {
+-                    "不要", "别", "不用",
+-                };
+-                bool explicit_standby = false;
+-                for (size_t i = 0; i < sizeof(phrases) / sizeof(phrases[0]); i++) {
+-                    const char *hit = text;
+-                    while ((hit = strstr(hit, phrases[i])) != NULL) {
+-                        const char *win = hit - 12; /* ~4 chars look-back */
+-                        if (win < text) win = text;
+-                        bool negated = false;
+-                        for (size_t j = 0;
+-                             j < sizeof(negations) / sizeof(negations[0]);
+-                             j++) {
+-                            const char *n = strstr(win, negations[j]);
+-                            if (n && n < hit) negated = true;
+-                        }
+-                        if (!negated) explicit_standby = true;
+-                        hit += strlen(phrases[i]);
+-                    }
+-                }
++                /* iter13/14 + merge: shared matcher: exact variants
++                 * plus guarded edit-distance fallback for clipped ASR
++                 * ("进入模式。" / "进来机模式。"). */
++                bool explicit_standby = standby_phrase_match(text);
+                 if (explicit_standby) standby_phrase = true;
+ #if CONFIG_HOMEHUB_VOICE_BOARD_TOM_V27
+                 /* HUD only for the explicit standby command; eye-style
+@@ -979,10 +1066,10 @@
+         return;
+     }
+ #if CONFIG_HOMEHUB_VOICE_BOARD_TOM_V27
+-    /* voice_init runs on the app main task's INTERNAL-RAM stack: read the
+-     * saved eye skin from NVS here, before the PSRAM-stack voice/display
+-     * tasks start (NVS disables the flash cache; PSRAM stacks must not
+-     * touch it). */
++    /* Runs on the app main task's INTERNAL-RAM stack: read+clear the
++     * one-shot boot-menu skip flag here, before the PSRAM-stack voice task
++     * starts (NVS on a PSRAM stack panics). Same for the saved eye skin. */
++    tom_boot_menu_skip_prefetch();
+     tom_display_prefetch_saved_style();
+ #endif
+     atomic_store(&s_volume, load_volume());
+diff -ruN --exclude=build-tom --exclude=managed_components --exclude=unused_components_backup --exclude=*.bin /tmp/m14src/esp32/main/voice_board_tom_v27.c /Users/mac/WorkBuddy/2026-12-16-11-17-35/muse-src-iter18/esp32/main/voice_board_tom_v27.c
+--- /tmp/m14src/esp32/main/voice_board_tom_v27.c	2026-12-16 09:10:24
++++ /Users/mac/WorkBuddy/2026-12-16-11-17-35/muse-src-iter18/esp32/main/voice_board_tom_v27.c	2026-12-16 20:43:24
+@@ -488,6 +488,17 @@
+          * right after it, sample-continuous. */
+         tom_preroll_capture();
+         int replay = tom_preroll_prepare_replay();
++        /* merge: never replay while the Sonix still reports playing on a
++         * fresh TOMS reply -- that audio is the speaker's own tail, not
++         * the owner's onset (guards against the preroll self-trigger). */
++        if (replay > 0 &&
++            tom_spi_sonix_busy_fresh(esp_timer_get_time(), TOM_BUSY_FRESH_US)) {
++            replay = 0;
++            s_replay_len = 0;
++            s_replay_pos = 0;
++            s_last_replay_rms = 0;
++            if (s_replay_cnt) s_replay_cnt--;
++        }
+         uint32_t skipped = s_preroll_total > (uint32_t)replay
+                                ? s_preroll_total - (uint32_t)replay : 0;
+         tom_mic_dsp_skip(&s_dsp, (int)skipped);
+@@ -837,9 +848,14 @@
+         tom_spi_stop_speaker();
+         /* Playback stopped, but do NOT clear the guard to zero
+          * -- the Sonix echo tail is still in the room. Hold it to
+-         * now + 120 ms (iter14), then pre-roll release runs. */
+-        atomic_store(&s_guard_until_us,
+-                     esp_timer_get_time() + TOM_AMP_OFF_HOLD_US);
++         * now + 120 ms (iter14), then pre-roll release runs.
++         * merge: only when this call actually had audible playback; a
++         * flushed/never-played player must not arm the guard. */
++        bool had_audio = atomic_load(&s_audible_until_us) != 0 ||
++                         atomic_load(&s_last_audible_finish_us) != 0;
++        if (had_audio)
++            atomic_store(&s_guard_until_us,
++                         esp_timer_get_time() + TOM_AMP_OFF_HOLD_US);
+         atomic_store(&s_audible_until_us, 0);
+         atomic_store(&s_queued_until_us, 0);
+         atomic_store(&s_keep_silence_until_us, 0);
+diff -ruN --exclude=build-tom --exclude=managed_components --exclude=unused_components_backup --exclude=*.bin /tmp/m14src/esp32/main/voice_player.c /Users/mac/WorkBuddy/2026-12-16-11-17-35/muse-src-iter18/esp32/main/voice_player.c
+--- /tmp/m14src/esp32/main/voice_player.c	2026-12-16 09:09:36
++++ /Users/mac/WorkBuddy/2026-12-16-11-17-35/muse-src-iter18/esp32/main/voice_player.c	2026-12-16 20:43:24
+@@ -100,6 +100,7 @@
+             vTaskDelay(pdMS_TO_TICKS(10));
+         }
+         if (s_active) voice_board_amp(true);
++        bool wrote = false;
+         int16_t last = 0;
+         while (s_active) {
+             size_t got = xStreamBufferReceive(s_buf, in, CHUNK_SAMPLES * sizeof(int16_t),
+@@ -145,8 +146,18 @@
+             size_t frames = upsample(in, got / sizeof(int16_t), out, &last);
+             voice_board_speaker_write(out, frames);
+             s_started = true;
++            wrote = true;
+         }
+-        vTaskDelay(pdMS_TO_TICKS(AMP_TAIL_MS));
++        /* merge: only a reply that actually played to its natural end needs
++         * the tail wait before amp-off. A flush/new call that never wrote,
++         * or an explicit stop, goes straight to amp-off: the old
++         * unconditional 700 ms wait blocked voice_player_begin() and
++         * stalled mic capture long enough to trim the onset of speech. */
++        bool natural_end = s_active && s_ended;
++        if (natural_end && wrote) {
++            for (int i = 0; i < AMP_TAIL_MS / 10 && s_active; i++)
++                vTaskDelay(pdMS_TO_TICKS(10));
++        }
+         voice_board_amp(false);
+         s_active = false;
+         xEventGroupSetBits(s_events, BIT_IDLE);
+diff -ruN --exclude=build-tom --exclude=managed_components --exclude=unused_components_backup --exclude=*.bin /tmp/m14src/esp32/version.txt /Users/mac/WorkBuddy/2026-12-16-11-17-35/muse-src-iter18/esp32/version.txt
+--- /tmp/m14src/esp32/version.txt	2026-12-16 09:09:36
++++ /Users/mac/WorkBuddy/2026-12-16-11-17-35/muse-src-iter18/esp32/version.txt	2026-12-16 20:43:24
+@@ -1 +1 @@
+-1.0.22
++1.0.26

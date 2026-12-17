@@ -1,0 +1,6 @@
+diff -ruN --exclude=build-tom --exclude=managed_components --exclude=unused_components_backup --exclude=*.bin /tmp/iter21src/esp32/version.txt /Users/mac/WorkBuddy/2026-12-16-11-17-35/muse-src-iter19/esp32/version.txt
+--- /tmp/iter21src/esp32/version.txt	2026-12-17 09:24:02
++++ /Users/mac/WorkBuddy/2026-12-16-11-17-35/muse-src-iter19/esp32/version.txt	2026-12-17 09:32:56
+@@ -1 +1 @@
+-1.0.32
++1.0.33

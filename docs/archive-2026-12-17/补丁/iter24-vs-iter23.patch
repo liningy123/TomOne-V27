@@ -1,0 +1,138 @@
+diff -ruN --exclude=build-tom --exclude=managed_components --exclude=unused_components_backup --exclude=*.bin /tmp/iter23src/esp32/main/tom_display.c /Users/mac/WorkBuddy/2026-12-16-11-17-35/muse-src-iter19/esp32/main/tom_display.c
+--- /tmp/iter23src/esp32/main/tom_display.c	2026-12-17 09:41:36
++++ /Users/mac/WorkBuddy/2026-12-16-11-17-35/muse-src-iter19/esp32/main/tom_display.c	2026-12-17 09:48:14
+@@ -723,46 +723,6 @@
+     ESP_LOGI(TAG, "game: press -> turn clockwise");
+ }
+ 
+-/* Keep only CJK ideographs, dropping spaces and punctuation the ASR adds
+- * ("眼镜。" / "幻睛。 幻影。" / "换眼镜，"). Returns the character count
+- * written to out (always NUL-terminated). */
+-static int phrase_cjk_only(const char *text, char *out, size_t cap) {
+-    size_t bytes = 0;
+-    int chars = 0;
+-    if (!cap) return 0;
+-    out[0] = '\0';
+-    const unsigned char *p = (const unsigned char *)text;
+-    while (p && *p) {
+-        unsigned cp = *p;
+-        size_t len = 1;
+-        if (cp < 0x80) {
+-            len = 1;
+-        } else if ((cp & 0xE0) == 0xC0) {
+-            cp &= 0x1F; len = 2;
+-        } else if ((cp & 0xF0) == 0xE0) {
+-            cp &= 0x0F; len = 3;
+-        } else if ((cp & 0xF8) == 0xF0) {
+-            cp &= 0x07; len = 4;
+-        } else {
+-            p++; continue;
+-        }
+-        bool ok = true;
+-        for (size_t i = 1; i < len; i++) {
+-            if (!p[i] || (p[i] & 0xC0) != 0x80) { ok = false; break; }
+-            cp = (cp << 6) | (p[i] & 0x3F);
+-        }
+-        if (!ok) { p++; continue; }
+-        if (cp >= 0x4E00 && cp <= 0x9FFF && bytes + len < cap) {
+-            memcpy(out + bytes, p, len);
+-            bytes += len;
+-            chars++;
+-        }
+-        p += len;
+-    }
+-    out[bytes] = '\0';
+-    return chars;
+-}
+-
+ int tom_display_voice_phrase(const char *text) {
+     if (!text) return 0;
+     /* iter4 variants: 谈吃蛇/贪食蛇 are the usual ASR mis-hearings,
+@@ -774,41 +734,16 @@
+         ESP_LOGI(TAG, "voice phrase: start snake");
+         return 3;
+     }
+-    /* 换眼镜 (glasses) is the classic mis-hearing; 換眼睛/換眼鏡 are
+-     * the traditional forms. ("换眼" alone already substring-matches
+-     * 换眼镜, kept explicit for the next reader.) */
+-    bool eye = strstr(text, "换眼睛") || strstr(text, "換眼睛") ||
+-               strstr(text, "换眼镜") || strstr(text, "換眼鏡") ||
+-               strstr(text, "换个眼睛") || strstr(text, "换眼");
+-    if (!eye) {
+-        /* iter12: on-device ASR often drops the first syllable 换 (logs:
+-         * "眼镜。" "眼睛。" "幻睛。 幻影。" "幻音，"), so accept those
+-         * variants only when they are the whole (punctuation-stripped)
+-         * short command, so ordinary chat about eyes never flips the skin. */
+-        char clean[64];
+-        int nchar = phrase_cjk_only(text, clean, sizeof(clean));
+-        if (nchar >= 1 && nchar <= 8) {
+-            if ((strstr(clean, "换") || strstr(clean, "換")) &&
+-                (strstr(clean, "眼") || strstr(clean, "镜") ||
+-                 strstr(clean, "鏡"))) {
+-                eye = true;
+-            } else if (nchar <= 4) {
+-                static const char *const short_eye[] = {
+-                    "眼镜", "眼睛", "眼鏡", "眼晴", "眼镜儿", "眼睛儿",
+-                    "幻睛", "幻影", "幻音", "幻睛幻影",
+-                    /* iter23: ASR variants actually seen on iter21
+-                     * (09:36:35 "快。", 09:36:50 "快眼。", 09:37:03 "眼。"
+-                     * for a 换眼镜 attempt): accept the whole short
+-                     * utterance only, never a substring of chat. */
+-                    "快眼", "快眼镜", "眼", "快", "换",
+-                };
+-                for (size_t i = 0; i < sizeof(short_eye) / sizeof(short_eye[0]); i++) {
+-                    if (strcmp(clean, short_eye[i]) == 0) eye = true;
+-                }
+-            }
+-        }
+-    }
+-    if (eye) {
++    /* iter24: explicit eye command only. Dogfood-feedback: triggering on a
++     * single mis-heard character ("眼"/"快"/"换") is wrong -- the priority
++     * is hearing the full phrase correctly, not guessing from one word.
++     * Accepted: 换眼镜 / 换眼睛 / 換眼鏡 / 換眼睛 / 换个眼镜 / 换个眼睛 /
++     * 换一副眼镜 / 换眼 (and the 換 traditional forms). */
++    if (strstr(text, "换眼镜") || strstr(text, "換眼鏡") ||
++        strstr(text, "换眼睛") || strstr(text, "換眼睛") ||
++        strstr(text, "换个眼镜") || strstr(text, "换个眼睛") ||
++        strstr(text, "换一副眼镜") || strstr(text, "换眼") ||
++        strstr(text, "換眼")) {
+         int s = (atomic_load(&s_style) + 1) % STYLE_COUNT;
+         atomic_store(&s_style, s);
+         atomic_store(&s_style_dirty, true);
+diff -ruN --exclude=build-tom --exclude=managed_components --exclude=unused_components_backup --exclude=*.bin /tmp/iter23src/esp32/main/voice_board_tom_v27.c /Users/mac/WorkBuddy/2026-12-16-11-17-35/muse-src-iter19/esp32/main/voice_board_tom_v27.c
+--- /tmp/iter23src/esp32/main/voice_board_tom_v27.c	2026-12-17 09:07:27
++++ /Users/mac/WorkBuddy/2026-12-16-11-17-35/muse-src-iter19/esp32/main/voice_board_tom_v27.c	2026-12-17 09:48:14
+@@ -111,7 +111,7 @@
+  * the low end of the 300-500 ms range: it covers the room/codec
+  * echo tail while keeping the replay segment (<=320 ms) able to
+  * contain an onset spoken the moment the cat stops. */
+-#define TOM_GUARD_TAIL_US 120000 /* iter19: tail after audible end before mic reopens */
++#define TOM_GUARD_TAIL_US 20000 /* iter24: 20 ms only -- 120 ms ate the first syllable/word of speech starting right as playback stops */
+ #define TOM_AMP_OFF_HOLD_US 120000   /* iter19: unused tail hold */
+ #define TOM_BUSY_FRESH_US 200000     /* iter13: TOMS reply older than this is not trusted (diagnostic only in iter14) */
+ /* iter14 pre-roll: 400 ms ring kept while guard closed, replay at
+@@ -757,11 +757,14 @@
+  * 120 ms room tail. voice.c withholds uplink frames only while this is
+  * true; the mic itself is never zeroed or replayed. */
+ bool tom_voice_playback_active(void) {
++    /* iter24: the SPI-anchored playout end (last PUSH_PCM completion + its
++     * queued samples) is the real sonic end; the virtual board cursor is
++     * only a fallback. Prefer anchored so the gate doesn't stay shut on an
++     * over-estimate and eat the first syllable of the next utterance. */
+     int64_t now = esp_timer_get_time();
+-    int64_t end = atomic_load(&s_audible_until_us);
+     int64_t anchored = tom_spi_audible_end_us();
+-    if (anchored && anchored < now + 1500000 && anchored > end)
+-        end = anchored;
++    int64_t end = (anchored && anchored > now - 2000000)
++                      ? anchored : atomic_load(&s_audible_until_us);
+     return end && now < end + TOM_GUARD_TAIL_US;
+ }
+ 
+diff -ruN --exclude=build-tom --exclude=managed_components --exclude=unused_components_backup --exclude=*.bin /tmp/iter23src/esp32/version.txt /Users/mac/WorkBuddy/2026-12-16-11-17-35/muse-src-iter19/esp32/version.txt
+--- /tmp/iter23src/esp32/version.txt	2026-12-17 09:41:45
++++ /Users/mac/WorkBuddy/2026-12-16-11-17-35/muse-src-iter19/esp32/version.txt	2026-12-17 09:48:23
+@@ -1 +1 @@
+-1.0.34
++1.0.35

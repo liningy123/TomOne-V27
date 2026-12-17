@@ -1,0 +1,93 @@
+diff -ruN --exclude=build-tom --exclude=managed_components --exclude=unused_components_backup --exclude=*.bin /tmp/iter13src/esp32/main/tom_mic_dsp.h /Users/mac/WorkBuddy/2026-12-16-11-17-35/muse-src-iter12/esp32/main/tom_mic_dsp.h
+--- /tmp/iter13src/esp32/main/tom_mic_dsp.h	2026-12-15 13:49:08
++++ /Users/mac/WorkBuddy/2026-12-16-11-17-35/muse-src-iter12/esp32/main/tom_mic_dsp.h	2026-12-16 12:27:56
+@@ -1,4 +1,6 @@
+ /* Mic DSP for Talking Tom V27 (iter4; gain iter5 1.0x, iter7 0.5x call /
++ * iter14 2.0x call to match the Xiaozhi TomOne reference;
++ * iter14 2.0x call to match the Xiaozhi TomOne reference;
+  * 1.0x wake with soft clipping): 50 Hz hum cancellation, 220 Hz
+  * high-pass, gain with a tanh soft-clip knee, and an optional noise
+  * gate.
+@@ -56,9 +58,10 @@
+ #include <string.h>
+ 
+ #define TOM_MIC_DSP_HUM_LEN 320 /* one 50 Hz period at 16 kHz */
+-/* iter7 output gains (see header): call uplink halved for headroom,
++/* output gains (see header): iter14 call = 2.0x like the reference
++ * TomOne codec (was 0.5x, 12 dB quieter, which starved the ASR),
+  * wake feed kept at the level the detector was tuned/verified at. */
+-#define TOM_MIC_GAIN_CALL 0.5f
++#define TOM_MIC_GAIN_CALL 2.0f
+ #define TOM_MIC_GAIN_WAKE 1.0f
+ /* Soft-clip knee, same value/shape as the iter6 downlink gain. */
+ #define TOM_MIC_SOFTCLIP_THRESHOLD 24000.0f
+@@ -129,7 +132,7 @@
+         d->s2_x2 = d->s2_x1; d->s2_x1 = y1;
+         d->s2_y2 = d->s2_y1; d->s2_y1 = y2;
+ 
+-        float out = y2 * gain; /* iter7: 0.5x call / 1.0x wake */
++        float out = y2 * gain; /* iter14: 2.0x call / 1.0x wake */
+         float a = out < 0.0f ? -out : out;
+         if (a > TOM_MIC_SOFTCLIP_THRESHOLD) {
+             /* tanh knee (iter6 downlink shape): compresses smoothly
+diff -ruN --exclude=build-tom --exclude=managed_components --exclude=unused_components_backup --exclude=*.bin /tmp/iter13src/esp32/main/voice_board_tom_v27.c /Users/mac/WorkBuddy/2026-12-16-11-17-35/muse-src-iter12/esp32/main/voice_board_tom_v27.c
+--- /tmp/iter13src/esp32/main/voice_board_tom_v27.c	2026-12-16 11:54:08
++++ /Users/mac/WorkBuddy/2026-12-16-11-17-35/muse-src-iter12/esp32/main/voice_board_tom_v27.c	2026-12-16 12:27:40
+@@ -105,16 +105,11 @@
+ static int64_t s_ramp_start_us;
+ static int s_post_release_chunks; /* >=0: real chunks since release (log first 3) */
+ 
+-/* iter6 downlink gain: dac_vol is already 100 and the measured TTS
+- * peak was 6660-12231 of 32767, so audible PCM gets +6 dB here, in
+- * the board's own decimated copy (the SDK buffer is never touched).
+- * Soft clipping above TOM_SPK_SOFTCLIP_THRESHOLD compresses smoothly
+- * toward full scale (tanh knee) instead of hard-clipping to a square
+- * wave; at 2.0x a 12231 peak lands at ~24462, barely into the knee.
+- * The silence decision always uses the PRE-gain peak, so keepalive
+- * silence can never be amplified into "audible" and re-arm the
+- * echo-guard self-lock. Tune TOM_SPK_GAIN next round if needed. */
+-#define TOM_SPK_GAIN 2.0f
++/* iter14: match the reference TomOne board: unity PCM to the Sonix
++ * (the old 2.0x = +6 dB software gain, on top of DAC volume 100, made
++ * the speaker far louder than Xiaozhi, stressing the small speaker
++ * with compression and feeding much more echo into the mic). */
++#define TOM_SPK_GAIN 1.0f
+ #define TOM_SPK_SOFTCLIP_THRESHOLD 24000.0f
+ static int16_t tom_spk_apply_gain(int16_t sample) {
+     float y = (float)sample * TOM_SPK_GAIN;
+@@ -291,7 +286,15 @@
+     if (!s_dsp_ready) { tom_mic_dsp_init(&s_dsp); s_dsp_ready = true; }
+     int64_t now = esp_timer_get_time();
+     int64_t guard_until = atomic_load(&s_guard_until_us);
+-    if (guard_until && now < guard_until) {
++    /* iter14: also hold the mic while the Sonix hardware still reports
++     * the speaker busy, like the reference TomOne guard. The estimated
++     * audible-finish deadline alone can expire while the DAC/buffer is
++     * still sounding the tail. Capped at 1.5 s past the last audible
++     * finish so a stale busy flag cannot mute the mic for long. */
++    int64_t last_fin = atomic_load(&s_last_audible_finish_us);
++    bool hw_tail = last_fin && now < last_fin + 1500000 &&
++                   tom_spi_speaker_busy();
++    if ((guard_until && now < guard_until) || hw_tail) {
+         if (!s_guard_closed) {
+             s_guard_closed = true;
+             s_guard_closed_since_us = now;
+@@ -317,9 +320,9 @@
+         if (now - last_guard_log_us >= 1000000) {
+             last_guard_log_us = now;
+             ESP_LOGI(TAG, "mic guard: zeroing (guard %lld ms left, "
+-                          "guard_chunks=%u)",
+-                     (long long)((guard_until - now) / 1000),
+-                     guard_chunks);
++                          "guard_chunks=%u, hw_tail=%d)",
++                     (long long)(guard_until > now ? (guard_until - now) / 1000 : 0),
++                     guard_chunks, (int)hw_tail);
+             guard_chunks = 0;
+         }
+         s_mic_diag.guard_reads++;
+diff -ruN --exclude=build-tom --exclude=managed_components --exclude=unused_components_backup --exclude=*.bin /tmp/iter13src/esp32/version.txt /Users/mac/WorkBuddy/2026-12-16-11-17-35/muse-src-iter12/esp32/version.txt
+--- /tmp/iter13src/esp32/version.txt	2026-12-16 12:14:12
++++ /Users/mac/WorkBuddy/2026-12-16-11-17-35/muse-src-iter12/esp32/version.txt	2026-12-16 12:27:56
+@@ -1 +1 @@
+-1.0.21
++1.0.22

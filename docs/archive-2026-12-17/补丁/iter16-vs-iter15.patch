@@ -1,0 +1,53 @@
+diff -ruN --exclude=build-tom --exclude=managed_components --exclude=unused_components_backup --exclude=*.bin /tmp/iter15src/esp32/main/tom_display.c /Users/mac/WorkBuddy/2026-12-16-11-17-35/muse-src-iter15/esp32/main/tom_display.c
+--- /tmp/iter15src/esp32/main/tom_display.c	2026-12-16 11:57:24
++++ /Users/mac/WorkBuddy/2026-12-16-11-17-35/muse-src-iter15/esp32/main/tom_display.c	2026-12-16 15:39:51
+@@ -186,20 +186,22 @@
+     send_skin(k_skin_names[style], why);
+ }
+ 
+-/* Restore the owner's saved eye skin from NVS "tom_cfg"/"skin" (e.g.
++/* iter16: Muse keeps its own skin in NVS "tom_cfg"/"muse_skin" so it never
++ * collides with XiaoZhi's "tom_cfg"/"skin" (shared key made the two slots
++ * overwrite each other's default eyes). Restore from "muse_skin" (e.g.
+  * PIXAR_CAT = the big-eyed cat; this slot's own persistence, see the
+  * claim-scope note above). MUST run on an internal-RAM stack (voice_init), because
+  * NVS disables the flash cache and the voice/display tasks have PSRAM stacks. */
+ void tom_display_prefetch_saved_style(void) {
+     nvs_handle_t h = 0;
+     if (nvs_open("tom_cfg", NVS_READONLY, &h) != ESP_OK) {
+-        ESP_LOGI(TAG, "no saved eye skin (tom_cfg/skin), keeping default %s",
++        ESP_LOGI(TAG, "no saved eye skin (tom_cfg/muse_skin), keeping default %s",
+                  k_style_names[atomic_load(&s_style)]);
+         return;
+     }
+     char buf[40] = {0};
+     size_t len = sizeof(buf);
+-    esp_err_t err = nvs_get_str(h, "skin", buf, &len);
++    esp_err_t err = nvs_get_str(h, "muse_skin", buf, &len);
+     nvs_close(h);
+     if (err != ESP_OK || !buf[0]) {
+         ESP_LOGI(TAG, "no saved eye skin, keeping default %s",
+@@ -213,7 +215,7 @@
+             return;
+         }
+     }
+-    ESP_LOGW(TAG, "saved eye skin %s not in Muse's 4 styles; keeping %s",
++    ESP_LOGW(TAG, "saved Muse skin %s not in Muse's 4 styles; keeping %s",
+              buf, k_style_names[atomic_load(&s_style)]);
+ }
+ 
+@@ -225,7 +227,7 @@
+     int style = (int)(intptr_t)arg;
+     nvs_handle_t h = 0;
+     if (nvs_open("tom_cfg", NVS_READWRITE, &h) == ESP_OK) {
+-        nvs_set_str(h, "skin", k_skin_names[style]);
++        nvs_set_str(h, "muse_skin", k_skin_names[style]);
+         nvs_commit(h);
+         nvs_close(h);
+     }
+diff -ruN --exclude=build-tom --exclude=managed_components --exclude=unused_components_backup --exclude=*.bin /tmp/iter15src/esp32/version.txt /Users/mac/WorkBuddy/2026-12-16-11-17-35/muse-src-iter15/esp32/version.txt
+--- /tmp/iter15src/esp32/version.txt	2026-12-16 15:28:53
++++ /Users/mac/WorkBuddy/2026-12-16-11-17-35/muse-src-iter15/esp32/version.txt	2026-12-16 15:39:51
+@@ -1 +1 @@
+-1.0.23
++1.0.24

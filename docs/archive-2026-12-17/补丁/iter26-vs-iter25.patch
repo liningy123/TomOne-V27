@@ -1,0 +1,120 @@
+diff -ruN --exclude=build-tom --exclude=managed_components --exclude=unused_components_backup --exclude=*.bin /tmp/iter25src/esp32/main/tom_frame_log.h /Users/mac/WorkBuddy/2026-12-16-11-17-35/muse-src-iter19/esp32/main/tom_frame_log.h
+--- /tmp/iter25src/esp32/main/tom_frame_log.h	2026-12-17 00:26:52
++++ /Users/mac/WorkBuddy/2026-12-16-11-17-35/muse-src-iter19/esp32/main/tom_frame_log.h	2026-12-17 10:12:49
+@@ -54,6 +54,10 @@
+ #define TOM_FRM_LOG_INIT(name) { .layer = (name), .hash = 2166136261u }
+ 
+ static inline void tom_frm_reset(tom_frm_log_t *f, const char *why) {
++    /* iter26: frame logging disabled -- 4 layers x ~16 UDP lines/s during
++     * speech stole CPU/Wi-Fi from the speaker path (Xiaozhi has no such
++     * logging and its speaker is clean). */
++    (void)f; (void)why; return;
+     if (f->fill > 0)
+         ESP_LOGI("tom.frm", "frm %s reset blk=%u fill=%d why=%s t_ms=%lld",
+                  f->layer, f->blk, f->fill, why,
+@@ -68,6 +72,7 @@
+  * counter (drops / underruns). Both are sampled at block completion. */
+ static inline void tom_frm_feed(tom_frm_log_t *f, const int16_t *pcm,
+                                 int n, long q, long x) {
++    (void)f; (void)pcm; (void)n; (void)q; (void)x; return;
+     for (int i = 0; i < n; i++) {
+         uint16_t v = (uint16_t)pcm[i];
+         f->hash ^= (uint8_t)(v & 0xFF);
+diff -ruN --exclude=build-tom --exclude=managed_components --exclude=unused_components_backup --exclude=*.bin /tmp/iter25src/esp32/main/tom_spi_min.c /Users/mac/WorkBuddy/2026-12-16-11-17-35/muse-src-iter19/esp32/main/tom_spi_min.c
+--- /tmp/iter25src/esp32/main/tom_spi_min.c	2026-12-17 09:07:33
++++ /Users/mac/WorkBuddy/2026-12-16-11-17-35/muse-src-iter19/esp32/main/tom_spi_min.c	2026-12-17 10:12:49
+@@ -1145,9 +1145,14 @@
+          * ~240 ms of lead anyway. What the limit buys is an
+          * interleaving point: mouth/stop/mic-poll/cmd all get a
+          * turn between speaker packets instead of after two. */
+-        if (pkt && pump_speaker_once(pkt) &&
+-            !atomic_load(&s_spk_stop_req))
+-            busy = true;
++        /* iter26: Xiaozhi pump_speaker_once() twice up front so the Sonix
++         * queue gets drained in 200 ms packets and never sits one short
++         * packet away from underrun. busy only when a second full packet
++         * remains (exact Xiaozhi loop shape). */
++        if (pkt && pump_speaker_once(pkt)) {
++            if (!atomic_load(&s_spk_stop_req) && pump_speaker_once(pkt))
++                busy = true;
++        }
+         /* iter12: underrun silence-fill / expiry STOP (see
+          * spk_fill_if_due). Runs even on the busy path's loop so a
+          * draining Sonix queue is topped up before it empties; the
+diff -ruN --exclude=build-tom --exclude=managed_components --exclude=unused_components_backup --exclude=*.bin /tmp/iter25src/esp32/main/voice.c /Users/mac/WorkBuddy/2026-12-16-11-17-35/muse-src-iter19/esp32/main/voice.c
+--- /tmp/iter25src/esp32/main/voice.c	2026-12-17 10:02:57
++++ /Users/mac/WorkBuddy/2026-12-16-11-17-35/muse-src-iter19/esp32/main/voice.c	2026-12-17 10:12:49
+@@ -593,7 +593,7 @@
+     tom_frm_reset(&frm_dec, "call_start");
+     bool diag_utt_audible = false, diag_tail_padded = true;
+     diag_snapshot(&diag_base);
+-    ESP_LOGI(TAG, "diag cfg: iter25 xiaozhi-mic-port mic_gain=2.0(clamp) wake_gain=3.0 gate_hold=0 rel=0.78 spk_gain=1.0 "
++    ESP_LOGI(TAG, "diag cfg: iter26 xiaozhi-audio-port mic_gain=2.0(clamp) wake_gain=3.0 gate_hold=0 rel=0.78 spk_gain=1.0 chunk=60ms "
+                   "prebuffer=0 rebuffer=0 amp_tail=0 pregain_lead=240ms "
+                   "amp_session=hold uplink_gate=playback+120ms no_preroll "
+                   "no_fillstop frm=dec/ply/brd/spi t_ms=%lld",
+@@ -1409,7 +1409,8 @@
+     // instead of starving; the voice task still yields constantly
+     // (mic_read delays, queue waits), so the player is not
+     // expected to suffer. Revert to 4 if playback stutters.
+-    if (xTaskCreateWithCaps(voice_task, "voice", 4096 + MG_VOICE_ENCODER_STACK, NULL, 5, NULL, MALLOC_CAP_SPIRAM) != pdPASS) {
++    /* iter26: pin to core 1 (Xiaozhi audio_input placement) like player+SPI. */
++    if (xTaskCreatePinnedToCoreWithCaps(voice_task, "voice", 4096 + MG_VOICE_ENCODER_STACK, NULL, 5, NULL, 1, MALLOC_CAP_SPIRAM) != pdPASS) {
+         ESP_LOGE(TAG, "failed to start voice chat");
+         return;
+     }
+diff -ruN --exclude=build-tom --exclude=managed_components --exclude=unused_components_backup --exclude=*.bin /tmp/iter25src/esp32/main/voice_board_tom_v27.c /Users/mac/WorkBuddy/2026-12-16-11-17-35/muse-src-iter19/esp32/main/voice_board_tom_v27.c
+--- /tmp/iter25src/esp32/main/voice_board_tom_v27.c	2026-12-17 09:48:14
++++ /Users/mac/WorkBuddy/2026-12-16-11-17-35/muse-src-iter19/esp32/main/voice_board_tom_v27.c	2026-12-17 10:12:49
+@@ -665,7 +665,10 @@
+         size_t chunk = mono_n - done < 320 ? mono_n - done : 320;
+         int chunk_peak = 0;
+         for (size_t i = 0; i < chunk; i++) {
+-            mono[i] = (int16_t)(frames[((done + i) * 3) * 2] >> 16);
++            /* iter26: upsample() maps original sample cur to frame 3i+2
++             * (frames 3i and 3i+1 are interpolations). Taking frame 3i read
++             * (2*prev+cur)/3 and low-passed every word; take 3i+2. */
++            mono[i] = (int16_t)(frames[((done + i) * 3 + 2) * 2] >> 16);
+             int a = mono[i] < 0 ? -mono[i] : mono[i];
+             if (a > chunk_peak) chunk_peak = a;
+         }
+diff -ruN --exclude=build-tom --exclude=managed_components --exclude=unused_components_backup --exclude=*.bin /tmp/iter25src/esp32/main/voice_player.c /Users/mac/WorkBuddy/2026-12-16-11-17-35/muse-src-iter19/esp32/main/voice_player.c
+--- /tmp/iter25src/esp32/main/voice_player.c	2026-12-17 09:09:19
++++ /Users/mac/WorkBuddy/2026-12-16-11-17-35/muse-src-iter19/esp32/main/voice_player.c	2026-12-17 10:12:49
+@@ -83,7 +83,7 @@
+ #define AMP_TAIL_MS       120
+ #endif
+ // Samples moved to I2S per write: 20 ms.
+-#define CHUNK_SAMPLES     (VOICE_PLAYER_RATE / 50)
++#define CHUNK_SAMPLES     (VOICE_PLAYER_RATE * 60 / 1000) /* iter26: 60 ms = Xiaozhi write chunk */
+ 
+ #define BIT_IDLE          BIT0
+ 
+@@ -134,7 +134,7 @@
+         int16_t last = 0;
+         while (s_active) {
+             size_t got = xStreamBufferReceive(s_buf, in, CHUNK_SAMPLES * sizeof(int16_t),
+-                                              pdMS_TO_TICKS(20));
++                                              pdMS_TO_TICKS(40));
+             if (got < sizeof(int16_t)) {
+                 // Out of audio: done if the reply is complete, otherwise the
+                 // DMA plays silence until more arrives.
+@@ -174,8 +174,10 @@
+     // Above the network tasks, so playback keeps up while replies download.
+     // Buffers and stack in PSRAM (it never touches flash): pairing needs an
+     // 8 KB internal block for its TLS task.
+-    if (xTaskCreateWithCaps(player_task, "voice_play", 3072, NULL, 5, &s_task,
+-                            MALLOC_CAP_SPIRAM) != pdPASS) {
++    /* iter26: pin to core 1, prio 4 (Xiaozhi audio_output task's placement)
++     * so Wi-Fi/core 0 load cannot delay speaker pushes. */
++    if (xTaskCreatePinnedToCoreWithCaps(player_task, "voice_play", 3072, NULL, 4,
++                                        &s_task, 1, MALLOC_CAP_SPIRAM) != pdPASS) {
+         return ESP_ERR_NO_MEM;
+     }
+     return ESP_OK;
+diff -ruN --exclude=build-tom --exclude=managed_components --exclude=unused_components_backup --exclude=*.bin /tmp/iter25src/esp32/version.txt /Users/mac/WorkBuddy/2026-12-16-11-17-35/muse-src-iter19/esp32/version.txt
+--- /tmp/iter25src/esp32/version.txt	2026-12-17 10:02:57
++++ /Users/mac/WorkBuddy/2026-12-16-11-17-35/muse-src-iter19/esp32/version.txt	2026-12-17 10:12:49
+@@ -1 +1 @@
+-1.0.36
++1.0.37

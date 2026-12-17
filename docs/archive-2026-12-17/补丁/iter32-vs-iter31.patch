@@ -1,0 +1,44 @@
+diff -ruN --exclude=build-tom --exclude=managed_components --exclude=unused_components_backup --exclude=*.bin /tmp/iter31src/esp32/main/voice.c /Users/mac/WorkBuddy/2026-12-16-11-17-35/muse-src-iter19/esp32/main/voice.c
+--- /tmp/iter31src/esp32/main/voice.c	2026-12-17 11:52:38
++++ /Users/mac/WorkBuddy/2026-12-16-11-17-35/muse-src-iter19/esp32/main/voice.c	2026-12-17 12:16:36
+@@ -593,7 +593,7 @@
+     tom_frm_reset(&frm_dec, "call_start");
+     bool diag_utt_audible = false, diag_tail_padded = true;
+     diag_snapshot(&diag_base);
+-    ESP_LOGI(TAG, "diag cfg: iter31 guard-tail120 mic_gain=2.0(clamp) wake_gain=3.0 gate_hold=0 rel=0.78 spk_gain=1.0 chunk=60ms "
++    ESP_LOGI(TAG, "diag cfg: iter32 keepalive-paced mic_gain=2.0(clamp) wake_gain=3.0 gate_hold=0 rel=0.78 spk_gain=1.0 chunk=60ms "
+                   "prebuffer=0 rebuffer=0 amp_tail=0 pregain_lead=240ms "
+                   "amp_session=hold uplink_gate=playback+120ms no_preroll "
+                   "no_fillstop frm=dec/ply/brd/spi t_ms=%lld",
+@@ -1048,15 +1048,24 @@
+                 reply_act_at = esp_timer_get_time();
+             if (dl_peak < 64 && voice_player_started() &&
+                 !tom_voice_playback_active()) {
++                /* iter32: feed keepalive silence into the player instead of
++                 * dropping it. The board discards the samples but still
++                 * advances its real-time pacing cursor, so a new reply
++                 * burst no longer starts from a reset cursor. */
++                silence_budget--;
++                if (silence_budget <= 0) break;
++                voice_player_write_try(pcm, n);
++                continue;
++            }
+ #else
+             if (dl_peak < 256 && voice_player_started() &&
+                 esp_timer_get_time() > gate.audible_until_us + 100000) {
+-#endif
+                 silence_budget--;
+                 early_drop++;
+                 if (silence_budget <= 0) break;
+                 continue;
+             }
++#endif
+             audible_budget--;
+             voice_player_write_try(pcm, n);
+             if (audible_budget <= 0) break;
+diff -ruN --exclude=build-tom --exclude=managed_components --exclude=unused_components_backup --exclude=*.bin /tmp/iter31src/esp32/version.txt /Users/mac/WorkBuddy/2026-12-16-11-17-35/muse-src-iter19/esp32/version.txt
+--- /tmp/iter31src/esp32/version.txt	2026-12-17 11:52:41
++++ /Users/mac/WorkBuddy/2026-12-16-11-17-35/muse-src-iter19/esp32/version.txt	2026-12-17 12:14:49
+@@ -1 +1 @@
+-1.0.42
++1.0.43

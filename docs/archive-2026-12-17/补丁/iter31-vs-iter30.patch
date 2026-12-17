@@ -1,0 +1,30 @@
+diff -ruN --exclude=build-tom --exclude=managed_components --exclude=unused_components_backup --exclude=*.bin /tmp/iter30src/esp32/main/voice.c /Users/mac/WorkBuddy/2026-12-16-11-17-35/muse-src-iter19/esp32/main/voice.c
+--- /tmp/iter30src/esp32/main/voice.c	2026-12-17 11:29:26
++++ /Users/mac/WorkBuddy/2026-12-16-11-17-35/muse-src-iter19/esp32/main/voice.c	2026-12-17 11:52:38
+@@ -593,7 +593,7 @@
+     tom_frm_reset(&frm_dec, "call_start");
+     bool diag_utt_audible = false, diag_tail_padded = true;
+     diag_snapshot(&diag_base);
+-    ESP_LOGI(TAG, "diag cfg: iter30 paced-downlink mic_gain=2.0(clamp) wake_gain=3.0 gate_hold=0 rel=0.78 spk_gain=1.0 chunk=60ms "
++    ESP_LOGI(TAG, "diag cfg: iter31 guard-tail120 mic_gain=2.0(clamp) wake_gain=3.0 gate_hold=0 rel=0.78 spk_gain=1.0 chunk=60ms "
+                   "prebuffer=0 rebuffer=0 amp_tail=0 pregain_lead=240ms "
+                   "amp_session=hold uplink_gate=playback+120ms no_preroll "
+                   "no_fillstop frm=dec/ply/brd/spi t_ms=%lld",
+diff -ruN --exclude=build-tom --exclude=managed_components --exclude=unused_components_backup --exclude=*.bin /tmp/iter30src/esp32/main/voice_board_tom_v27.c /Users/mac/WorkBuddy/2026-12-16-11-17-35/muse-src-iter19/esp32/main/voice_board_tom_v27.c
+--- /tmp/iter30src/esp32/main/voice_board_tom_v27.c	2026-12-17 10:12:49
++++ /Users/mac/WorkBuddy/2026-12-16-11-17-35/muse-src-iter19/esp32/main/voice_board_tom_v27.c	2026-12-17 11:52:34
+@@ -111,7 +111,7 @@
+  * the low end of the 300-500 ms range: it covers the room/codec
+  * echo tail while keeping the replay segment (<=320 ms) able to
+  * contain an onset spoken the moment the cat stops. */
+-#define TOM_GUARD_TAIL_US 20000 /* iter24: 20 ms only -- 120 ms ate the first syllable/word of speech starting right as playback stops */
++#define TOM_GUARD_TAIL_US 120000 /* iter31: 120 ms post-playback zero-frame guard. iter24 cut this to 20 ms because 120 ms ate the first syllable -- but that was the pre-iter25 hard gate, which broke the uplink stream. Since iter25 the gate sends zero frames (continuous VAD framing), so a longer tail no longer swallows onsets; it covers the 240 ms Sonix cushion tail + room echo that 2.0x mic gain was picking up. */
+ #define TOM_AMP_OFF_HOLD_US 120000   /* iter19: unused tail hold */
+ #define TOM_BUSY_FRESH_US 200000     /* iter13: TOMS reply older than this is not trusted (diagnostic only in iter14) */
+ /* iter14 pre-roll: 400 ms ring kept while guard closed, replay at
+diff -ruN --exclude=build-tom --exclude=managed_components --exclude=unused_components_backup --exclude=*.bin /tmp/iter30src/esp32/version.txt /Users/mac/WorkBuddy/2026-12-16-11-17-35/muse-src-iter19/esp32/version.txt
+--- /tmp/iter30src/esp32/version.txt	2026-12-17 11:22:59
++++ /Users/mac/WorkBuddy/2026-12-16-11-17-35/muse-src-iter19/esp32/version.txt	2026-12-17 11:52:41
+@@ -1 +1 @@
+-1.0.41
++1.0.42

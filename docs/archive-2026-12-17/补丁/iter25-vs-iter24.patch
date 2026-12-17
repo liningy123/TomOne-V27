@@ -1,0 +1,93 @@
+diff -ruN --exclude=build-tom --exclude=managed_components --exclude=unused_components_backup --exclude=*.bin /tmp/iter24src/esp32/main/tom_mic_dsp.h /Users/mac/WorkBuddy/2026-12-16-11-17-35/muse-src-iter19/esp32/main/tom_mic_dsp.h
+--- /tmp/iter24src/esp32/main/tom_mic_dsp.h	2026-12-17 09:19:48
++++ /Users/mac/WorkBuddy/2026-12-16-11-17-35/muse-src-iter19/esp32/main/tom_mic_dsp.h	2026-12-17 10:02:57
+@@ -68,8 +68,8 @@
+  * still poor at 0.5x with pre_peak in range and hot~0, level is
+  * exonerated and the diag summary points elsewhere. Knee stays
+  * 24000 (soft limit only). Wake feed kept at 1.0x. */
+-#define TOM_MIC_GAIN_CALL 0.5f /* iter20: 2.0x saturated (pre_peak 115k-139k, hot thousands); 0.5x gave pre_peak 28-33k, hot ~0 */
+-#define TOM_MIC_GAIN_WAKE 1.0f
++#define TOM_MIC_GAIN_CALL 2.0f /* iter25: port Xiaozhi exactly (2.0x + hard clamp, no tanh) */
++#define TOM_MIC_GAIN_WAKE 3.0f /* iter25: Xiaozhi wake feed 3.0x */
+ /* Soft-clip knee, same value/shape as the iter6 downlink gain. */
+ #define TOM_MIC_SOFTCLIP_THRESHOLD 24000.0f
+ 
+@@ -165,14 +165,10 @@
+         float a = out < 0.0f ? -out : out;
+         if ((int)a > d->pre_peak) d->pre_peak = (int)a;
+         if (a > 30000.0f) d->hot_cnt++;
+-        if (a > TOM_MIC_SOFTCLIP_THRESHOLD) {
+-            /* tanh knee (iter6 downlink shape): compresses smoothly
+-             * toward, never past, full scale -- no hard clipping. */
+-            float head = 32767.0f - TOM_MIC_SOFTCLIP_THRESHOLD;
+-            a = TOM_MIC_SOFTCLIP_THRESHOLD +
+-                head * tanhf((a - TOM_MIC_SOFTCLIP_THRESHOLD) / head);
+-            out = out < 0.0f ? -a : a;
+-        }
++        /* iter25: Xiaozhi TomOne Read() does a plain clamp, not a tanh
++         * knee: out = y2*2.0f; clamp to [-32768, 32767]. Ported verbatim. */
++        if (out > 32767.0f) out = 32767.0f;
++        else if (out < -32768.0f) out = -32768.0f;
+         pcm[i] = (int16_t)out;
+         /* Reference-scale energy (2.0x) for floor/gate thresholds:
+          * unchanged from iter4 so the gate opens at the same voice
+@@ -212,13 +208,14 @@
+      * last above-thresh frame, then decay 0.86/frame (~120 ms
+      * to near the floor). Echo protection is the board guard's
+      * job, not this gate's; instant attack is unchanged. */
+-    if (frame_rms >= thresh) d->gate_hold = 10; /* 200 ms @ 20 ms */
+-    float target = (frame_rms >= thresh || d->gate_hold > 0) ? 1.0f : 0.18f;
+-    if (d->gate_hold > 0) d->gate_hold--;
++    /* iter25: Xiaozhi gate verbatim: no hold, instant attack, target 0.18x
++     * below threshold, release gate_gain = gate_gain*0.78 + target*0.22
++     * (~60 ms). (iter16's 200 ms hold / 0.86 release was Muse's own.) */
++    float target = (frame_rms >= thresh) ? 1.0f : 0.18f;
+     if (target > d->gate_gain)
+         d->gate_gain = 1.0f; /* instant attack: never clip an onset */
+     else
+-        d->gate_gain = d->gate_gain * 0.86f + target * 0.14f;
++        d->gate_gain = d->gate_gain * 0.78f + target * 0.22f;
+     if (d->gate_gain < 0.99f) {
+         for (int i = 0; i < n; i++)
+             pcm[i] = (int16_t)((float)pcm[i] * d->gate_gain);
+diff -ruN --exclude=build-tom --exclude=managed_components --exclude=unused_components_backup --exclude=*.bin /tmp/iter24src/esp32/main/voice.c /Users/mac/WorkBuddy/2026-12-16-11-17-35/muse-src-iter19/esp32/main/voice.c
+--- /tmp/iter24src/esp32/main/voice.c	2026-12-17 09:24:02
++++ /Users/mac/WorkBuddy/2026-12-16-11-17-35/muse-src-iter19/esp32/main/voice.c	2026-12-17 10:02:57
+@@ -593,7 +593,7 @@
+     tom_frm_reset(&frm_dec, "call_start");
+     bool diag_utt_audible = false, diag_tail_padded = true;
+     diag_snapshot(&diag_base);
+-    ESP_LOGI(TAG, "diag cfg: iter20 xiaozhi-pipe mic_gain=0.5 spk_gain=1.0 "
++    ESP_LOGI(TAG, "diag cfg: iter25 xiaozhi-mic-port mic_gain=2.0(clamp) wake_gain=3.0 gate_hold=0 rel=0.78 spk_gain=1.0 "
+                   "prebuffer=0 rebuffer=0 amp_tail=0 pregain_lead=240ms "
+                   "amp_session=hold uplink_gate=playback+120ms no_preroll "
+                   "no_fillstop frm=dec/ply/brd/spi t_ms=%lld",
+@@ -691,7 +691,21 @@
+          * not actually playing (playback_active includes a 120 ms room
+          * tail). While Muse speaks, live mic frames are simply not sent;
+          * nothing is zero-filled, replayed or pre-buffered. */
+-        if (got && !muted && live && !hung_up && !playback_active) {
++        if (got && !muted && live && !hung_up && playback_active) {
++            /* iter25 (Xiaozhi port): during speaker playback/tail keep the
++             * realtime uplink stream CONTINUOUS with zeroed frames (Xiaozhi
++             * Read returns zeros under its guard) instead of appending
++             * nothing. A multi-second gap in input_audio_buffer.append
++             * leaves the server VAD without silence framing and eats the
++             * first syllable/word when speech resumes. Live frames are
++             * withheld (counted below); zeros are what the server hears. */
++            static const int16_t kSilence[CAPTURE_CHUNK] = {0};
++            (void)muse_voice_call_audio(kSilence, got);
++            up_withheld++;
++#if CONFIG_HOMEHUB_VOICE_BOARD_TOM_V27
++            diag_acc.withheld += (unsigned)got;
++#endif
++        } else if (got && !muted && live && !hung_up) {
+             bool accepted = muse_voice_call_audio(chunk, got);
+             up_chunks++;
+             up_frames += (unsigned)got;
+diff -ruN --exclude=build-tom --exclude=managed_components --exclude=unused_components_backup --exclude=*.bin /tmp/iter24src/esp32/version.txt /Users/mac/WorkBuddy/2026-12-16-11-17-35/muse-src-iter19/esp32/version.txt
+--- /tmp/iter24src/esp32/version.txt	2026-12-17 09:48:23
++++ /Users/mac/WorkBuddy/2026-12-16-11-17-35/muse-src-iter19/esp32/version.txt	2026-12-17 10:02:57
+@@ -1 +1 @@
+-1.0.35
++1.0.36

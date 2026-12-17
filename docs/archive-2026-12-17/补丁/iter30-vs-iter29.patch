@@ -1,0 +1,44 @@
+diff -ruN --exclude=build-tom --exclude=managed_components --exclude=unused_components_backup --exclude=*.bin /tmp/iter29src/esp32/main/tom_mic_dsp.h /Users/mac/WorkBuddy/2026-12-16-11-17-35/muse-src-iter19/esp32/main/tom_mic_dsp.h
+--- /tmp/iter29src/esp32/main/tom_mic_dsp.h	2026-12-17 11:00:25
++++ /Users/mac/WorkBuddy/2026-12-16-11-17-35/muse-src-iter19/esp32/main/tom_mic_dsp.h	2026-12-17 11:29:23
+@@ -68,7 +68,7 @@
+  * still poor at 0.5x with pre_peak in range and hot~0, level is
+  * exonerated and the diag summary points elsewhere. Knee stays
+  * 24000 (soft limit only). Wake feed kept at 1.0x. */
+-#define TOM_MIC_GAIN_CALL 1.5f /* iter29: midpoint between 2.0x (best ASR in A/B, but pre_peak 105k-124k) and 0.5x (clean 27-32k, ASR worse) */
++#define TOM_MIC_GAIN_CALL 2.0f /* iter30: back to iter27/Xiaozhi (2.0x + hard clamp); 2.0x had the best transcription in the 2.0x/1.5x/0.5x A/B */
+ #define TOM_MIC_GAIN_WAKE 3.0f /* iter25: Xiaozhi wake feed 3.0x */
+ /* Soft-clip knee, same value/shape as the iter6 downlink gain. */
+ #define TOM_MIC_SOFTCLIP_THRESHOLD 24000.0f
+diff -ruN --exclude=build-tom --exclude=managed_components --exclude=unused_components_backup --exclude=*.bin /tmp/iter29src/esp32/main/voice.c /Users/mac/WorkBuddy/2026-12-16-11-17-35/muse-src-iter19/esp32/main/voice.c
+--- /tmp/iter29src/esp32/main/voice.c	2026-12-17 11:00:25
++++ /Users/mac/WorkBuddy/2026-12-16-11-17-35/muse-src-iter19/esp32/main/voice.c	2026-12-17 11:29:26
+@@ -593,7 +593,7 @@
+     tom_frm_reset(&frm_dec, "call_start");
+     bool diag_utt_audible = false, diag_tail_padded = true;
+     diag_snapshot(&diag_base);
+-    ESP_LOGI(TAG, "diag cfg: iter29 xiaozhi-audio-port mic_gain=1.5(clamp) wake_gain=3.0 gate_hold=0 rel=0.78 spk_gain=1.0 chunk=60ms "
++    ESP_LOGI(TAG, "diag cfg: iter30 paced-downlink mic_gain=2.0(clamp) wake_gain=3.0 gate_hold=0 rel=0.78 spk_gain=1.0 chunk=60ms "
+                   "prebuffer=0 rebuffer=0 amp_tail=0 pregain_lead=240ms "
+                   "amp_session=hold uplink_gate=playback+120ms no_preroll "
+                   "no_fillstop frm=dec/ply/brd/spi t_ms=%lld",
+@@ -983,7 +983,12 @@
+             if (voice_player_free_samples() < REPLY_CHUNK &&
+                 !muse_voice_call_flush_pending()) break;
+             bool flushed = false;
+-            size_t n = muse_voice_call_read(pcm, REPLY_CHUNK, &flushed);
++            /* iter30: use the SDK's paced reader (three 20 ms blocks) so a
++             * short downlink delivery gap is absorbed before it reaches the
++             * player, instead of starving it into a 40 ms empty poll. Flush
++             * semantics are unchanged: read_paced delegates to read() when a
++             * barge-in flush is pending. */
++            size_t n = muse_voice_call_read_paced(pcm, REPLY_CHUNK, &flushed);
+             if (flushed) {
+                 // The caller barged in: drop what the player still holds.
+                 // iter10: this begin can block on the player's
+diff -ruN --exclude=build-tom --exclude=managed_components --exclude=unused_components_backup --exclude=*.bin /tmp/iter29src/esp32/version.txt /Users/mac/WorkBuddy/2026-12-16-11-17-35/muse-src-iter19/esp32/version.txt
+--- /tmp/iter29src/esp32/version.txt	2026-12-17 11:00:25
++++ /Users/mac/WorkBuddy/2026-12-16-11-17-35/muse-src-iter19/esp32/version.txt	2026-12-17 11:22:59
+@@ -1 +1 @@
+-1.0.40
++1.0.41

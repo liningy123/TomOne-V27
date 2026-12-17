@@ -1,0 +1,21 @@
+diff -ruN --exclude=build-tom --exclude=managed_components --exclude=unused_components_backup --exclude=*.bin /tmp/iter22src/esp32/main/tom_display.c /Users/mac/WorkBuddy/2026-12-16-11-17-35/muse-src-iter19/esp32/main/tom_display.c
+--- /tmp/iter22src/esp32/main/tom_display.c	2026-12-17 09:24:02
++++ /Users/mac/WorkBuddy/2026-12-16-11-17-35/muse-src-iter19/esp32/main/tom_display.c	2026-12-17 09:41:36
+@@ -796,6 +796,11 @@
+                 static const char *const short_eye[] = {
+                     "眼镜", "眼睛", "眼鏡", "眼晴", "眼镜儿", "眼睛儿",
+                     "幻睛", "幻影", "幻音", "幻睛幻影",
++                    /* iter23: ASR variants actually seen on iter21
++                     * (09:36:35 "快。", 09:36:50 "快眼。", 09:37:03 "眼。"
++                     * for a 换眼镜 attempt): accept the whole short
++                     * utterance only, never a substring of chat. */
++                    "快眼", "快眼镜", "眼", "快", "换",
+                 };
+                 for (size_t i = 0; i < sizeof(short_eye) / sizeof(short_eye[0]); i++) {
+                     if (strcmp(clean, short_eye[i]) == 0) eye = true;
+diff -ruN --exclude=build-tom --exclude=managed_components --exclude=unused_components_backup --exclude=*.bin /tmp/iter22src/esp32/version.txt /Users/mac/WorkBuddy/2026-12-16-11-17-35/muse-src-iter19/esp32/version.txt
+--- /tmp/iter22src/esp32/version.txt	2026-12-17 09:32:56
++++ /Users/mac/WorkBuddy/2026-12-16-11-17-35/muse-src-iter19/esp32/version.txt	2026-12-17 09:41:45
+@@ -1 +1 @@
+-1.0.33
++1.0.34

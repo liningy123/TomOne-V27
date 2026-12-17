@@ -1,0 +1,722 @@
+diff -ruN --exclude=build-tom --exclude=managed_components --exclude=unused_components_backup --exclude=*.bin /tmp/m17src/esp32/main/tom_mic_dsp.h /Users/mac/WorkBuddy/2026-12-16-11-17-35/muse-src-iter19/esp32/main/tom_mic_dsp.h
+--- /tmp/m17src/esp32/main/tom_mic_dsp.h	2026-12-17 00:27:00
++++ /Users/mac/WorkBuddy/2026-12-16-11-17-35/muse-src-iter19/esp32/main/tom_mic_dsp.h	2026-12-17 09:06:36
+@@ -68,7 +68,7 @@
+  * still poor at 0.5x with pre_peak in range and hot~0, level is
+  * exonerated and the diag summary points elsewhere. Knee stays
+  * 24000 (soft limit only). Wake feed kept at 1.0x. */
+-#define TOM_MIC_GAIN_CALL 0.5f
++#define TOM_MIC_GAIN_CALL 2.0f
+ #define TOM_MIC_GAIN_WAKE 1.0f
+ /* Soft-clip knee, same value/shape as the iter6 downlink gain. */
+ #define TOM_MIC_SOFTCLIP_THRESHOLD 24000.0f
+diff -ruN --exclude=build-tom --exclude=managed_components --exclude=unused_components_backup --exclude=*.bin /tmp/m17src/esp32/main/tom_spi_min.c /Users/mac/WorkBuddy/2026-12-16-11-17-35/muse-src-iter19/esp32/main/tom_spi_min.c
+--- /tmp/m17src/esp32/main/tom_spi_min.c	2026-12-17 00:27:20
++++ /Users/mac/WorkBuddy/2026-12-16-11-17-35/muse-src-iter19/esp32/main/tom_spi_min.c	2026-12-17 09:07:33
+@@ -942,6 +942,12 @@
+  * fill is capped, bypasses the board/guard entirely, and ends in a
+  * STOP that leaves play state. Returns true if it exchanged. */
+ static bool spk_fill_if_due(uint8_t *pkt) {
++    /* iter19 (xiaozhi-style): silence-fill + expiry STOP disabled. Reply
++     * pauses are real silence pushed by the board, and the speaker stays in
++     * play state across sentences; only an explicit STOP (barge-in/hang-up)
++     * leaves play. */
++    (void)pkt;
++    return false;
+     static int64_t episode_key;      /* last_audible_push_us served */
+     static unsigned episode_frames;
+     static int64_t next_fill_us;
+diff -ruN --exclude=build-tom --exclude=managed_components --exclude=unused_components_backup --exclude=*.bin /tmp/m17src/esp32/main/tom_wakeword.h /Users/mac/WorkBuddy/2026-12-16-11-17-35/muse-src-iter19/esp32/main/tom_wakeword.h
+--- /tmp/m17src/esp32/main/tom_wakeword.h	2026-12-17 00:27:00
++++ /Users/mac/WorkBuddy/2026-12-16-11-17-35/muse-src-iter19/esp32/main/tom_wakeword.h	2026-12-17 09:07:33
+@@ -48,6 +48,7 @@
+  * torn down between sentences; tom_voice_amp_force_off is the
+  * real STOP for barge-in flush / hang-up. */
+ bool tom_voice_mic_hard_muted(void);
++bool tom_voice_playback_active(void); /* iter19: speaker actually playing (incl. tail) */
+ void tom_voice_amp_session_hold(bool on);
+ void tom_voice_amp_force_off(void);
+ void tom_voice_diag_take(unsigned *preroll_cnt, unsigned *preroll_ms,
+diff -ruN --exclude=build-tom --exclude=managed_components --exclude=unused_components_backup --exclude=*.bin /tmp/m17src/esp32/main/voice.c /Users/mac/WorkBuddy/2026-12-16-11-17-35/muse-src-iter19/esp32/main/voice.c
+--- /tmp/m17src/esp32/main/voice.c	2026-12-17 00:27:28
++++ /Users/mac/WorkBuddy/2026-12-16-11-17-35/muse-src-iter19/esp32/main/voice.c	2026-12-17 09:07:49
+@@ -379,14 +379,6 @@
+  * utterance goes quiet) so cloud VAD endpointing cannot clip the
+  * first/last syllable against a hard stream edge. Sent as a burst
+  * in queue order; append pacing may still spread it in wall time. */
+-#define DIAG_PAD_SAMPLES 3200 /* 200 ms @ 16 kHz */
+-static void diag_pad_inject(const char *which) {
+-    static const int16_t zeros[CAPTURE_CHUNK] = {0};
+-    for (int i = 0; i < DIAG_PAD_SAMPLES / CAPTURE_CHUNK; i++)
+-        muse_voice_call_audio(zeros, CAPTURE_CHUNK);
+-    ESP_LOGI(TAG, "diag pad %s 200ms t_ms=%lld", which,
+-             (long long)(esp_timer_get_time() / 1000));
+-}
+ #endif /* CONFIG_HOMEHUB_VOICE_BOARD_TOM_V27 */
+ 
+ // Full duplex only where the XMOS confirms echo cancellation; otherwise the
+@@ -406,9 +398,7 @@
+     static int16_t chunk[CAPTURE_CHUNK];
+     static int16_t pcm[REPLY_CHUNK];
+     char text[96] = "";
+-    muse_vc_gate_t gate;
+     bool duplex = call_full_duplex();
+-    muse_vc_gate_init(&gate, duplex, CALL_TAIL_US);
+     bool live = false, hung_up = false, ended = false;
+     bool standby_phrase = false;  // heard "进入待机": hang up to standby
+     bool phrase_reply_wait = false; // heard "换眼睛"/"贪吃蛇": let Muse's reply play, then standby
+@@ -489,13 +479,10 @@
+     tom_frm_reset(&frm_dec, "call_start");
+     bool diag_utt_audible = false, diag_tail_padded = true;
+     diag_snapshot(&diag_base);
+-    ESP_LOGI(TAG, "diag cfg: iter17 mic_gain=0.5 spk_gain=1.0 "
+-                  "preroll=%s pad=head200/tail0 amp_tail=cond150 "
+-                  "amp_session=hold guard_tail=300ms sdk_tail=300ms "
+-                  "hard_mute=on frm=dec/ply/brd/spi4096 "
+-                  "gate_hold=200ms fill_lead=160ms fill_max=240ms "
+-                  "stop_lead=60ms t_ms=%lld",
+-             tom_voice_preroll_enabled() ? "on" : "off",
++    ESP_LOGI(TAG, "diag cfg: iter19 xiaozhi-pipe mic_gain=2.0 spk_gain=1.0 "
++                  "prebuffer=0 rebuffer=0 amp_tail=0 pregain_lead=240ms "
++                  "amp_session=hold uplink_gate=playback+120ms no_preroll "
++                  "no_fillstop frm=dec/ply/brd/spi t_ms=%lld",
+              (long long)(esp_timer_get_time() / 1000));
+ #endif
+     /* iter10: once per call, so preemption hypotheses have the
+@@ -525,7 +512,8 @@
+          * board's own release flush (zero frame, kept) and ramp,
+          * contributing to swallowed first words. The board layer
+          * still flushes the echo captured across the boundary. */
+-        bool gate_open = muse_vc_gate_mic_open(&gate, now);
++        bool playback_active = tom_voice_playback_active();
++        bool gate_open = !playback_active;
+ #if CONFIG_HOMEHUB_VOICE_BOARD_TOM_V27
+         /* iter15 diag round boundaries + silence pads, before the
+          * uplink send so a head pad precedes the first real chunk
+@@ -561,10 +549,6 @@
+             diag_pending = true;
+             diag_pending_since = now;
+             diag_reply_seen = false;
+-            if (live && !hung_up) {
+-                diag_pad_inject("head");
+-                diag_acc.pad_head++; /* next round's head pad */
+-            }
+         }
+         diag_prev_gate_open = gate_open;
+         if (diag_pending && gate_open &&
+@@ -589,17 +573,11 @@
+          * pad_tail stays in the summary and should now read 0. */
+         (void)diag_tail_padded; (void)diag_last_audible_up;
+ #endif
+-#if CONFIG_HOMEHUB_VOICE_BOARD_TOM_V27
+-        /* iter17 hard mute: while playback or its 300 ms guard
+-         * tail runs, mic frames are withheld entirely -- they do
+-         * not go uplink even as the board's zeroed guard frames,
+-         * so no echo slice can be taken for a new utterance.
+-         * Withheld frames still count in withheld= below. */
+-        bool hard_muted = tom_voice_mic_hard_muted();
+-#else
+-        bool hard_muted = false;
+-#endif
+-        if (got && !muted && live && !hung_up && gate_open && !hard_muted) {
++        /* iter19 (xiaozhi-style): uplink is open whenever the speaker is
++         * not actually playing (playback_active includes a 120 ms room
++         * tail). While Muse speaks, live mic frames are simply not sent;
++         * nothing is zero-filled, replayed or pre-buffered. */
++        if (got && !muted && live && !hung_up && !playback_active) {
+             bool accepted = muse_voice_call_audio(chunk, got);
+             up_chunks++;
+             up_frames += (unsigned)got;
+@@ -704,14 +682,6 @@
+             case MUSE_VOICE_CALL_EV_READY:
+                 live = true;
+                 led_status_set_voice(LED_VOICE_LISTENING);
+-#if CONFIG_HOMEHUB_VOICE_BOARD_TOM_V27
+-                /* iter15: head pad at call live, before the first
+-                 * utterance (greeting reply will close round 1). */
+-                if (!hung_up) {
+-                    diag_pad_inject("head");
+-                    diag_acc.pad_head++;
+-                }
+-#endif
+                 break;
+             case MUSE_VOICE_CALL_EV_HEARD: {
+ #if CONFIG_HOMEHUB_VOICE_BOARD_TOM_V27
+@@ -921,7 +891,6 @@
+                 tom_voice_amp_force_off();
+                 tom_frm_reset(&frm_dec, "flush");
+ #endif
+-                muse_vc_gate_flush(&gate, now);
+             }
+             if (!n) break;
+             int dl_peak = 0;
+@@ -967,7 +936,7 @@
+             if (phrase_reply_wait && dl_peak >= 256)
+                 reply_act_at = esp_timer_get_time();
+             if (dl_peak < 64 && voice_player_started() &&
+-                esp_timer_get_time() > gate.audible_until_us + 100000) {
++                !tom_voice_playback_active()) {
+ #else
+             if (dl_peak < 256 && voice_player_started() &&
+                 esp_timer_get_time() > gate.audible_until_us + 100000) {
+@@ -978,13 +947,11 @@
+                 continue;
+             }
+             audible_budget--;
+-            int64_t queued = (int64_t)voice_player_queued() * 1000000 / VOICE_PLAYER_RATE;
+-            muse_vc_gate_playout(&gate, pcm, n, now, queued + CALL_SPEAKER_LAG_US);
+             voice_player_write_try(pcm, n);
+             if (audible_budget <= 0) break;
+         }
+         if (live) {
+-            led_status_set_voice(muse_vc_gate_mic_open(&gate, now) ? LED_VOICE_LISTENING : LED_VOICE_SPEAKING);
++            led_status_set_voice(tom_voice_playback_active() ? LED_VOICE_SPEAKING : LED_VOICE_LISTENING);
+         }
+         seg_down_ms += (uint32_t)((esp_timer_get_time() - down_t0) / 1000);
+     }
+diff -ruN --exclude=build-tom --exclude=managed_components --exclude=unused_components_backup --exclude=*.bin /tmp/m17src/esp32/main/voice_board_tom_v27.c /Users/mac/WorkBuddy/2026-12-16-11-17-35/muse-src-iter19/esp32/main/voice_board_tom_v27.c
+--- /tmp/m17src/esp32/main/voice_board_tom_v27.c	2026-12-17 00:27:20
++++ /Users/mac/WorkBuddy/2026-12-16-11-17-35/muse-src-iter19/esp32/main/voice_board_tom_v27.c	2026-12-17 09:07:27
+@@ -111,8 +111,8 @@
+  * the low end of the 300-500 ms range: it covers the room/codec
+  * echo tail while keeping the replay segment (<=320 ms) able to
+  * contain an onset spoken the moment the cat stops. */
+-#define TOM_GUARD_TAIL_US 300000
+-#define TOM_AMP_OFF_HOLD_US 300000   /* iter17: amp-off guard hold from now */
++#define TOM_GUARD_TAIL_US 120000 /* iter19: tail after audible end before mic reopens */
++#define TOM_AMP_OFF_HOLD_US 120000   /* iter19: unused tail hold */
+ #define TOM_BUSY_FRESH_US 200000     /* iter13: TOMS reply older than this is not trusted (diagnostic only in iter14) */
+ /* iter14 pre-roll: 400 ms ring kept while guard closed, replay at
+  * most the last 250 ms (onset segment) at release. PSRAM BSS. */
+@@ -160,7 +160,7 @@
+  * the replay to protect first words; the rise criterion still
+  * rejects decaying echo. Voice toggle ("打开预滚"/"关闭预滚")
+  * and the NVS seed below still override, RAM-only for voice. */
+-#define TOM_PREROLL_DEFAULT 1
++#define TOM_PREROLL_DEFAULT 0
+ static atomic_bool s_preroll_on = TOM_PREROLL_DEFAULT;
+ static unsigned s_replay_ms_total; /* replayed ms this call (diag) */
+ static unsigned s_would_cnt;       /* would-replay episodes (off arm) */
+@@ -521,162 +521,17 @@
+ }
+ 
+ size_t voice_board_mic_read(int16_t *pcm, size_t frames, int *peak) {
++    /* iter19 (xiaozhi-style): plain continuous 16 kHz capture -- no echo
++     * guard, no zeroing, no pre-roll capture/replay. The uplink gate lives
++     * in voice.c and only withholds frames while tom_voice_playback_active()
++     * reports actual speaker audio; every frame read here is live audio. */
+     if (peak) *peak = 0;
+     if (!atomic_load(&s_mic_on)) {
+         vTaskDelay(pdMS_TO_TICKS(20));
+         return 0;
+     }
+-    /* Echo guard: zero the mic until s_guard_until_us
+-     * (audible_finish + 120 ms iter14; maintained by
+-     * voice_board_speaker_write / amp-off), capturing the mic into
+-     * the pre-roll ring meanwhile. Never arm this on
+-     * tom_spi_speaker_busy(): silent keepalive playback kept busy
+-     * true forever and zeroed all real speech (self-lock, see top
+-     * of file). The SDK call gate runs its own 150 ms tail in
+-     * parallel (max, not sum). */
+     if (!s_dsp_ready) { tom_mic_dsp_init(&s_dsp); s_dsp_ready = true; }
+-    int64_t now = esp_timer_get_time();
+-    int64_t guard_until = atomic_load(&s_guard_until_us);
+-    /* iter12 guard anchor: s_guard_until_us is a virtual queue-clock
+-     * estimate made at ring-push time; the SPI task now also reports
+-     * the audible end anchored on the actual PUSH_PCM exchange
+-     * completion + samples queued ahead in the Sonix
+-     * (tom_spi_audible_end_us). Take the later of the two (+120 ms
+-     * tail on the anchored end, same as the virtual arm) so ring
+-     * transfer delay cannot release the guard into live echo.
+-     * Silence-fill never moves the anchored end, so fill cannot
+-     * extend the guard; amp-off flush clears it. Sanity cap: an
+-     * anchored end >1.5 s out is a stale estimate, ignore it rather
+-     * than risk a guard self-lock. */
+-    {
+-        int64_t audible_end = tom_spi_audible_end_us();
+-        if (audible_end && audible_end < now + 1500000) {
+-            int64_t anchored = audible_end + TOM_GUARD_TAIL_US;
+-            if (anchored > guard_until) guard_until = anchored;
+-        }
+-    }
+-    /* iter14: hardware-busy at expiry is diagnostic only. The
+-     * iter13 extension (hold while Sonix reports playing, cap
+-     * audible end + 800 ms) is removed -- it was part of the
+-     * strong-guard first-word swallowing. Count once per episode
+-     * if the Sonix still reports playing on a FRESH TOMS reply at
+-     * expiry, so a systematically late Sonix tail remains visible
+-     * in guard_rel (busy_diag_cnt) without holding the mic. */
+-    if (s_guard_closed && guard_until && now >= guard_until &&
+-        !s_busy_diag_counted) {
+-        s_busy_diag_counted = true;
+-        if (tom_spi_sonix_busy_fresh(now, TOM_BUSY_FRESH_US))
+-            s_busy_diag_cnt++;
+-    }
+-    if (guard_until && now < guard_until) {
+-        if (!s_guard_closed) {
+-            s_guard_closed = true;
+-            s_guard_closed_since_us = now;
+-            s_guard_flushed_samp = 0;
+-            s_preroll_pos = 0;
+-            s_preroll_total = 0;
+-            s_busy_diag_counted = false;
+-            s_replay_len = 0; /* stale replay never survives a reply */
+-            s_replay_pos = 0;
+-        }
+-        /* iter14: keep the guarded audio in the pre-roll ring
+-         * (was: flush/discard). Hum phase is advanced at release
+-         * by the non-replayed count. */
+-        tom_preroll_capture();
+-        s_guard_flushed_samp = s_preroll_total;
+-        memset(pcm, 0, frames * sizeof(int16_t));
+-        static int64_t last_guard_log_us;
+-        static unsigned guard_chunks;
+-        guard_chunks++;
+-        if (now - last_guard_log_us >= 1000000) {
+-            last_guard_log_us = now;
+-            ESP_LOGI(TAG, "mic guard: zeroing (guard %lld ms left, "
+-                          "guard_chunks=%u)",
+-                     (long long)((guard_until - now) / 1000),
+-                     guard_chunks);
+-            guard_chunks = 0;
+-        }
+-        s_mic_diag.guard_reads++;
+-        tom_mic_diag_maybe_log(now);
+-        vTaskDelay(pdMS_TO_TICKS(frames / 16 > 0 ? frames / 16 : 1));
+-        return frames;
+-    }
+-    if (s_guard_closed) {
+-        /* iter14 release: no flush, no zero frame, no ramp. Drain
+-         * the last guarded samples into pre-roll, decide the onset
+-         * replay (rise criterion, see tom_preroll_prepare_replay),
+-         * advance hum phase past everything not replayed, then
+-         * fall through: replay segment first (below), live audio
+-         * right after it, sample-continuous. */
+-        tom_preroll_capture();
+-        /* iter17: noise-gate state must not carry pre-reply gain
+-         * into the echo tail; slow release advances only on
+-         * non-playback frames (tom_mic_dsp_gate_reset). */
+-        tom_mic_dsp_gate_reset(&s_dsp);
+-        /* iter17: pre-roll on by default. Detection still
+-         * runs; off arm records would-replay and replays nothing,
+-         * so the uplink is plain live audio (iter10 behaviour). */
+-        bool preroll_on = atomic_load(&s_preroll_on);
+-        int detected = tom_preroll_prepare_replay(preroll_on);
+-        int replay = preroll_on ? detected : 0;
+-        if (!preroll_on && detected > 0) {
+-            s_would_cnt++;
+-            s_would_ms_total += (unsigned)(detected / 16);
+-        }
+-        uint32_t skipped = s_preroll_total > (uint32_t)replay
+-                               ? s_preroll_total - (uint32_t)replay : 0;
+-        tom_mic_dsp_skip(&s_dsp, (int)skipped);
+-        ESP_LOGI(TAG, "guard_rel held_ms=%lld flushed_samp=%lu "
+-                      "tail_pushed_samp=%u spk_last_peak=%d "
+-                      "busy_diag_cnt=%u preroll_on=%d preroll_ms=%d "
+-                      "would_ms=%d preroll_rms=%d replay_cnt=%u",
+-                 (long long)((now - s_guard_closed_since_us) / 1000),
+-                 (unsigned long)s_preroll_total,
+-                 atomic_load(&s_tail_pushed_samp),
+-                 atomic_load(&s_spk_last_peak),
+-                 s_busy_diag_cnt, preroll_on ? 1 : 0, replay / 16,
+-                 preroll_on ? 0 : detected / 16, s_last_replay_rms,
+-                 s_replay_cnt);
+-        s_guard_closed = false;
+-        atomic_store(&s_guard_release_us, esp_timer_get_time());
+-        s_post_release_chunks = 0;
+-        if (replay > 0) {
+-            /* SDK gate tail (150 ms) outlasts the board guard
+-             * (120 ms): hold the replay burst ~40 ms so its first
+-             * chunk is not withheld by the still-shut gate. Live
+-             * audio accumulating meanwhile (~40 ms) follows the
+-             * replay in sequence; nothing is dropped. */
+-            vTaskDelay(pdMS_TO_TICKS(60)); /* iter17: 40->60, SDK tail now 300 ms like the board */
+-        }
+-    }
+-    if (s_replay_pos < s_replay_len) {
+-        /* Drain the pre-roll onset through the normal DSP, then
+-         * live reads continue where the replay ends. */
+-        int n = s_replay_len - s_replay_pos;
+-        if (n > (int)frames) n = (int)frames;
+-        memcpy(pcm, s_replay + s_replay_pos, (size_t)n * sizeof(int16_t));
+-        s_replay_pos += n;
+-        tom_mic_dsp_process(&s_dsp, pcm, n, true, TOM_MIC_GAIN_CALL);
+-        if (peak) {
+-            int p = 0;
+-            for (int i = 0; i < n; i++) {
+-                int a = pcm[i] < 0 ? -pcm[i] : pcm[i];
+-                if (a > p) p = a;
+-            }
+-            *peak = p;
+-        }
+-        if (s_post_release_chunks >= 0 && s_post_release_chunks < 3) {
+-            ESP_LOGI(TAG, "guard_post chunk=%d peak=%d",
+-                     s_post_release_chunks, peak ? *peak : 0);
+-            s_post_release_chunks++;
+-        }
+-        return (size_t)n;
+-    }
+     if (tom_spi_mic_available() > 12000) { /* stale > 750 ms */
+-        /* iter7: trim to the newest ~200 ms instead of flushing the
+-         * whole backlog -- the freshest audio is usually the start
+-         * of the sentence; only the stale head is dropped. Hum phase
+-         * advances by the dropped count. */
+         uint32_t avail = tom_spi_mic_available();
+         uint32_t dropped = tom_spi_trim_mic_keep(3200); /* 200 ms */
+         s_mic_diag.trim_cnt++;
+@@ -684,36 +539,6 @@
+         ESP_LOGW(TAG, "mic backlog %lu (>750ms): trimmed %lu, kept newest 200ms",
+                  (unsigned long)avail, (unsigned long)dropped);
+     }
+-
+-    /* iter10 partial-frame read (was: wait for a full 320-sample
+-     * frame up to a 75 ms deadline, zero-fill any shortfall, always
+-     * return frames). On device mic_ms ate 474-956 ms/s while
+-     * mic_samp averaged realtime -- the full-frame wait turned
+-     * bursty production (16 ms polls, speaker-busy starvation) into
+-     * wall-clock stalls, and zero-filled tails sent the server
+-     * silence in place of speech that arrived a poll later.
+-     * Now: wait only until half a frame (160 samples = 10 ms) is
+-     * available or a 12 ms soft deadline passes, then return what
+-     * is there (got = min(avail, frames)), unpadded. A hard 25 ms
+-     * deadline (75 -> 25) bounds the pathological case.
+-     * Downstream safety, checked before this change:
+-     *  - muse_voice_call_audio() is a byte stream-buffer send; the
+-     *    session uplink accumulates arbitrary lengths into its
+-     *    40 ms append frames, so any got works.
+-     *  - tom_mic_dsp_process() takes n and advances the hum phase
+-     *    by exactly n; returning partials keeps phase aligned with
+-     *    produced samples with NO skip for the missing tail (the
+-     *    next read continues the real stream). The old zero-fill
+-     *    skip is gone with the zero-fill.
+-     *  - peak/log below run over got, not frames.
+-     *  - the echo-guard branch above is unchanged (full zeroed
+-     *    frame, flush, phase skip).
+-     *  - got==0 must not leak out on a transient: run_call treats
+-     *    !got as microphone failure and hangs up. So if nothing at
+-     *    all has arrived by the soft deadline, keep waiting for the
+-     *    first sample up to the hard deadline; only a producer
+-     *    silent for the full 25 ms returns a zeroed full frame
+-     *    (counted as underrun, phase skipped across it as before). */
+     uint32_t avail_entry = tom_spi_mic_available();
+     s_mic_diag.avail_entry_sum += avail_entry;
+     s_mic_diag.reads++;
+@@ -745,15 +570,7 @@
+         tom_mic_diag_maybe_log(esp_timer_get_time());
+         return frames;
+     }
+-    /* iter4 mic DSP (tom_mic_dsp.h): 50 Hz hum cancel + 220 Hz high-pass
+-     * + gain + noise gate. iter15 diagnostic gain 0.5x (iter10
+-     * value; iter14 0.7x / iter13 1.0x ran pre_peak 45-61k at 1.0x
+-     * with hot tens-hundreds/s) with the tanh knee at 24000, so no
+-     * hard clipping; gate/floor reference scale is independent of
+-     * gain. Peak/log below are post-DSP, plus pre_peak/hot pre-knee. */
+     tom_mic_dsp_process(&s_dsp, pcm, got, true, TOM_MIC_GAIN_CALL);
+-    /* iter14: no soft-open ramp (iter11/13 ramp faded first words;
+-     * echo protection is the guard + pre-roll rise criterion). */
+     if (peak) {
+         int p = 0;
+         for (int i = 0; i < got; i++) {
+@@ -762,14 +579,6 @@
+         }
+         *peak = p;
+     }
+-    /* iter11 diagnostic: peak of the first 3 real chunks after a guard
+-     * release (what the server hears; replay chunks log above). A high first peak in
+-     * a quiet room is residual echo leaking past the flush. */
+-    if (s_post_release_chunks >= 0 && s_post_release_chunks < 3) {
+-        ESP_LOGI(TAG, "guard_post chunk=%d peak=%d",
+-                 s_post_release_chunks, peak ? *peak : 0);
+-        s_post_release_chunks++;
+-    }
+     /* Debug: a dead mic is masked by zero-fill above, so log the real
+      * (post-DSP) peak once a second while the mic is on, with the DSP
+      * noise floor/gate so a too-quiet or gated-out voice is visible. */
+@@ -836,13 +645,15 @@
+ }
+ 
+ esp_err_t voice_board_speaker_write(const int32_t *frames, size_t count) {
+-    /* count = 48 kHz stereo frames; decimate to 16 kHz mono. */
++    /* iter19 (xiaozhi-style): 48 kHz stereo -> 16 kHz mono, unity gain,
++     * direct PushSpeakerPcm; real-time pacing with a 240 ms pre-fill lead
++     * (TomOne value). No prebuffer/rebuffer, no ramps, no fill/STOP.
++     * Silent keepalive past a reply's audible tail is dropped (the pacing
++     * cursor still advances); silence inside a reply (within 450 ms of
++     * the last audible sample, covering the 240 ms lead + a pause) is
++     * pushed so sentence pauses keep their length. */
+     size_t mono_n = count / 3;
+     if (!mono_n) return ESP_OK;
+-    /* iter5 spk pcm second log (from 1.0.13): peak/mean/n/first-4 over
+-     * the received mono PCM, plus pushed vs dropped-silence counts so
+-     * "server sent only keepalive" (peak~0, sil_drop=n) is visibly
+-     * different from "reply arrived" (peak non-zero, pushed>0). */
+     static int64_t last_spk_log_us;
+     static int spk_peak_max;
+     static double spk_sum_abs;
+@@ -852,9 +663,6 @@
+     size_t done = 0;
+     while (done < mono_n) {
+         size_t chunk = mono_n - done < 320 ? mono_n - done : 320;
+-        /* Pre-gain peak decides audibility (iter6): gain must never
+-         * promote keepalive silence over TOM_SILENCE_PEAK. mono[] is
+-         * this board's own copy, so gaining it in place is safe. */
+         int chunk_peak = 0;
+         for (size_t i = 0; i < chunk; i++) {
+             mono[i] = (int16_t)(frames[((done + i) * 3) * 2] >> 16);
+@@ -866,8 +674,6 @@
+             for (size_t i = 0; i < chunk; i++)
+                 mono[i] = tom_spk_apply_gain(mono[i]);
+         }
+-        /* Log stats are post-gain: what actually reaches the Sonix
+-         * (iter15 unity gain: peak = pre-gain value). */
+         int chunk_peak_out = 0;
+         for (size_t i = 0; i < chunk; i++) {
+             int a = mono[i] < 0 ? -mono[i] : mono[i];
+@@ -882,23 +688,14 @@
+ 
+         int64_t now = esp_timer_get_time();
+         int64_t keep_until = atomic_load(&s_keep_silence_until_us);
+-        /* Drop pure silence once the tail-hold has passed
+-         * (anti-self-lock, see top of file); keep pushing silence
+-         * until 250 ms past the audible finish (M1) so reply-internal
+-         * pauses keep their length. The pacing cursor below advances
+-         * either way. */
+         bool push_it = audible || keep_until > now;
+         if (push_it) {
+             size_t off = 0;
+             int64_t t0 = esp_timer_get_time();
+             while (off < chunk) {
+-                /* iter12: pre-gain peak tags audibility for the SPI
+-                 * task's exchange-anchored playout estimate. */
+                 int pushed = tom_spi_push_speaker(mono + off,
+                                                   (int)(chunk - off),
+                                                   chunk_peak);
+-                /* iter17 brd frame log: only samples the ring
+-                 * actually accepted, in order, exactly once. */
+                 if (pushed > 0)
+                     tom_frm_feed(&s_frm_brd, mono + off, pushed,
+                                  (long)tom_spi_speaker_queued(),
+@@ -921,25 +718,10 @@
+                 atomic_store(&s_queued_until_us, finish);
+                 atomic_store(&s_spk_last_peak, chunk_peak);
+                 if (audible) {
+-                    /* Only pre-gain peak >= 256 arms the guard. */
+                     atomic_store(&s_audible_until_us, finish);
+                     atomic_store(&s_last_audible_finish_us, finish);
+-                    atomic_store(&s_tail_pushed_samp, 0);
+-                    int64_t cand = finish + TOM_GUARD_TAIL_US;
+-                    if (cand > atomic_load(&s_guard_until_us))
+-                        atomic_store(&s_guard_until_us, cand);
+-                    /* M1 tail-hold: pushed pause silence extends the
+-                     * queue but never this deadline, so trailing
+-                     * keepalive still cannot hold the speaker open. */
+-                    atomic_store(&s_keep_silence_until_us, finish + 250000);
+-                } else if (chunk_peak >= TOM_QUIET_PEAK) {
+-                    /* iter14: quiet tail no longer extends the guard
+-                     * (iter11: finish + 150 ms capped +450 ms -- part
+-                     * of the strong-guard first-word swallowing).
+-                     * Counted only, for guard_rel diagnostics. */
+-                    atomic_fetch_add(&s_tail_pushed_samp, (unsigned)off);
++                    atomic_store(&s_keep_silence_until_us, finish + 450000);
+                 }
+-                /* peak < 64: keepalive silence, never arms/extends. */
+             }
+         } else {
+             spk_sil_drop += (unsigned)chunk;
+@@ -962,37 +744,34 @@
+             spk_n = spk_pushed = spk_sil_drop = 0;
+         }
+     }
+-    /* Real-time pacing with a 400 ms pre-fill lead (iter12, was
+-     * 240 ms): the voice player's 10 s buffer must not dump into the
+-     * 2 s + 2 s rings faster than playback, but the Sonix queue needs
+-     * enough cushion that a downlink hiccup does not drain it into
+-     * underrun-replay (see tom_spi_min.c fill). 400 ms of lead plus
+-     * the player's 230 ms prebuffer / 120 ms re-prebuffer (iter14)
+-     * absorbs jitter; the cost is reply audio sounding later than
+-     * iter11, accepted for stability. Advances
+-     * for dropped silence too, preserving call timing. */
+     int64_t now = esp_timer_get_time();
+-    if (!s_next_tx_us || now - s_next_tx_us > 320000) s_next_tx_us = now - 400000;
++    if (!s_next_tx_us || now - s_next_tx_us > 320000) s_next_tx_us = now - 240000;
+     s_next_tx_us += (int64_t)mono_n * 1000000 / 16000;
+     int64_t sleep_us = s_next_tx_us - now;
+     if (sleep_us > 2000) vTaskDelay(pdMS_TO_TICKS((uint32_t)(sleep_us / 1000)));
+     return ESP_OK;
+ }
+ 
++/* iter19: true while reply audio is actually being played (virtual queue
++ * finish or the SPI-anchored Sonix end, whichever is later) plus a short
++ * 120 ms room tail. voice.c withholds uplink frames only while this is
++ * true; the mic itself is never zeroed or replayed. */
++bool tom_voice_playback_active(void) {
++    int64_t now = esp_timer_get_time();
++    int64_t end = atomic_load(&s_audible_until_us);
++    int64_t anchored = tom_spi_audible_end_us();
++    if (anchored && anchored < now + 1500000 && anchored > end)
++        end = anchored;
++    return end && now < end + TOM_GUARD_TAIL_US;
++}
++
+ /* iter17: true while playback or its 300 ms guard tail runs.
+  * Same deadline computation as mic_read (virtual estimate vs
+  * SPI-anchored audible end + tail, sanity-capped). voice.c
+  * withholds mic frames while this is true: hard mute, nothing
+  * goes uplink, not even the zeroed guard frames. */
+ bool tom_voice_mic_hard_muted(void) {
+-    int64_t now = esp_timer_get_time();
+-    int64_t guard_until = atomic_load(&s_guard_until_us);
+-    int64_t audible_end = tom_spi_audible_end_us();
+-    if (audible_end && audible_end < now + 1500000) {
+-        int64_t anchored = audible_end + TOM_GUARD_TAIL_US;
+-        if (anchored > guard_until) guard_until = anchored;
+-    }
+-    return guard_until && now < guard_until;
++    return tom_voice_playback_active();
+ }
+ 
+ void tom_voice_amp_session_hold(bool on) {
+@@ -1006,35 +785,19 @@
+  * whatever already sounded; estimates clear so fill/guard cannot
+  * key on flushed audio. */
+ void tom_voice_amp_force_off(void) {
+-    int64_t now = esp_timer_get_time();
+-    int64_t audible_until = atomic_load(&s_audible_until_us);
+     tom_spi_stop_speaker();
+-    if (audible_until && audible_until > now - 500000) {
+-        int64_t hold = now + TOM_AMP_OFF_HOLD_US;
+-        if (hold > atomic_load(&s_guard_until_us))
+-            atomic_store(&s_guard_until_us, hold);
+-    } else {
+-        atomic_store(&s_guard_until_us, 0);
+-    }
++    atomic_store(&s_guard_until_us, 0);
+     atomic_store(&s_audible_until_us, 0);
+     atomic_store(&s_queued_until_us, 0);
+     atomic_store(&s_keep_silence_until_us, 0);
+-    ESP_LOGI(TAG, "amp force_off guard_hold_ms=%lld",
+-             (long long)((atomic_load(&s_guard_until_us) > now)
+-                              ? (atomic_load(&s_guard_until_us) - now) / 1000
+-                              : 0));
++    ESP_LOGI(TAG, "amp force_off");
+ }
+ 
+ void voice_board_amp(bool on) {
+-    if (on) {
+-        ESP_LOGI(TAG, "amp on session_hold=%d",
+-                 atomic_load(&s_amp_session_hold) ? 1 : 0);
+-        return;
+-    }
++    if (on) return;
+     if (atomic_load(&s_amp_session_hold)) {
+-        /* iter17: call in progress -- do not tear the Sonix play
+-         * state down between sentences. Counted; logged at most
+-         * once a second so the evidence is visible without spam. */
++        /* iter19: during a call the Sonix play state stays up between
++         * sentences (no STOP/restart); real STOP only on force_off. */
+         unsigned cnt = atomic_fetch_add(&s_amp_off_held_cnt, 1) + 1;
+         static int64_t last_held_log_us;
+         int64_t now = esp_timer_get_time();
+@@ -1044,20 +807,9 @@
+         }
+         return;
+     }
+-    {
+-        /* Unheld amp-off (turn reply / call end): wait for the
+-         * estimated audible drain (cap 500 ms) before STOP so the
+-         * ~400 ms pacing lead is not truncated -- this is what
+-         * lets the player tail drop to 150 ms. */
+-        int64_t now = esp_timer_get_time();
+-        int64_t audible_until = atomic_load(&s_audible_until_us);
+-        if (audible_until > now) {
+-            int64_t wait_ms = (audible_until - now) / 1000;
+-            if (wait_ms > 500) wait_ms = 500;
+-            if (wait_ms > 0) vTaskDelay(pdMS_TO_TICKS((uint32_t)wait_ms));
+-        }
+-        tom_voice_amp_force_off();
+-    }
++    for (int i = 0; i < 50 && tom_voice_playback_active(); i++)
++        vTaskDelay(pdMS_TO_TICKS(10));
++    tom_voice_amp_force_off();
+ }
+ void voice_board_set_volume(int percent) { tom_spi_set_volume(percent); }
+ bool voice_board_muted(void) { return false; } /* no hardware mute switch */
+diff -ruN --exclude=build-tom --exclude=managed_components --exclude=unused_components_backup --exclude=*.bin /tmp/m17src/esp32/main/voice_player.c /Users/mac/WorkBuddy/2026-12-16-11-17-35/muse-src-iter19/esp32/main/voice_player.c
+--- /tmp/m17src/esp32/main/voice_player.c	2026-12-17 00:27:00
++++ /Users/mac/WorkBuddy/2026-12-16-11-17-35/muse-src-iter19/esp32/main/voice_player.c	2026-12-17 09:09:19
+@@ -77,7 +77,7 @@
+  * every barge-in flush / call restart (the fixed ~770 ms
+  * round-boundary pause in iter15 logs), backing the mic ring up
+  * into stale-trim territory and eating the next onset. */
+-#define AMP_TAIL_ENDED_MS 150
++#define AMP_TAIL_ENDED_MS 0
+ #else
+ #define PREBUFFER_BYTES   (600 * VOICE_PLAYER_RATE / 1000 * sizeof(int16_t))
+ #define AMP_TAIL_MS       120
+@@ -127,9 +127,9 @@
+     }
+     for (;;) {
+         ulTaskNotifyTake(pdTRUE, portMAX_DELAY);
+-        while (s_active && !s_ended && xStreamBufferBytesAvailable(s_buf) < PREBUFFER_BYTES) {
+-            vTaskDelay(pdMS_TO_TICKS(10));
+-        }
++        /* iter19 (xiaozhi-style): no pre-buffer wait -- play as soon as the
++         * first reply samples arrive; board pacing (240 ms lead) supplies
++         * the jitter cushion. */
+         if (s_active) voice_board_amp(true);
+         int16_t last = 0;
+         while (s_active) {
+@@ -139,38 +139,7 @@
+                 // Out of audio: done if the reply is complete, otherwise the
+                 // DMA plays silence until more arrives.
+                 if (s_ended && xStreamBufferIsEmpty(s_buf)) break;
+-#if CONFIG_HOMEHUB_VOICE_BOARD_TOM_V27
+-                // iter12 re-prebuffer hysteresis, iter14 values:
+-                // after starving mid-reply, do not resume writing
+-                // on the first trickle -- accumulate 120 ms again
+-                // (wall-capped at 150 ms so a short tail / slow
+-                // trickle is not held hostage and jitter does not
+-                // become an audible pause; s_ended flushes
+-                // immediately). While we
+-                // wait, the SPI task's bounded silence-fill + STOP
+-                // keeps the Sonix codec ring from underrun-replaying
+-                // its last frame. Only after playback has started:
+-                // the initial prebuffer above covers reply onset.
+-                if (s_started && s_active && !s_ended) {
+-                    int waited_ms = 0;
+-                    while (s_active && !s_ended &&
+-                           xStreamBufferBytesAvailable(s_buf) <
+-                               REPREBUFFER_BYTES &&
+-                           waited_ms < REPREBUFFER_MAX_MS) {
+-                        vTaskDelay(pdMS_TO_TICKS(10));
+-                        waited_ms += 10;
+-                    }
+-                    static int64_t last_repre_log_us;
+-                    int64_t t = esp_timer_get_time();
+-                    if (t - last_repre_log_us >= 1000000) {
+-                        last_repre_log_us = t;
+-                        ESP_LOGI(TAG, "reprebuffer waited_ms=%d queued=%u",
+-                                 waited_ms,
+-                                 (unsigned)(xStreamBufferBytesAvailable(s_buf) /
+-                                            sizeof(int16_t)));
+-                    }
+-                }
+-#endif
++                /* iter19: no re-prebuffer wait -- resume on the next chunk. */
+                 continue;
+             }
+ #if CONFIG_HOMEHUB_VOICE_BOARD_TOM_V27
+@@ -188,7 +157,6 @@
+ #else
+         int amp_tail_ms = AMP_TAIL_MS;
+ #endif
+-        if (amp_tail_ms) vTaskDelay(pdMS_TO_TICKS(amp_tail_ms));
+         ESP_LOGI(TAG, "amp tail waited_ms=%d ended=%d started=%d active=%d",
+                  amp_tail_ms, s_ended ? 1 : 0, s_started ? 1 : 0,
+                  s_active ? 1 : 0);
+diff -ruN --exclude=build-tom --exclude=managed_components --exclude=unused_components_backup --exclude=*.bin /tmp/m17src/esp32/version.txt /Users/mac/WorkBuddy/2026-12-16-11-17-35/muse-src-iter19/esp32/version.txt
+--- /tmp/m17src/esp32/version.txt	2026-12-17 00:27:32
++++ /Users/mac/WorkBuddy/2026-12-16-11-17-35/muse-src-iter19/esp32/version.txt	2026-12-17 09:07:49
+@@ -1 +1 @@
+-1.0.29
++1.0.30
